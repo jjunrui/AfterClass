@@ -1,0 +1,5601 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="SystemFont" path="res://assets/materials/sign_font.tres" id="S1"]
+
+[ext_resource type="Script" path="res://scripts/parked_bike.gd" id="S2"]
+
+[ext_resource type="PackedScene" path="res://scenes/shared_bike.tscn" id="S3"]
+
+[sub_resource type="StandardMaterial3D" id="R1"]
+albedo_color = Color(0.31373, 0.44314, 0.42353, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R2"]
+material = SubResource("R1")
+size = Vector3(7, 0.028, 2.24)
+
+[sub_resource type="StandardMaterial3D" id="R3"]
+albedo_color = Color(0.30196, 0.33725, 0.34118, 1)
+roughness = 0.53
+metallic_specular = 0.35
+texture_filter = 5
+metallic = 0.17
+
+[sub_resource type="BoxMesh" id="R4"]
+material = SubResource("R3")
+size = Vector3(0.125, 1.41, 0.125)
+
+[sub_resource type="BoxShape3D" id="R5"]
+size = Vector3(0.125, 1.41, 0.125)
+
+[sub_resource type="StandardMaterial3D" id="R6"]
+albedo_color = Color(0.20784, 0.32549, 0.3098, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R7"]
+material = SubResource("R6")
+size = Vector3(1.96, 0.5, 0.095)
+
+[sub_resource type="StandardMaterial3D" id="R8"]
+albedo_color = Color(0.30196, 0.35294, 0.36078, 1)
+roughness = 0.56
+metallic_specular = 0.46
+texture_filter = 5
+metallic = 0.37
+
+[sub_resource type="BoxMesh" id="R9"]
+material = SubResource("R8")
+size = Vector3(0.14, 0.025, 0.142)
+
+[sub_resource type="StandardMaterial3D" id="R10"]
+albedo_color = Color(0.63137, 0.64706, 0.64314, 1)
+roughness = 0.56
+metallic_specular = 0.46
+texture_filter = 5
+metallic = 0.37
+
+[sub_resource type="CylinderMesh" id="R11"]
+material = SubResource("R10")
+top_radius = 0.039
+bottom_radius = 0.039
+height = 0.372
+radial_segments = 10
+rings = 0
+
+[sub_resource type="CylinderMesh" id="R12"]
+material = SubResource("R10")
+top_radius = 0.041
+bottom_radius = 0.041
+height = 0.488
+radial_segments = 10
+rings = 0
+
+[sub_resource type="BoxShape3D" id="R13"]
+size = Vector3(0.572, 0.49, 0.083)
+
+[sub_resource type="BoxShape3D" id="R14"]
+size = Vector3(0.49, 0.92, 1.6)
+
+[sub_resource type="StandardMaterial3D" id="R15"]
+albedo_color = Color(0.90196, 0.87843, 0.81176, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R16"]
+material = SubResource("R15")
+size = Vector3(0.76, 0.013, 0.065)
+
+[node name="BikeStations" type="Node3D"]
+
+[node name="Dock1" type="Node3D" parent="."]
+position = Vector3(-70.9, 0, 130.8)
+rotation = Vector3(0, 0, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock1"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock1"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock1"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock1/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock1"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock1"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "校门"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock1"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock1"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock1/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock1/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_1" type="MeshInstance3D" parent="Dock1/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_2" type="MeshInstance3D" parent="Dock1/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock1/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock1/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock1/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock1"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock1/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock1/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock1/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock1"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_3" type="Node3D" parent="Dock1"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock1/BikeLockRail_3"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock1/BikeLockRail_3"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_4" type="MeshInstance3D" parent="Dock1/BikeLockRail_3"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_5" type="MeshInstance3D" parent="Dock1/BikeLockRail_3"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock1/BikeLockRail_3"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock1/BikeLockRail_3"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock1/BikeLockRail_3/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock1"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock1/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock1/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock1/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_6" type="MeshInstance3D" parent="Dock1"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_7" type="Node3D" parent="Dock1"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock1/BikeLockRail_7"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock1/BikeLockRail_7"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_8" type="MeshInstance3D" parent="Dock1/BikeLockRail_7"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_9" type="MeshInstance3D" parent="Dock1/BikeLockRail_7"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock1/BikeLockRail_7"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock1/BikeLockRail_7"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock1/BikeLockRail_7/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock1"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock1/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock1/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock1/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_10" type="MeshInstance3D" parent="Dock1"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_11" type="Node3D" parent="Dock1"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock1/BikeLockRail_11"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock1/BikeLockRail_11"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_12" type="MeshInstance3D" parent="Dock1/BikeLockRail_11"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_13" type="MeshInstance3D" parent="Dock1/BikeLockRail_11"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock1/BikeLockRail_11"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock1/BikeLockRail_11"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock1/BikeLockRail_11/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock1"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock1/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock1/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock1/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_14" type="MeshInstance3D" parent="Dock1"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock2" type="Node3D" parent="."]
+position = Vector3(-55.1, 0, 128.8)
+rotation = Vector3(0, 0, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock2"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock2"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock2"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock2/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock2"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock2"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "升旗广场"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock2"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock2"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock2/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock2/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_15" type="MeshInstance3D" parent="Dock2/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_16" type="MeshInstance3D" parent="Dock2/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock2/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock2/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock2/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock2"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock2/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock2/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock2/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock2"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_17" type="Node3D" parent="Dock2"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock2/BikeLockRail_17"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock2/BikeLockRail_17"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_18" type="MeshInstance3D" parent="Dock2/BikeLockRail_17"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_19" type="MeshInstance3D" parent="Dock2/BikeLockRail_17"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock2/BikeLockRail_17"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock2/BikeLockRail_17"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock2/BikeLockRail_17/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock2"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock2/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock2/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock2/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_20" type="MeshInstance3D" parent="Dock2"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_21" type="Node3D" parent="Dock2"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock2/BikeLockRail_21"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock2/BikeLockRail_21"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_22" type="MeshInstance3D" parent="Dock2/BikeLockRail_21"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_23" type="MeshInstance3D" parent="Dock2/BikeLockRail_21"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock2/BikeLockRail_21"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock2/BikeLockRail_21"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock2/BikeLockRail_21/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock2"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock2/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock2/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock2/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_24" type="MeshInstance3D" parent="Dock2"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_25" type="Node3D" parent="Dock2"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock2/BikeLockRail_25"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock2/BikeLockRail_25"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_26" type="MeshInstance3D" parent="Dock2/BikeLockRail_25"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_27" type="MeshInstance3D" parent="Dock2/BikeLockRail_25"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock2/BikeLockRail_25"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock2/BikeLockRail_25"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock2/BikeLockRail_25/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock2"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock2/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock2/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock2/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_28" type="MeshInstance3D" parent="Dock2"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock3" type="Node3D" parent="."]
+position = Vector3(-81.9, 0, 9.45)
+rotation = Vector3(0, 0, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock3"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock3"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock3"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock3/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock3"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock3"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "A栋"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock3"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock3"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock3/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock3/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_29" type="MeshInstance3D" parent="Dock3/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_30" type="MeshInstance3D" parent="Dock3/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock3/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock3/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock3/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock3"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock3/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock3/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock3/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock3"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_31" type="Node3D" parent="Dock3"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock3/BikeLockRail_31"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock3/BikeLockRail_31"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_32" type="MeshInstance3D" parent="Dock3/BikeLockRail_31"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_33" type="MeshInstance3D" parent="Dock3/BikeLockRail_31"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock3/BikeLockRail_31"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock3/BikeLockRail_31"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock3/BikeLockRail_31/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock3"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock3/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock3/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock3/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_34" type="MeshInstance3D" parent="Dock3"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_35" type="Node3D" parent="Dock3"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock3/BikeLockRail_35"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock3/BikeLockRail_35"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_36" type="MeshInstance3D" parent="Dock3/BikeLockRail_35"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_37" type="MeshInstance3D" parent="Dock3/BikeLockRail_35"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock3/BikeLockRail_35"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock3/BikeLockRail_35"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock3/BikeLockRail_35/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock3"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock3/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock3/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock3/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_38" type="MeshInstance3D" parent="Dock3"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_39" type="Node3D" parent="Dock3"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock3/BikeLockRail_39"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock3/BikeLockRail_39"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_40" type="MeshInstance3D" parent="Dock3/BikeLockRail_39"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_41" type="MeshInstance3D" parent="Dock3/BikeLockRail_39"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock3/BikeLockRail_39"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock3/BikeLockRail_39"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock3/BikeLockRail_39/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock3"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock3/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock3/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock3/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_42" type="MeshInstance3D" parent="Dock3"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock4" type="Node3D" parent="."]
+position = Vector3(-80.3, 0, -19.28)
+rotation = Vector3(0, 0, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock4"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock4"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock4"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock4/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock4"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock4"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "B栋"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock4"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock4"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock4/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock4/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_43" type="MeshInstance3D" parent="Dock4/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_44" type="MeshInstance3D" parent="Dock4/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock4/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock4/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock4/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock4"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock4/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock4/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock4/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock4"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_45" type="Node3D" parent="Dock4"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock4/BikeLockRail_45"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock4/BikeLockRail_45"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_46" type="MeshInstance3D" parent="Dock4/BikeLockRail_45"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_47" type="MeshInstance3D" parent="Dock4/BikeLockRail_45"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock4/BikeLockRail_45"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock4/BikeLockRail_45"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock4/BikeLockRail_45/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock4"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock4/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock4/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock4/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_48" type="MeshInstance3D" parent="Dock4"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_49" type="Node3D" parent="Dock4"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock4/BikeLockRail_49"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock4/BikeLockRail_49"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_50" type="MeshInstance3D" parent="Dock4/BikeLockRail_49"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_51" type="MeshInstance3D" parent="Dock4/BikeLockRail_49"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock4/BikeLockRail_49"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock4/BikeLockRail_49"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock4/BikeLockRail_49/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock4"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock4/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock4/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock4/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_52" type="MeshInstance3D" parent="Dock4"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_53" type="Node3D" parent="Dock4"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock4/BikeLockRail_53"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock4/BikeLockRail_53"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_54" type="MeshInstance3D" parent="Dock4/BikeLockRail_53"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_55" type="MeshInstance3D" parent="Dock4/BikeLockRail_53"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock4/BikeLockRail_53"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock4/BikeLockRail_53"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock4/BikeLockRail_53/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock4"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock4/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock4/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock4/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_56" type="MeshInstance3D" parent="Dock4"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock5" type="Node3D" parent="."]
+position = Vector3(-22.5, 0, -20.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock5"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock5"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock5"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock5/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock5"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock5"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "C栋"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock5"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock5"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock5/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock5/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_57" type="MeshInstance3D" parent="Dock5/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_58" type="MeshInstance3D" parent="Dock5/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock5/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock5/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock5/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock5"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock5/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock5/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock5/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock5"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_59" type="Node3D" parent="Dock5"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock5/BikeLockRail_59"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock5/BikeLockRail_59"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_60" type="MeshInstance3D" parent="Dock5/BikeLockRail_59"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_61" type="MeshInstance3D" parent="Dock5/BikeLockRail_59"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock5/BikeLockRail_59"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock5/BikeLockRail_59"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock5/BikeLockRail_59/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock5"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock5/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock5/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock5/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_62" type="MeshInstance3D" parent="Dock5"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_63" type="Node3D" parent="Dock5"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock5/BikeLockRail_63"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock5/BikeLockRail_63"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_64" type="MeshInstance3D" parent="Dock5/BikeLockRail_63"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_65" type="MeshInstance3D" parent="Dock5/BikeLockRail_63"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock5/BikeLockRail_63"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock5/BikeLockRail_63"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock5/BikeLockRail_63/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock5"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock5/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock5/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock5/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_66" type="MeshInstance3D" parent="Dock5"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_67" type="Node3D" parent="Dock5"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock5/BikeLockRail_67"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock5/BikeLockRail_67"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_68" type="MeshInstance3D" parent="Dock5/BikeLockRail_67"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_69" type="MeshInstance3D" parent="Dock5/BikeLockRail_67"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock5/BikeLockRail_67"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock5/BikeLockRail_67"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock5/BikeLockRail_67/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock5"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock5/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock5/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock5/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_70" type="MeshInstance3D" parent="Dock5"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock6" type="Node3D" parent="."]
+position = Vector3(-39.6, 0, -51)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock6"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock6"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock6"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock6/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock6"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock6"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "环形西长廊"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock6"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock6"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock6/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock6/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_71" type="MeshInstance3D" parent="Dock6/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_72" type="MeshInstance3D" parent="Dock6/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock6/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock6/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock6/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock6"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock6/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock6/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock6/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock6"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_73" type="Node3D" parent="Dock6"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock6/BikeLockRail_73"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock6/BikeLockRail_73"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_74" type="MeshInstance3D" parent="Dock6/BikeLockRail_73"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_75" type="MeshInstance3D" parent="Dock6/BikeLockRail_73"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock6/BikeLockRail_73"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock6/BikeLockRail_73"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock6/BikeLockRail_73/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock6"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock6/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock6/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock6/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_76" type="MeshInstance3D" parent="Dock6"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_77" type="Node3D" parent="Dock6"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock6/BikeLockRail_77"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock6/BikeLockRail_77"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_78" type="MeshInstance3D" parent="Dock6/BikeLockRail_77"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_79" type="MeshInstance3D" parent="Dock6/BikeLockRail_77"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock6/BikeLockRail_77"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock6/BikeLockRail_77"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock6/BikeLockRail_77/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock6"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock6/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock6/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock6/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_80" type="MeshInstance3D" parent="Dock6"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_81" type="Node3D" parent="Dock6"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock6/BikeLockRail_81"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock6/BikeLockRail_81"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_82" type="MeshInstance3D" parent="Dock6/BikeLockRail_81"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_83" type="MeshInstance3D" parent="Dock6/BikeLockRail_81"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock6/BikeLockRail_81"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock6/BikeLockRail_81"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock6/BikeLockRail_81/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock6"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock6/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock6/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock6/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_84" type="MeshInstance3D" parent="Dock6"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock7" type="Node3D" parent="."]
+position = Vector3(-28.1, 0, -79.3)
+rotation = Vector3(0, 0, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock7"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock7"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock7"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock7/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock7"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock7"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "D栋"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock7"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock7"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock7/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock7/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_85" type="MeshInstance3D" parent="Dock7/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_86" type="MeshInstance3D" parent="Dock7/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock7/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock7/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock7/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock7"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock7/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock7/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock7/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock7"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_87" type="Node3D" parent="Dock7"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock7/BikeLockRail_87"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock7/BikeLockRail_87"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_88" type="MeshInstance3D" parent="Dock7/BikeLockRail_87"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_89" type="MeshInstance3D" parent="Dock7/BikeLockRail_87"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock7/BikeLockRail_87"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock7/BikeLockRail_87"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock7/BikeLockRail_87/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock7"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock7/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock7/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock7/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_90" type="MeshInstance3D" parent="Dock7"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_91" type="Node3D" parent="Dock7"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock7/BikeLockRail_91"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock7/BikeLockRail_91"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_92" type="MeshInstance3D" parent="Dock7/BikeLockRail_91"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_93" type="MeshInstance3D" parent="Dock7/BikeLockRail_91"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock7/BikeLockRail_91"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock7/BikeLockRail_91"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock7/BikeLockRail_91/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock7"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock7/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock7/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock7/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_94" type="MeshInstance3D" parent="Dock7"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_95" type="Node3D" parent="Dock7"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock7/BikeLockRail_95"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock7/BikeLockRail_95"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_96" type="MeshInstance3D" parent="Dock7/BikeLockRail_95"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_97" type="MeshInstance3D" parent="Dock7/BikeLockRail_95"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock7/BikeLockRail_95"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock7/BikeLockRail_95"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock7/BikeLockRail_95/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock7"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock7/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock7/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock7/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_98" type="MeshInstance3D" parent="Dock7"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock8" type="Node3D" parent="."]
+position = Vector3(52.7, 0, -53.2)
+rotation = Vector3(0, 0, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock8"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock8"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock8"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock8/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock8"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock8"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "E栋"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock8"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock8"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock8/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock8/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_99" type="MeshInstance3D" parent="Dock8/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_100" type="MeshInstance3D" parent="Dock8/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock8/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock8/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock8/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock8"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock8/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock8/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock8/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock8"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_101" type="Node3D" parent="Dock8"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock8/BikeLockRail_101"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock8/BikeLockRail_101"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_102" type="MeshInstance3D" parent="Dock8/BikeLockRail_101"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_103" type="MeshInstance3D" parent="Dock8/BikeLockRail_101"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock8/BikeLockRail_101"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock8/BikeLockRail_101"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock8/BikeLockRail_101/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock8"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock8/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock8/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock8/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_104" type="MeshInstance3D" parent="Dock8"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_105" type="Node3D" parent="Dock8"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock8/BikeLockRail_105"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock8/BikeLockRail_105"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_106" type="MeshInstance3D" parent="Dock8/BikeLockRail_105"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_107" type="MeshInstance3D" parent="Dock8/BikeLockRail_105"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock8/BikeLockRail_105"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock8/BikeLockRail_105"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock8/BikeLockRail_105/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock8"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock8/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock8/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock8/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_108" type="MeshInstance3D" parent="Dock8"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_109" type="Node3D" parent="Dock8"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock8/BikeLockRail_109"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock8/BikeLockRail_109"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_110" type="MeshInstance3D" parent="Dock8/BikeLockRail_109"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_111" type="MeshInstance3D" parent="Dock8/BikeLockRail_109"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock8/BikeLockRail_109"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock8/BikeLockRail_109"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock8/BikeLockRail_109/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock8"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock8/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock8/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock8/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_112" type="MeshInstance3D" parent="Dock8"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock9" type="Node3D" parent="."]
+position = Vector3(82.6, 0, -79.5)
+rotation = Vector3(0, 0, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock9"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock9"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock9"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock9/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock9"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock9"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "F栋"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock9"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock9"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock9/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock9/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_113" type="MeshInstance3D" parent="Dock9/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_114" type="MeshInstance3D" parent="Dock9/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock9/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock9/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock9/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock9"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock9/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock9/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock9/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock9"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_115" type="Node3D" parent="Dock9"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock9/BikeLockRail_115"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock9/BikeLockRail_115"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_116" type="MeshInstance3D" parent="Dock9/BikeLockRail_115"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_117" type="MeshInstance3D" parent="Dock9/BikeLockRail_115"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock9/BikeLockRail_115"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock9/BikeLockRail_115"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock9/BikeLockRail_115/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock9"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock9/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock9/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock9/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_118" type="MeshInstance3D" parent="Dock9"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_119" type="Node3D" parent="Dock9"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock9/BikeLockRail_119"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock9/BikeLockRail_119"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_120" type="MeshInstance3D" parent="Dock9/BikeLockRail_119"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_121" type="MeshInstance3D" parent="Dock9/BikeLockRail_119"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock9/BikeLockRail_119"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock9/BikeLockRail_119"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock9/BikeLockRail_119/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock9"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock9/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock9/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock9/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_122" type="MeshInstance3D" parent="Dock9"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_123" type="Node3D" parent="Dock9"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock9/BikeLockRail_123"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock9/BikeLockRail_123"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_124" type="MeshInstance3D" parent="Dock9/BikeLockRail_123"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_125" type="MeshInstance3D" parent="Dock9/BikeLockRail_123"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock9/BikeLockRail_123"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock9/BikeLockRail_123"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock9/BikeLockRail_123/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock9"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock9/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock9/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock9/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_126" type="MeshInstance3D" parent="Dock9"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock10" type="Node3D" parent="."]
+position = Vector3(8.2, 0, -88.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock10"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock10"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock10"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock10/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock10"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock10"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "食堂"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock10"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock10"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock10/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock10/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_127" type="MeshInstance3D" parent="Dock10/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_128" type="MeshInstance3D" parent="Dock10/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock10/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock10/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock10/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock10"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock10/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock10/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock10/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock10"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_129" type="Node3D" parent="Dock10"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock10/BikeLockRail_129"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock10/BikeLockRail_129"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_130" type="MeshInstance3D" parent="Dock10/BikeLockRail_129"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_131" type="MeshInstance3D" parent="Dock10/BikeLockRail_129"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock10/BikeLockRail_129"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock10/BikeLockRail_129"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock10/BikeLockRail_129/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock10"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock10/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock10/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock10/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_132" type="MeshInstance3D" parent="Dock10"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_133" type="Node3D" parent="Dock10"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock10/BikeLockRail_133"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock10/BikeLockRail_133"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_134" type="MeshInstance3D" parent="Dock10/BikeLockRail_133"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_135" type="MeshInstance3D" parent="Dock10/BikeLockRail_133"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock10/BikeLockRail_133"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock10/BikeLockRail_133"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock10/BikeLockRail_133/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock10"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock10/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock10/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock10/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_136" type="MeshInstance3D" parent="Dock10"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_137" type="Node3D" parent="Dock10"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock10/BikeLockRail_137"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock10/BikeLockRail_137"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_138" type="MeshInstance3D" parent="Dock10/BikeLockRail_137"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_139" type="MeshInstance3D" parent="Dock10/BikeLockRail_137"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock10/BikeLockRail_137"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock10/BikeLockRail_137"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock10/BikeLockRail_137/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock10"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock10/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock10/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock10/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_140" type="MeshInstance3D" parent="Dock10"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock11" type="Node3D" parent="."]
+position = Vector3(-56.4, 0, -84.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock11"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock11"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock11"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock11/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock11"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock11"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "图书馆"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock11"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock11"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock11/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock11/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_141" type="MeshInstance3D" parent="Dock11/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_142" type="MeshInstance3D" parent="Dock11/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock11/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock11/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock11/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock11"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock11/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock11/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock11/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock11"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_143" type="Node3D" parent="Dock11"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock11/BikeLockRail_143"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock11/BikeLockRail_143"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_144" type="MeshInstance3D" parent="Dock11/BikeLockRail_143"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_145" type="MeshInstance3D" parent="Dock11/BikeLockRail_143"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock11/BikeLockRail_143"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock11/BikeLockRail_143"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock11/BikeLockRail_143/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock11"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock11/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock11/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock11/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_146" type="MeshInstance3D" parent="Dock11"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_147" type="Node3D" parent="Dock11"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock11/BikeLockRail_147"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock11/BikeLockRail_147"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_148" type="MeshInstance3D" parent="Dock11/BikeLockRail_147"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_149" type="MeshInstance3D" parent="Dock11/BikeLockRail_147"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock11/BikeLockRail_147"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock11/BikeLockRail_147"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock11/BikeLockRail_147/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock11"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock11/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock11/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock11/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_150" type="MeshInstance3D" parent="Dock11"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_151" type="Node3D" parent="Dock11"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock11/BikeLockRail_151"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock11/BikeLockRail_151"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_152" type="MeshInstance3D" parent="Dock11/BikeLockRail_151"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_153" type="MeshInstance3D" parent="Dock11/BikeLockRail_151"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock11/BikeLockRail_151"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock11/BikeLockRail_151"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock11/BikeLockRail_151/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock11"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock11/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock11/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock11/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_154" type="MeshInstance3D" parent="Dock11"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock12" type="Node3D" parent="."]
+position = Vector3(-64.3, 0, -121.8)
+rotation = Vector3(0, 0, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock12"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock12"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock12"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock12/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock12"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock12"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "宿舍一栋"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock12"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock12"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock12/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock12/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_155" type="MeshInstance3D" parent="Dock12/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_156" type="MeshInstance3D" parent="Dock12/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock12/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock12/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock12/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock12"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock12/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock12/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock12/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock12"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_157" type="Node3D" parent="Dock12"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock12/BikeLockRail_157"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock12/BikeLockRail_157"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_158" type="MeshInstance3D" parent="Dock12/BikeLockRail_157"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_159" type="MeshInstance3D" parent="Dock12/BikeLockRail_157"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock12/BikeLockRail_157"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock12/BikeLockRail_157"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock12/BikeLockRail_157/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock12"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock12/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock12/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock12/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_160" type="MeshInstance3D" parent="Dock12"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_161" type="Node3D" parent="Dock12"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock12/BikeLockRail_161"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock12/BikeLockRail_161"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_162" type="MeshInstance3D" parent="Dock12/BikeLockRail_161"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_163" type="MeshInstance3D" parent="Dock12/BikeLockRail_161"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock12/BikeLockRail_161"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock12/BikeLockRail_161"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock12/BikeLockRail_161/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock12"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock12/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock12/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock12/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_164" type="MeshInstance3D" parent="Dock12"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_165" type="Node3D" parent="Dock12"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock12/BikeLockRail_165"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock12/BikeLockRail_165"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_166" type="MeshInstance3D" parent="Dock12/BikeLockRail_165"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_167" type="MeshInstance3D" parent="Dock12/BikeLockRail_165"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock12/BikeLockRail_165"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock12/BikeLockRail_165"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock12/BikeLockRail_165/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock12"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock12/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock12/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock12/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_168" type="MeshInstance3D" parent="Dock12"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock13" type="Node3D" parent="."]
+position = Vector3(-15.2, 0, -120.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock13"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock13"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock13"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock13/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock13"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock13"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "宿舍二栋"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock13"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock13"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock13/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock13/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_169" type="MeshInstance3D" parent="Dock13/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_170" type="MeshInstance3D" parent="Dock13/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock13/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock13/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock13/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock13"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock13/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock13/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock13/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock13"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_171" type="Node3D" parent="Dock13"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock13/BikeLockRail_171"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock13/BikeLockRail_171"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_172" type="MeshInstance3D" parent="Dock13/BikeLockRail_171"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_173" type="MeshInstance3D" parent="Dock13/BikeLockRail_171"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock13/BikeLockRail_171"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock13/BikeLockRail_171"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock13/BikeLockRail_171/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock13"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock13/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock13/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock13/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_174" type="MeshInstance3D" parent="Dock13"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_175" type="Node3D" parent="Dock13"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock13/BikeLockRail_175"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock13/BikeLockRail_175"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_176" type="MeshInstance3D" parent="Dock13/BikeLockRail_175"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_177" type="MeshInstance3D" parent="Dock13/BikeLockRail_175"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock13/BikeLockRail_175"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock13/BikeLockRail_175"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock13/BikeLockRail_175/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock13"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock13/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock13/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock13/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_178" type="MeshInstance3D" parent="Dock13"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_179" type="Node3D" parent="Dock13"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock13/BikeLockRail_179"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock13/BikeLockRail_179"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_180" type="MeshInstance3D" parent="Dock13/BikeLockRail_179"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_181" type="MeshInstance3D" parent="Dock13/BikeLockRail_179"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock13/BikeLockRail_179"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock13/BikeLockRail_179"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock13/BikeLockRail_179/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock13"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock13/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock13/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock13/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_182" type="MeshInstance3D" parent="Dock13"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock14" type="Node3D" parent="."]
+position = Vector3(77.4, 0, 102.8)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock14"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock14"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock14"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock14/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock14"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock14"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "体育馆"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock14"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock14"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock14/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock14/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_183" type="MeshInstance3D" parent="Dock14/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_184" type="MeshInstance3D" parent="Dock14/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock14/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock14/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock14/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock14"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock14/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock14/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock14/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock14"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_185" type="Node3D" parent="Dock14"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock14/BikeLockRail_185"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock14/BikeLockRail_185"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_186" type="MeshInstance3D" parent="Dock14/BikeLockRail_185"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_187" type="MeshInstance3D" parent="Dock14/BikeLockRail_185"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock14/BikeLockRail_185"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock14/BikeLockRail_185"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock14/BikeLockRail_185/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock14"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock14/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock14/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock14/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_188" type="MeshInstance3D" parent="Dock14"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_189" type="Node3D" parent="Dock14"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock14/BikeLockRail_189"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock14/BikeLockRail_189"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_190" type="MeshInstance3D" parent="Dock14/BikeLockRail_189"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_191" type="MeshInstance3D" parent="Dock14/BikeLockRail_189"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock14/BikeLockRail_189"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock14/BikeLockRail_189"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock14/BikeLockRail_189/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock14"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock14/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock14/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock14/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_192" type="MeshInstance3D" parent="Dock14"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_193" type="Node3D" parent="Dock14"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock14/BikeLockRail_193"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock14/BikeLockRail_193"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_194" type="MeshInstance3D" parent="Dock14/BikeLockRail_193"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_195" type="MeshInstance3D" parent="Dock14/BikeLockRail_193"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock14/BikeLockRail_193"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock14/BikeLockRail_193"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock14/BikeLockRail_193/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock14"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock14/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock14/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock14/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_196" type="MeshInstance3D" parent="Dock14"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock15" type="Node3D" parent="."]
+position = Vector3(35, 0, 43)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock15"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock15"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock15"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock15/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock15"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock15"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "操场"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock15"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock15"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock15/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock15/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_197" type="MeshInstance3D" parent="Dock15/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_198" type="MeshInstance3D" parent="Dock15/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock15/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock15/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock15/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock15"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock15/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock15/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock15/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock15"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_199" type="Node3D" parent="Dock15"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock15/BikeLockRail_199"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock15/BikeLockRail_199"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_200" type="MeshInstance3D" parent="Dock15/BikeLockRail_199"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_201" type="MeshInstance3D" parent="Dock15/BikeLockRail_199"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock15/BikeLockRail_199"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock15/BikeLockRail_199"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock15/BikeLockRail_199/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock15"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock15/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock15/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock15/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_202" type="MeshInstance3D" parent="Dock15"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_203" type="Node3D" parent="Dock15"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock15/BikeLockRail_203"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock15/BikeLockRail_203"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_204" type="MeshInstance3D" parent="Dock15/BikeLockRail_203"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_205" type="MeshInstance3D" parent="Dock15/BikeLockRail_203"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock15/BikeLockRail_203"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock15/BikeLockRail_203"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock15/BikeLockRail_203/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock15"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock15/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock15/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock15/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_206" type="MeshInstance3D" parent="Dock15"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_207" type="Node3D" parent="Dock15"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock15/BikeLockRail_207"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock15/BikeLockRail_207"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_208" type="MeshInstance3D" parent="Dock15/BikeLockRail_207"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_209" type="MeshInstance3D" parent="Dock15/BikeLockRail_207"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock15/BikeLockRail_207"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock15/BikeLockRail_207"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock15/BikeLockRail_207/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock15"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock15/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock15/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock15/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_210" type="MeshInstance3D" parent="Dock15"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock16" type="Node3D" parent="."]
+position = Vector3(53.5, 0, -128.6)
+rotation = Vector3(0, 0, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock16"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock16"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock16"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock16/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock16"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock16"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "科学园"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock16"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock16"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock16/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock16/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_211" type="MeshInstance3D" parent="Dock16/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_212" type="MeshInstance3D" parent="Dock16/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock16/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock16/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock16/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock16"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock16/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock16/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock16/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock16"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_213" type="Node3D" parent="Dock16"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock16/BikeLockRail_213"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock16/BikeLockRail_213"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_214" type="MeshInstance3D" parent="Dock16/BikeLockRail_213"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_215" type="MeshInstance3D" parent="Dock16/BikeLockRail_213"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock16/BikeLockRail_213"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock16/BikeLockRail_213"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock16/BikeLockRail_213/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock16"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock16/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock16/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock16/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_216" type="MeshInstance3D" parent="Dock16"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_217" type="Node3D" parent="Dock16"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock16/BikeLockRail_217"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock16/BikeLockRail_217"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_218" type="MeshInstance3D" parent="Dock16/BikeLockRail_217"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_219" type="MeshInstance3D" parent="Dock16/BikeLockRail_217"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock16/BikeLockRail_217"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock16/BikeLockRail_217"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock16/BikeLockRail_217/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock16"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock16/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock16/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock16/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_220" type="MeshInstance3D" parent="Dock16"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_221" type="Node3D" parent="Dock16"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock16/BikeLockRail_221"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock16/BikeLockRail_221"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_222" type="MeshInstance3D" parent="Dock16/BikeLockRail_221"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_223" type="MeshInstance3D" parent="Dock16/BikeLockRail_221"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock16/BikeLockRail_221"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock16/BikeLockRail_221"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock16/BikeLockRail_221/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock16"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock16/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock16/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock16/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_224" type="MeshInstance3D" parent="Dock16"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="Dock17" type="Node3D" parent="."]
+position = Vector3(-23.3, -4.2, 20.82)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="ParkingPad" type="MeshInstance3D" parent="Dock17"]
+position = Vector3(0, 0.031, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 0
+
+[node name="ParkingPost" type="MeshInstance3D" parent="Dock17"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="ParkingPostCollision" type="StaticBody3D" parent="Dock17"]
+position = Vector3(3.6, 0.705, -0.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock17/ParkingPostCollision"]
+shape = SubResource("R5")
+
+[node name="ParkingSign" type="MeshInstance3D" parent="Dock17"]
+position = Vector3(3.6, 1.37, -0.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="Dock17"]
+position = Vector3(3.6, 1.43, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "地下车库"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00256
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="Use" type="Label3D" parent="Dock17"]
+position = Vector3(3.6, 1.23, -0.794)
+rotation = Vector3(0, 0, 0)
+text = "共享单车"
+font = ExtResource("S1")
+font_size = 80
+pixel_size = 0.00187
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="BikeLockRail" type="Node3D" parent="Dock17"]
+position = Vector3(-2.07, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock17/BikeLockRail"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock17/BikeLockRail"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_225" type="MeshInstance3D" parent="Dock17/BikeLockRail"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_226" type="MeshInstance3D" parent="Dock17/BikeLockRail"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock17/BikeLockRail"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock17/BikeLockRail"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock17/BikeLockRail/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike0" type="Node3D" parent="Dock17"]
+script = ExtResource("S2")
+position = Vector3(-2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock17/ParkedBike0"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock17/ParkedBike0"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock17/ParkedBike0/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot" type="MeshInstance3D" parent="Dock17"]
+position = Vector3(-2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_227" type="Node3D" parent="Dock17"]
+position = Vector3(-0.37, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock17/BikeLockRail_227"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock17/BikeLockRail_227"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_228" type="MeshInstance3D" parent="Dock17/BikeLockRail_227"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_229" type="MeshInstance3D" parent="Dock17/BikeLockRail_227"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock17/BikeLockRail_227"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock17/BikeLockRail_227"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock17/BikeLockRail_227/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike1" type="Node3D" parent="Dock17"]
+script = ExtResource("S2")
+position = Vector3(-0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock17/ParkedBike1"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock17/ParkedBike1"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock17/ParkedBike1/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_230" type="MeshInstance3D" parent="Dock17"]
+position = Vector3(-0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_231" type="Node3D" parent="Dock17"]
+position = Vector3(1.33, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock17/BikeLockRail_231"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock17/BikeLockRail_231"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_232" type="MeshInstance3D" parent="Dock17/BikeLockRail_231"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_233" type="MeshInstance3D" parent="Dock17/BikeLockRail_231"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock17/BikeLockRail_231"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock17/BikeLockRail_231"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock17/BikeLockRail_231/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike2" type="Node3D" parent="Dock17"]
+script = ExtResource("S2")
+position = Vector3(0.85, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock17/ParkedBike2"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock17/ParkedBike2"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock17/ParkedBike2/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_234" type="MeshInstance3D" parent="Dock17"]
+position = Vector3(0.85, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0
+
+[node name="BikeLockRail_235" type="Node3D" parent="Dock17"]
+position = Vector3(3.03, 0, 0.31)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AnchorPlate" type="MeshInstance3D" parent="Dock17/BikeLockRail_235"]
+position = Vector3(-0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright" type="MeshInstance3D" parent="Dock17/BikeLockRail_235"]
+position = Vector3(-0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="AnchorPlate_236" type="MeshInstance3D" parent="Dock17/BikeLockRail_235"]
+position = Vector3(0.244, 0.055, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="Upright_237" type="MeshInstance3D" parent="Dock17/BikeLockRail_235"]
+position = Vector3(0.244, 0.251, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="LockBar" type="MeshInstance3D" parent="Dock17/BikeLockRail_235"]
+position = Vector3(0, 0.437, 0)
+rotation = Vector3(1.5708, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="LockRailCollision" type="StaticBody3D" parent="Dock17/BikeLockRail_235"]
+position = Vector3(0, 0.247, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock17/BikeLockRail_235/LockRailCollision"]
+shape = SubResource("R13")
+
+[node name="ParkedBike3" type="Node3D" parent="Dock17"]
+script = ExtResource("S2")
+position = Vector3(2.55, 0.049, 0.03)
+
+[node name="Model" instance=ExtResource("S3") parent="Dock17/ParkedBike3"]
+
+[node name="BicycleCollision" type="StaticBody3D" parent="Dock17/ParkedBike3"]
+position = Vector3(0, 0.46, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dock17/ParkedBike3/BicycleCollision"]
+shape = SubResource("R14")
+
+[node name="Slot_238" type="MeshInstance3D" parent="Dock17"]
+position = Vector3(2.55, 0.055, 0.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 0

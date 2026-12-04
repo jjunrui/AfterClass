@@ -1,0 +1,333 @@
+[gd_scene load_steps=21 format=3]
+
+[sub_resource type="StandardMaterial3D" id="R1"]
+albedo_color = Color(0.16078, 0.20392, 0.20392, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="TorusMesh" id="R2"]
+inner_radius = 0.284
+outer_radius = 0.320
+rings = 24
+ring_segments = 7
+material = SubResource("R1")
+
+[sub_resource type="StandardMaterial3D" id="R3"]
+albedo_color = Color(0.63137, 0.64706, 0.64314, 1)
+roughness = 0.56
+metallic_specular = 0.46
+texture_filter = 5
+metallic = 0.37
+
+[sub_resource type="CylinderMesh" id="R4"]
+material = SubResource("R3")
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.1
+radial_segments = 10
+rings = 0
+
+[sub_resource type="BoxMesh" id="R5"]
+material = SubResource("R3")
+size = Vector3(0.014, 0.558, 0.009)
+
+[sub_resource type="StandardMaterial3D" id="R6"]
+albedo_color = Color(0.7451, 0.61176, 0.38431, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R7"]
+material = SubResource("R6")
+size = Vector3(0.054, 0.56639, 0.054)
+
+[sub_resource type="BoxMesh" id="R8"]
+material = SubResource("R6")
+size = Vector3(0.054, 0.60075, 0.054)
+
+[sub_resource type="BoxMesh" id="R9"]
+material = SubResource("R6")
+size = Vector3(0.054, 0.40311, 0.054)
+
+[sub_resource type="BoxMesh" id="R10"]
+material = SubResource("R6")
+size = Vector3(0.054, 0.40719, 0.054)
+
+[sub_resource type="BoxMesh" id="R11"]
+material = SubResource("R6")
+size = Vector3(0.054, 0.50448, 0.054)
+
+[sub_resource type="BoxMesh" id="R12"]
+material = SubResource("R6")
+size = Vector3(0.054, 0.4993, 0.054)
+
+[sub_resource type="BoxMesh" id="R13"]
+material = SubResource("R1")
+size = Vector3(0.19, 0.071, 0.27)
+
+[sub_resource type="StandardMaterial3D" id="R14"]
+albedo_color = Color(0.30196, 0.33725, 0.34118, 1)
+roughness = 0.53
+metallic_specular = 0.35
+texture_filter = 5
+metallic = 0.17
+
+[sub_resource type="BoxMesh" id="R15"]
+material = SubResource("R14")
+size = Vector3(0.061, 0.27, 0.074)
+
+[sub_resource type="BoxMesh" id="R16"]
+material = SubResource("R1")
+size = Vector3(0.52, 0.045, 0.048)
+
+[sub_resource type="StandardMaterial3D" id="R17"]
+albedo_color = Color(0.31373, 0.44314, 0.42353, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R18"]
+material = SubResource("R17")
+size = Vector3(0.35, 0.045, 0.29)
+
+[sub_resource type="BoxMesh" id="R19"]
+material = SubResource("R17")
+size = Vector3(0.035, 0.161, 0.295)
+
+[sub_resource type="BoxMesh" id="R20"]
+material = SubResource("R17")
+size = Vector3(0.314, 0.158, 0.03)
+
+[node name="SharedBike" type="Node3D"]
+
+[node name="Wheel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, -0.57)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 1
+
+[node name="Hub" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.325, -0.57)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="Spoke" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, -0.57)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Spoke_1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, -0.57)
+rotation = Vector3(0.3927, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Spoke_2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, -0.57)
+rotation = Vector3(0.7854, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Spoke_3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, -0.57)
+rotation = Vector3(1.1781, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Spoke_4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, -0.57)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Spoke_5" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, -0.57)
+rotation = Vector3(1.9635, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Spoke_6" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, -0.57)
+rotation = Vector3(2.35619, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Spoke_7" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, -0.57)
+rotation = Vector3(2.74889, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Wheel_8" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, 0.57)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 1
+
+[node name="Hub_9" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.325, 0.57)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="Spoke_10" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, 0.57)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Spoke_11" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, 0.57)
+rotation = Vector3(0.3927, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Spoke_12" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, 0.57)
+rotation = Vector3(0.7854, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Spoke_13" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, 0.57)
+rotation = Vector3(1.1781, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Spoke_14" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, 0.57)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Spoke_15" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, 0.57)
+rotation = Vector3(1.9635, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Spoke_16" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, 0.57)
+rotation = Vector3(2.35619, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="Spoke_17" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, 0.57)
+rotation = Vector3(2.74889, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 0
+
+[node name="FrameTube" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.53, 0.38)
+rotation = Vector3(-0.73544, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="FrameTube_18" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.725, -0.11)
+rotation = Vector3(-1.62075, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R8")
+cast_shadow = 1
+
+[node name="FrameTube_19" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.525, -0.49)
+rotation = Vector3(-2.73344, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="FrameTube_20" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.525, -0.485)
+rotation = Vector3(0.43069, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R10")
+cast_shadow = 1
+
+[node name="FrameTube_21" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.515, -0.24)
+rotation = Vector3(2.45447, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="FrameTube_22" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.53, 0.055)
+rotation = Vector3(0.57134, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="Seat" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.815, 0.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R13")
+cast_shadow = 1
+
+[node name="HandlebarStem" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.844, -0.43)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R15")
+cast_shadow = 1
+
+[node name="Handlebars" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.978, -0.41)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R16")
+cast_shadow = 1
+
+[node name="BasketFloor" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.81, -0.677)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R18")
+cast_shadow = 1
+
+[node name="BasketWall" type="MeshInstance3D" parent="."]
+position = Vector3(-0.16, 0.905, -0.677)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="BasketWall_23" type="MeshInstance3D" parent="."]
+position = Vector3(0.16, 0.905, -0.677)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrontBasketWall" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.907, -0.819)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R20")
+cast_shadow = 1

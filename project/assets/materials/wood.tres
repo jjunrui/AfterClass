@@ -1,0 +1,19 @@
+[gd_resource type="NoiseTexture2D" load_steps=3 format=3]
+
+[sub_resource type="Gradient" id="Response"]
+colors = PackedColorArray(0.74, 0.68, 0.60, 1, 1.0, 0.98, 0.94, 1)
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+noise_type = 3
+seed = 83
+frequency = 0.079
+fractal_octaves = 3
+fractal_gain = 0.46
+
+[resource]
+width = 256
+height = 256
+seamless = true
+generate_mipmaps = true
+color_ramp = SubResource("Response")
+noise = SubResource("Noise")

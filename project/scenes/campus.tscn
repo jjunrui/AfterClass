@@ -1,0 +1,126 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Shader" path="res://shaders/campus_sky.gdshader" id="S1"]
+
+[ext_resource type="Script" path="res://scripts/campus_weather.gd" id="S2"]
+
+[ext_resource type="PackedScene" path="res://scenes/grounds.tscn" id="S3"]
+
+[ext_resource type="PackedScene" path="res://scenes/academic_ring.tscn" id="S4"]
+
+[ext_resource type="PackedScene" path="res://scenes/dining_hall.tscn" id="S5"]
+
+[ext_resource type="PackedScene" path="res://scenes/underground.tscn" id="S6"]
+
+[ext_resource type="PackedScene" path="res://scenes/athletics.tscn" id="S7"]
+
+[ext_resource type="PackedScene" path="res://scenes/gymnasium.tscn" id="S8"]
+
+[ext_resource type="PackedScene" path="res://scenes/library.tscn" id="S9"]
+
+[ext_resource type="PackedScene" path="res://scenes/dormitory.tscn" id="S10"]
+
+[ext_resource type="PackedScene" path="res://scenes/science_garden.tscn" id="S11"]
+
+[ext_resource type="PackedScene" path="res://scenes/bike_stations.tscn" id="S12"]
+
+[ext_resource type="PackedScene" path="res://scenes/walker.tscn" id="S13"]
+
+[ext_resource type="PackedScene" path="res://scenes/campus_hud.tscn" id="S14"]
+
+[ext_resource type="Script" path="res://scripts/campus_session.gd" id="S15"]
+
+[sub_resource type="ShaderMaterial" id="R1"]
+shader = ExtResource("S1")
+
+[sub_resource type="Sky" id="R2"]
+sky_material = SubResource("R1")
+process_mode = 3
+radiance_size = 3
+
+[sub_resource type="Environment" id="R3"]
+background_mode = 2
+sky = SubResource("R2")
+ambient_light_source = 2
+ambient_light_color = Color(0.92157, 0.91373, 0.88235, 1)
+ambient_light_energy = 0.83
+ambient_light_sky_contribution = 0.10
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_agx_white = 7.0
+tonemap_agx_contrast = 0.98
+tonemap_exposure = 1.14
+adjustment_enabled = true
+adjustment_saturation = 1.05
+ssao_enabled = true
+ssao_radius = 1.15
+ssao_intensity = 0.85
+fog_enabled = true
+fog_density = 0.0007
+fog_sky_affect = 0.0
+fog_light_color = Color(0.70588, 0.79608, 0.87843, 1)
+
+[node name="Campus" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("R3")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.79, -0.82, 0)
+light_color = Color(0.92941, 0.91373, 0.87059, 1)
+light_energy = 0.92
+shadow_enabled = true
+shadow_bias = 0.092
+shadow_normal_bias = 1.33
+directional_shadow_max_distance = 108
+directional_shadow_fade_start = 0.82
+directional_shadow_split_1 = 0.10
+directional_shadow_split_2 = 0.27
+directional_shadow_split_3 = 0.58
+directional_shadow_blend_splits = true
+directional_shadow_mode = 2
+light_angular_distance = 0.16
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+light_color = Color(0.54902, 0.64706, 0.78824, 1)
+light_energy = 0.0
+shadow_enabled = true
+directional_shadow_max_distance = 104
+directional_shadow_mode = 2
+shadow_normal_bias = 1.1
+
+[node name="CampusWeather" type="Node3D" parent="."]
+script = ExtResource("S2")
+
+[node name="Grounds" instance=ExtResource("S3") parent="."]
+
+[node name="AcademicRing" instance=ExtResource("S4") parent="."]
+
+[node name="DiningHall" instance=ExtResource("S5") parent="."]
+position = Vector3(-39.5, 0, -84)
+
+[node name="Underground" instance=ExtResource("S6") parent="."]
+position = Vector3(-47, 0, 22)
+
+[node name="Athletics" instance=ExtResource("S7") parent="."]
+
+[node name="Gymnasium" instance=ExtResource("S8") parent="."]
+position = Vector3(43, 0, 73)
+
+[node name="Library" instance=ExtResource("S9") parent="."]
+position = Vector3(-120, 0, -48)
+
+[node name="Dormitory" instance=ExtResource("S10") parent="."]
+
+[node name="ScienceGarden" instance=ExtResource("S11") parent="."]
+position = Vector3(51, 0, -104)
+
+[node name="BikeStations" instance=ExtResource("S12") parent="."]
+
+[node name="Walker" instance=ExtResource("S13") parent="."]
+position = Vector3(-75, 0.1, 140.65)
+
+[node name="CampusHUD" instance=ExtResource("S14") parent="."]
+
+[node name="CampusSession" type="Node" parent="."]
+script = ExtResource("S15")

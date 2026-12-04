@@ -1,0 +1,17 @@
+[gd_resource type="NoiseTexture2D" load_steps=2 format=3]
+
+[sub_resource type="FastNoiseLite" id="Grain"]
+noise_type = 3
+seed = 83
+frequency = 0.079
+fractal_octaves = 3
+fractal_gain = 0.46
+
+[resource]
+width = 256
+height = 256
+seamless = true
+generate_mipmaps = true
+as_normal_map = true
+bump_strength = 2.4
+noise = SubResource("Grain")
