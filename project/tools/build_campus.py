@@ -11,12 +11,12 @@ from zlib import compress, crc32
 from site_layout import EAST, GATE_X, GYM_POSITION, NORTH, NORTHEAST_GATE_Z, SOUTH, WEST
 
 PROJECT = Path(__file__).resolve().parents[1]
-SCENES = PROJECT / "scenes"
+
 ASSETS = PROJECT / "assets"
 PALETTE = {
-    "concrete": "8d8b82", "paving": "a8a397", "paver_dark": "85877e", "courtyard_paving": "a8a397",
+    "concrete": "8d8b82", "paving": "b4b0a5", "paver_dark": "85877e", "courtyard_paving": "b4b0a5",
     "tile_edge": "a39d90", "road": "424645", "road_line": "ada799",
-    "curb": "b8b2a5", "grass": "667253", "grass_dark": "566349",
+    "curb": "b8b2a5", "grass": "729452", "grass_dark": "537948",
     "hedge": "56644d", "trunk": "60574b", "branch": "736857",
     "leaf_dark": "515e45", "leaf": "60714e", "leaf_light": "747f56",
     "leaf_gold": "918562", "wall": "c5bdae", "wall_light": "d4d0c6",
@@ -26,20 +26,20 @@ PALETTE = {
     "ochre_brick": "fff8e9", "cream_stone": "e9ddc4", "bronze_frame": "3b392f",
     "roof": "504740", "roof_light": "685649", "shadow": "665f57",
     "glass": "93a5a3", "glass_dark": "617a7f", "window_glass": "a6b6b6",
-    "wood": "a18264", "wood_light": "b59a79", "wood_dark": "715a47", "desk_leg": "546763",
-    "tile": "aba391", "tile_warm": "a89f8c", "tile_cool": "9eaaa4",
+    "wood": "aa7951", "wood_light": "c89f71", "wood_dark": "715a47", "desk_leg": "546763",
+    "tile": "c4bca9", "tile_warm": "c6bca8", "tile_cool": "a6b6b1",
     "board": "35534f", "chalk": "deded3", "red": "9c4e46",
     "amber": "be9c62", "court": "916e5d", "court_alt": "a47f6b",
     "court_green": "647e6c", "court_line": "e6e0cf", "blue_paint": "4b6f7c",
     "lamp": "f0ebda", "switch_glow": "e8a66b", "silver": "a1a5a4", "soil": "7d6851",
     "grey_white": "c5c4b8", "cloud": "c9c7bc", "haze": "819290", "haze_light": "9da69e",
-    "track": "975848", "field": "6a7852", "field_dark": "61704d",
+    "track": "b4513e", "field": "669455", "field_dark": "56854c",
     "garden_gravel": "a49783", "foliage": "53664b", "foliage_light": "72815b",
     "kitchen_tile": "abb6a4", "key_white": "e2dfcf", "key_black": "343736",
     "instrument": "775946", "lab_surface": "626c65",
     "roof_metal": "646d6d", "oxide_steel": "4d5a5c", "gym_padding": "485b6c",
     "gym_wood": "c0a385", "wood_seam": "9f8268", "seat_shell": "505e66",
-    "badminton_mat": "587467", "court_apron": "747c76", "court_blue": "516a76",
+    "badminton_mat": "587467", "court_apron": "747c76", "court_blue": "386d87",
     "court_net": "737e77", "muted_orange": "af664c",
     "blackboard": "263d35", "desk_blue": "426678", "book_burgundy": "9c4a43",
     "rice": "fbf1dc", "egg": "e8b33e", "tomato": "bc4834", "braised": "8b4a31",
@@ -49,7 +49,7 @@ PALETTE = {
     "curtain": "627c8b", "linen": "b4ae97", "fabric_tie": "857763",
 }
 MINERAL = {"concrete", "paving", "paver_dark", "courtyard_paving", "road", "curb", "wall", "wall_light",
-           "cream_stone", "skirting", "roof", "tile", "tile_warm", "tile_cool",
+           "cream_stone", "skirting", "roof", "tile", "tile_warm", "tile_cool", "kitchen_tile",
            "track", "court", "court_apron", "court_blue", "badminton_mat", "garden_gravel"}
 WOOD = {"wood", "wood_light", "wood_dark", "gym_wood"}
 VEGETATION = {"grass", "grass_dark", "field", "field_dark", "soil"}
@@ -89,6 +89,7 @@ class Scene:
         self.ids = count(1)
         self.names = set()
         self.interior_layer = 0
+        self.weather_surfaces = set()
         self.add(name, "Node3D", None)
 
     @contextmanager
@@ -106,30 +107,52 @@ class Scene:
             self.resources[key] = f"R{len(self.resources) + 1}"
         return f'SubResource("{self.resources[key]}")'
 
+    def outdoor_material(self, paint):
+        paver = paint in PAVERS
+        base = "paving" if paver else "aggregate"
+
+        def texture(name):
+            return self.external_resource("Texture2D", "assets/materials/" + name)
+
+        return self.resource("ShaderMaterial",
+            shader=self.external_resource("Shader", "game/weather/outdoor_surface.gdshader"),
+            **{"shader_parameter/tint": color(paint),
+               "shader_parameter/diffuse_map": texture(base + ".png"),
+               "shader_parameter/relief_map": texture(base + "_normal.png"),
+               "shader_parameter/moisture_map": texture("ground.tres"),
+               "shader_parameter/frequency": "0.72" if paver else "1.25",
+               "shader_parameter/absorbency": "0.72" if paint in {"track", "court_blue"} else "0.0",
+               "shader_parameter/courtyard": str(paint == "courtyard_paving").lower()})
+
     def material(self, paint):
         properties = {"albedo_color": color(paint), "roughness": "0.88",
                       "metallic_specular": "0.31", "texture_filter": "5"}
-        if paint == "courtyard_paving" or (self.name in {"Grounds", "Athletics"} and paint in {
-            "road", "paving", "paver_dark", "concrete", "track", "court", "court_apron", "court_blue",
-        }):
-            properties["metadata/weather_exposed"] = "true"
-            properties["metadata/wet_roughness"] = (
-                "0.54" if paint in {"track", "court", "court_blue"} else "0.37")
         category = "mineral" if paint in MINERAL else "wood" if paint in WOOD else (
             "ground" if paint in VEGETATION else None)
         if category:
-            scale = {"mineral": (0.72, 0.72, 0.72), "wood": (1.58, 0.37, 0.14),
+            scale = {"mineral": (0.72, 0.72, 0.72), "wood": (0.23, 1.35, 1.64),
                      "ground": (0.27, 0.27, 0.27)}[category]
-            texture = "paving.png" if paint in PAVERS else category + ".tres"
+            texture = category + ".tres"
+            if paint in PAVERS:
+                texture = "paving.png"
+            elif paint in GLAZED:
+                texture, scale = "terrazzo.png", (0.42,) * 3
+            elif paint in VEGETATION:
+                texture, scale = "turf.png", (0.56,) * 3
             properties.update(albedo_texture=self.external_resource("Texture2D", "assets/materials/" + texture),
                               uv1_scale=vector(scale), uv1_triplanar="true", uv1_world_triplanar="true",
                               uv1_triplanar_sharpness="6.0")
             if paint in PAVERS:
                 self._relief(properties, "paving_normal.png", "0.46")
-            elif paint in {"concrete", "wall", "wall_light", "cream_stone", "skirting", "road"}:
+            elif paint in GLAZED:
+                self._relief(properties, "terrazzo_normal.png", "0.78")
+            elif paint in {"wall", "wall_light", "skirting"}:
+                self._relief(properties, "mineral_normal.tres", "0.075")
+            elif paint in {"concrete", "cream_stone", "road"}:
                 self._relief(properties, "mineral_normal.tres", "0.26")
             elif paint in WOOD:
-                self._relief(properties, "wood_normal.tres", "0.21")
+                self._relief(properties, "wood_normal.tres", "0.14")
+                properties.update(roughness="0.46", metallic_specular="0.38")
         if paint in MASONRY:
             texture_name = "ochre_brick"
             if self.name in DISTRICT_MASONRY:
@@ -142,14 +165,14 @@ class Scene:
             )
             self._relief(properties, "brick_normal.png", "0.58")
         if paint in GLAZED:
-            properties.update(roughness="0.55", metallic_specular="0.39")
+            properties.update(roughness="0.40", metallic_specular="0.41")
         if paint in PAINTED_METAL:
             properties.update(roughness="0.53", metallic="0.17", metallic_specular="0.35")
         if paint in {"curtain", "linen"}:
             properties.update(roughness="0.97", metallic_specular="0.12")
         if paint in {"lamp", "switch_glow"}:
             properties.update(emission_enabled="true", emission=color(paint),
-                              emission_energy_multiplier="1.45")
+                              emission_energy_multiplier="2.0")
         if paint in {"glass", "glass_dark"}:
             properties.update(roughness="0.39", metallic_specular="0.48")
         if paint in {"roof_metal", "oxide_steel", "silver"}:
@@ -188,7 +211,7 @@ class Scene:
         properties = {"position": vector(pos)} if pos else {}
         if yaw:
             properties["rotation"] = vector((0, yaw, 0))
-        instance = self.external_resource("PackedScene", "scenes/" + path)
+        instance = self.external_resource("PackedScene", path)
         return self.add(name, instance, parent, **properties)
 
     def surface(self, name, file, paint, strips, parent="."):
@@ -203,10 +226,13 @@ class Scene:
                 # Wavefront faces are counterclockwise when viewed from above.
                 lines.append(f"f {a}//1 {a + 1}//1 {a + 3}//1 {a + 2}//1")
             index += 2 * len(left)
-        (ASSETS / file).write_text("\n".join(lines) + "\n", encoding="ascii")
+        (ASSETS / file).write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
         mesh = self.external_resource("Mesh", "assets/" + file)
-        self.add(name, "MeshInstance3D", parent, mesh=mesh,
-                 material_override=self.material(paint), cast_shadow="0")
+        exposed = paint == "track"
+        material = self.outdoor_material(paint) if exposed else self.material(paint)
+        node = self.add(name, "MeshInstance3D", parent, mesh=mesh, material_override=material, cast_shadow="0")
+        if exposed:
+            self.weather_surfaces.add(node)
 
     def shape(self, name, pos, size, parent=".", rot=(0, 0, 0)):
         body = self.add(name + "Collision", "StaticBody3D", parent,
@@ -220,9 +246,12 @@ class Scene:
                         cast_shadow="1" if shadow else "0", **self._interior_layers())
 
     def box(self, name, pos, size, paint, parent=".", solid=False, rot=(0, 0, 0),
-            shadow=True, occludes=False):
-        mesh = self.resource("BoxMesh", material=self.material(paint), size=vector(size))
+            shadow=True, occludes=False, exposed=False):
+        material = self.outdoor_material(paint) if exposed else self.material(paint)
+        mesh = self.resource("BoxMesh", material=material, size=vector(size))
         visual = self.mesh(name, pos, mesh, parent, rot=rot, shadow=shadow)
+        if exposed:
+            self.weather_surfaces.add(visual)
         if occludes:
             # Inset the occluder so it never extends past the opaque geometry.
             inset = tuple(dimension - 0.04 for dimension in size)
@@ -298,15 +327,19 @@ class Scene:
             header += f" instance={kind}" if kind.startswith("ExtResource") else f' type="{kind}"'
             if parent is not None:
                 header += f' parent="{parent}"'
+            path = name if parent in (None, ".") else f"{parent}/{name}"
+            if path in self.weather_surfaces:
+                header += ' groups=["weather_surfaces"]'
             lines.append(header + "]")
             lines.extend(f"{key} = {value}" for key, value in properties.items())
             lines.append("")
-        (SCENES / filename).write_text("\n".join(lines), encoding="utf-8")
+        (PROJECT / filename).parent.mkdir(parents=True, exist_ok=True)
+        (PROJECT / filename).write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
 def campus():
     scene = Scene("Campus")
-    sky_shader = scene.external_resource("Shader", "shaders/campus_sky.gdshader")
+    sky_shader = scene.external_resource("Shader", "game/weather/campus_sky.gdshader")
     sky_material = scene.resource("ShaderMaterial", shader=sky_shader)
     sky = scene.resource("Sky", sky_material=sky_material, process_mode="3", radiance_size="3")
     environment = scene.resource(
@@ -314,38 +347,42 @@ def campus():
         ambient_light_color=color("ebe9e1"), ambient_light_energy="0.83",
         ambient_light_sky_contribution="0.10",
         reflected_light_source="2", tonemap_mode="4", tonemap_agx_white="7.0",
-        tonemap_agx_contrast="0.98", tonemap_exposure="1.14",
-        adjustment_enabled="true", adjustment_saturation="1.05",
-        ssao_enabled="true", ssao_radius="1.15", ssao_intensity="0.85",
+        tonemap_agx_contrast="1.12", tonemap_exposure="1.22",
+        adjustment_enabled="true", adjustment_saturation="1.10",
+        ssao_enabled="true", ssao_radius="0.82", ssao_intensity="1.70",
+        ssao_detail="0.86", ssao_power="1.48", ssao_light_affect="0.25",
+        glow_enabled="true", glow_intensity="0.38", glow_strength="0.88",
+        glow_blend_mode="0", glow_hdr_threshold="1.25", glow_hdr_scale="1.1",
         fog_enabled="true", fog_density="0.0007", fog_sky_affect="0.0",
         fog_light_color=color("b4cbe0"),
     )
     scene.add("WorldEnvironment", "WorldEnvironment", environment=environment)
     scene.add("Sun", "DirectionalLight3D", rotation=vector((-0.79, -0.82, 0.0)),
               light_color=color("ede9de"), light_energy="0.92",
-              shadow_enabled="true", shadow_bias="0.092", shadow_normal_bias="1.33",
+              shadow_enabled="true", shadow_bias="0.054", shadow_normal_bias="0.94",
               directional_shadow_max_distance="108", directional_shadow_fade_start="0.82",
               directional_shadow_split_1="0.10", directional_shadow_split_2="0.27",
               directional_shadow_split_3="0.58", directional_shadow_blend_splits="true",
-              directional_shadow_mode="2", light_angular_distance="0.16")
+              directional_shadow_mode="2", light_angular_distance="0.42")
     scene.add("Moon", "DirectionalLight3D", light_color=color("8ca5c9"), light_energy="0.0",
               shadow_enabled="true", directional_shadow_max_distance="104",
               directional_shadow_mode="2", shadow_normal_bias="1.1")
-    scene.scripted_node("CampusWeather", "scripts/campus_weather.gd")
-    scene.instance("Grounds", "grounds.tscn")
-    scene.instance("AcademicRing", "academic_ring.tscn")
-    scene.instance("DiningHall", "dining_hall.tscn", pos=(-39.5, 0.0, -84.0))
-    scene.instance("Underground", "underground.tscn", pos=(-47, 0, 22))
-    scene.instance("Athletics", "athletics.tscn")
-    scene.instance("Gymnasium", "gymnasium.tscn", pos=GYM_POSITION)
-    scene.instance("Library", "library.tscn", pos=(-120.0, 0.0, -48.0))
-    scene.instance("Dormitory", "dormitory.tscn")
-    scene.instance("ScienceGarden", "science_garden.tscn", pos=(51, 0, -104))
-    scene.instance("BikeStations", "bike_stations.tscn")
-    scene.instance("Walker", "walker.tscn", pos=(GATE_X, 0.10, SOUTH + 4.65))
-    scene.instance("CampusHUD", "campus_hud.tscn")
-    scene.add("CampusSession", "Node", script=scene.external_resource("Script", "scripts/campus_session.gd"))
-    scene.write("campus.tscn")
+    scene.scripted_node("TidalBay", "game/city/tidal_bay.gd")
+    scene.scripted_node("CampusWeather", "game/weather/campus_weather.gd")
+    scene.instance("Grounds", "game/world/grounds.tscn")
+    scene.instance("AcademicRing", "game/campus/academic_ring.tscn")
+    scene.instance("DiningHall", "game/campus/dining_hall.tscn", pos=(-39.5, 0.0, -84.0))
+    scene.instance("Underground", "game/world/underground.tscn", pos=(-47, 0, 22))
+    scene.instance("Athletics", "game/campus/athletics.tscn")
+    scene.instance("Gymnasium", "game/campus/gymnasium.tscn", pos=GYM_POSITION)
+    scene.instance("Library", "game/campus/library.tscn", pos=(-120.0, 0.0, -48.0))
+    scene.instance("Dormitory", "game/campus/dormitory.tscn")
+    scene.instance("ScienceGarden", "game/campus/science_garden.tscn", pos=(51, 0, -104))
+    scene.instance("BikeStations", "game/bikes/bike_stations.tscn")
+    scene.instance("Walker", "game/player/walker.tscn", pos=(GATE_X, 0.10, SOUTH + 4.65))
+    scene.instance("CampusHUD", "game/ui/campus_hud.tscn")
+    scene.add("CampusSession", "Node", script=scene.external_resource("Script", "game/network/campus_session.gd"))
+    scene.write("game/core/campus.tscn")
 
 
 def tree(scene, x, z, height, seed, parent, base=0.0):
@@ -410,9 +447,11 @@ def boundary(scene):
     for name, x1, z1, x2, z2 in (
         ("RoadWest", WEST, SOUTH, GATE_X - 3.65, SOUTH),
         ("RoadEast", GATE_X + 3.65, SOUTH, EAST, SOUTH),
-        ("West", WEST, NORTH, WEST, SOUTH),
+        ("WestNorth", WEST, NORTH, WEST, 44.35),
+        ("WestSouth", WEST, 51.65, WEST, SOUTH),
         ("EastNorth", EAST, NORTH, EAST, NORTHEAST_GATE_Z - 3.65),
-        ("EastSouth", EAST, NORTHEAST_GATE_Z + 3.65, EAST, SOUTH),
+        ("EastMiddle", EAST, NORTHEAST_GATE_Z + 3.65, EAST, 44.35),
+        ("EastSouth", EAST, 51.65, EAST, SOUTH),
         ("North", WEST, NORTH, EAST, NORTH),
     ):
         span = hypot(x2 - x1, z2 - z1)
@@ -433,55 +472,7 @@ def boundary(scene):
             scene.box("Pier", (0, 0.90, z), (0.48, 1.8, 0.48), "brick_light", group)
             scene.box("PierCap", (0, 1.81, z), (0.58, 0.12, 0.58), "wall_light", group)
         scene.shape("Perimeter", (0, 0.92, 0), (0.50, 1.85, span), group)
-    scene.shape("StreetLimit", ((WEST + EAST) / 2, 1.4, SOUTH + 5.8),
-                (EAST - WEST, 2.8, 0.2), parent)
-    for x, name in ((WEST, "StreetWestLimit"), (EAST, "StreetEastLimit")):
-        scene.shape(name, (x, 1.2, SOUTH + 2.9), (0.25, 2.4, 5.8), parent)
 
-
-def court(scene):
-    group = scene.group("Playground", pos=(-15.8, 0, 5.0))
-    scene.box("CourtSurface", (0, 0.027, 0), (14.3, 0.046, 18.2), "court", group)
-    scene.box("BasketballSurface", (0, 0.052, 0), (10.02, 0.011, 15.58), "court_green", group)
-    y = 0.064
-    corners = [(-5, y, -7.78), (5, y, -7.78), (5, y, 7.78),
-               (-5, y, 7.78), (-5, y, -7.78)]
-    scene.chain("CourtBoundary", corners, 0.056, 0.004, "court_line", group)
-    scene.line("HalfCourt", (-5, y, 0), (5, y, 0), 0.056, 0.004, "court_line", group)
-    center = [[(r * cos(i * pi / 20), y + 0.009, r * sin(i * pi / 20))
-               for i in range(41)] for r in (1.468, 1.412)]
-    scene.surface("CenterCircle", "basketball_circle.obj", "court_line", [center], group)
-    for side in (-1, 1):
-        key = [(-1.62, y, side * 7.78), (-1.62, y, side * 4.95),
-               (1.62, y, side * 4.95), (1.62, y, side * 7.78)]
-        scene.chain("PaintedKey", key, 0.05, 0.004, "court_line", group)
-        arc = [(1.62 * cos(i * pi / 20), y, side * (4.95 - 1.62 * sin(i * pi / 20)))
-               for i in range(21)]
-        scene.chain("FreeThrowArc", arc, 0.05, 0.004, "court_line", group)
-        hoop = scene.group("Basket", group, (0, 0.05, side * 8.42), 0 if side < 0 else pi)
-        scene.box("Plinth", (0, 0.13, 0), (0.75, 0.26, 0.64), "concrete", hoop, solid=True)
-        scene.box("Post", (0, 1.59, 0), (0.12, 3.12, 0.12), "blue_paint", hoop)
-        scene.box("Support", (0, 2.96, 0.42), (0.10, 0.12, 0.88), "blue_paint", hoop)
-        scene.box("BackboardFrame", (0, 2.91, 0.85), (1.31, 0.81, 0.078), "blue_paint", hoop)
-        scene.box("Backboard", (0, 2.91, 0.897), (1.18, 0.68, 0.022), "white", hoop)
-        for x in (-0.23, 0.23):
-            scene.box("Target", (x, 2.90, 0.913), (0.026, 0.305, 0.009), "roof", hoop)
-        for j in (2.76, 3.05):
-            scene.box("Target", (0, j, 0.913), (0.47, 0.026, 0.009), "roof", hoop)
-        rim = scene.resource("TorusMesh", inner_radius="0.203", outer_radius="0.231",
-                             rings="24", ring_segments="6", material=scene.material("roof"))
-        scene.mesh("Rim", (0, 2.72, 1.167), rim, hoop)
-        for i in range(8):
-            a = i * pi / 4
-            scene.box("NetCord", (0.185 * cos(a), 2.60, 1.167 + 0.185 * sin(a)),
-                      (0.011, 0.24, 0.011), "white", hoop,
-                      rot=(-0.26 * sin(a), 0, 0.26 * cos(a)))
-    for x in (-6.64, -5.92, 5.92, 6.64):
-        scene.line("RunningLane", (x, 0.056, -8.89), (x, 0.056, 8.89), 0.043, 0.004,
-                   "court_line", group)
-    for x in (-6.29, 6.29):
-        scene.line("StartLine", (x - 0.34, 0.056, 6.65), (x + 0.34, 0.056, 6.65),
-                   0.046, 0.004, "court_line", group)
 
 
 def cabin(scene):
@@ -526,9 +517,9 @@ def window(scene, parent, x, y, z, width):
     scene.shape("WindowGlass", (x, y + 1.67, z), (width, 1.43, 0.10), parent)
 
 
-def pavement(scene, name, x, z, width, length, finish, parent=".", top=0.031):
+def pavement(scene, name, x, z, width, length, finish, parent=".", top=0.031, outdoor=True):
     scene.box(name, (x, top - 0.014, z), (width, 0.028, length), finish,
-              parent, shadow=False)
+              parent, shadow=False, exposed=outdoor and finish in PAVERS | {"road", "court_blue"})
 
 
 def direction_sign(scene, x, z, title, routes, yaw=0):
@@ -613,7 +604,7 @@ def science_garden():
     bench(scene, 18.96, -46.60, 0, ".")
     potting_station(scene, ".", (21.86, 0.026, -34.72))
     build_science_workshop(scene)
-    scene.write("science_garden.tscn")
+    scene.write("game/campus/science_garden.tscn")
 
 
 def build_brick_texture(filename, brick_color, mortar_color):

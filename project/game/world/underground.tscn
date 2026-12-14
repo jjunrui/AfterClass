@@ -1,0 +1,2104 @@
+[gd_scene load_steps=97 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/mineral.tres" id="S1"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/mineral_normal.tres" id="S2"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/paving.png" id="S3"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/paving_normal.png" id="S4"]
+
+[ext_resource type="Shader" path="res://game/weather/outdoor_surface.gdshader" id="S5"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/aggregate.png" id="S6"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/aggregate_normal.png" id="S7"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/ground.tres" id="S8"]
+
+[ext_resource type="SystemFont" path="res://assets/materials/sign_font.tres" id="S9"]
+
+[ext_resource type="Script" path="res://game/world/place_zone.gd" id="S10"]
+
+[sub_resource type="StandardMaterial3D" id="R1"]
+albedo_color = Color(0.55294, 0.5451, 0.5098, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+albedo_texture = ExtResource("S1")
+uv1_scale = Vector3(0.72, 0.72, 0.72)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 6.0
+normal_enabled = true
+normal_scale = 0.26
+normal_texture = ExtResource("S2")
+
+[sub_resource type="BoxMesh" id="R2"]
+material = SubResource("R1")
+size = Vector3(68, 0.24, 26.85)
+
+[sub_resource type="BoxOccluder3D" id="R3"]
+size = Vector3(67.96, 0.2, 26.81)
+
+[sub_resource type="BoxShape3D" id="R4"]
+size = Vector3(68, 0.24, 26.85)
+
+[sub_resource type="StandardMaterial3D" id="R5"]
+albedo_color = Color(0.52157, 0.52941, 0.49412, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+albedo_texture = ExtResource("S3")
+uv1_scale = Vector3(0.72, 0.72, 0.72)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 6.0
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("S4")
+
+[sub_resource type="BoxMesh" id="R6"]
+material = SubResource("R5")
+size = Vector3(60, 3.91, 0.28)
+
+[sub_resource type="BoxShape3D" id="R7"]
+size = Vector3(60, 3.91, 0.28)
+
+[sub_resource type="BoxMesh" id="R8"]
+material = SubResource("R5")
+size = Vector3(0.25, 3.86, 26.6)
+
+[sub_resource type="BoxShape3D" id="R9"]
+size = Vector3(0.25, 3.86, 26.6)
+
+[sub_resource type="BoxMesh" id="R10"]
+material = SubResource("R5")
+size = Vector3(0.3, 3.86, 9.7)
+
+[sub_resource type="BoxShape3D" id="R11"]
+size = Vector3(0.3, 3.86, 9.7)
+
+[sub_resource type="BoxMesh" id="R12"]
+material = SubResource("R5")
+size = Vector3(0.3, 3.86, 12.83)
+
+[sub_resource type="BoxShape3D" id="R13"]
+size = Vector3(0.3, 3.86, 12.83)
+
+[sub_resource type="StandardMaterial3D" id="R14"]
+albedo_color = Color(0.25882, 0.27451, 0.27059, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+albedo_texture = ExtResource("S1")
+uv1_scale = Vector3(0.72, 0.72, 0.72)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 6.0
+normal_enabled = true
+normal_scale = 0.26
+normal_texture = ExtResource("S2")
+
+[sub_resource type="BoxMesh" id="R15"]
+material = SubResource("R14")
+size = Vector3(7.91, 0.2, 18.31313)
+
+[sub_resource type="BoxShape3D" id="R16"]
+size = Vector3(7.91, 0.2, 18.31313)
+
+[sub_resource type="BoxMesh" id="R17"]
+material = SubResource("R1")
+size = Vector3(0.2, 4.44, 17.77)
+
+[sub_resource type="BoxShape3D" id="R18"]
+size = Vector3(0.2, 4.44, 17.77)
+
+[sub_resource type="StandardMaterial3D" id="R19"]
+albedo_color = Color(0.31373, 0.44314, 0.42353, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R20"]
+material = SubResource("R19")
+size = Vector3(0.11, 0.09, 21.95)
+
+[sub_resource type="BoxMesh" id="R21"]
+material = SubResource("R19")
+size = Vector3(0.07, 0.055, 21.95)
+
+[sub_resource type="BoxMesh" id="R22"]
+material = SubResource("R19")
+size = Vector3(0.041, 0.91, 0.042)
+
+[sub_resource type="MultiMesh" id="R23"]
+transform_format = 1
+mesh = SubResource("R22")
+instance_count = 60
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -10.61516, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -10.25533, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -9.89549, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -9.53566, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -9.17582, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -8.81598, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -8.45615, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -8.09631, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -7.73648, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -7.37664, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -7.0168, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -6.65697, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -6.29713, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -5.9373, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -5.57746, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -5.21762, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -4.85779, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -4.49795, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -4.13811, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -3.77828, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -3.41844, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -3.05861, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -2.69877, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -2.33893, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.9791, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.61926, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.25943, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.89959, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.53975, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.17992, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.17992, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.53975, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.89959, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.25943, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.61926, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.9791, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 2.33893, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 2.69877, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 3.05861, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 3.41844, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 3.77828, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 4.13811, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 4.49795, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 4.85779, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 5.21762, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 5.57746, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 5.9373, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 6.29713, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 6.65697, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 7.0168, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 7.37664, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 7.73648, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 8.09631, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 8.45615, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 8.81598, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 9.17582, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 9.53566, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 9.89549, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 10.25533, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 10.61516)
+
+[sub_resource type="BoxShape3D" id="R24"]
+size = Vector3(0.14, 1.13, 21.95)
+
+[sub_resource type="BoxMesh" id="R25"]
+material = SubResource("R1")
+size = Vector3(0.2, 4.44, 22.1)
+
+[sub_resource type="BoxShape3D" id="R26"]
+size = Vector3(0.2, 4.44, 22.1)
+
+[sub_resource type="BoxMesh" id="R27"]
+material = SubResource("R5")
+size = Vector3(8.13, 4.52, 0.25)
+
+[sub_resource type="BoxShape3D" id="R28"]
+size = Vector3(8.13, 4.52, 0.25)
+
+[sub_resource type="ShaderMaterial" id="R29"]
+shader = ExtResource("S5")
+shader_parameter/tint = Color(0.25882, 0.27451, 0.27059, 1)
+shader_parameter/diffuse_map = ExtResource("S6")
+shader_parameter/relief_map = ExtResource("S7")
+shader_parameter/moisture_map = ExtResource("S8")
+shader_parameter/frequency = 1.25
+shader_parameter/absorbency = 0.0
+shader_parameter/courtyard = false
+
+[sub_resource type="BoxMesh" id="R30"]
+material = SubResource("R29")
+size = Vector3(7.98, 0.028, 0.93)
+
+[sub_resource type="BoxMesh" id="R31"]
+material = SubResource("R19")
+size = Vector3(8.36, 0.66, 0.29)
+
+[sub_resource type="BoxMesh" id="R32"]
+material = SubResource("R19")
+size = Vector3(0.23, 2.48, 0.23)
+
+[sub_resource type="BoxShape3D" id="R33"]
+size = Vector3(0.23, 2.48, 0.23)
+
+[sub_resource type="BoxShape3D" id="R34"]
+size = Vector3(5.38, 0.2, 12.22042)
+
+[sub_resource type="BoxMesh" id="R35"]
+material = SubResource("R1")
+size = Vector3(5.38, 0.18, 0.47817)
+
+[sub_resource type="StandardMaterial3D" id="R36"]
+albedo_color = Color(0.63922, 0.61569, 0.56471, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R37"]
+material = SubResource("R36")
+size = Vector3(5.335, 0.018, 0.055)
+
+[sub_resource type="BoxMesh" id="R38"]
+material = SubResource("R5")
+size = Vector3(0.2, 4.31, 12.84)
+
+[sub_resource type="BoxShape3D" id="R39"]
+size = Vector3(0.2, 4.31, 12.84)
+
+[sub_resource type="StandardMaterial3D" id="R40"]
+albedo_color = Color(0.31373, 0.37255, 0.33725, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R41"]
+material = SubResource("R40")
+size = Vector3(0.11, 0.09, 12.71)
+
+[sub_resource type="BoxMesh" id="R42"]
+material = SubResource("R40")
+size = Vector3(0.07, 0.055, 12.71)
+
+[sub_resource type="BoxMesh" id="R43"]
+material = SubResource("R40")
+size = Vector3(0.041, 0.91, 0.042)
+
+[sub_resource type="MultiMesh" id="R44"]
+transform_format = 1
+mesh = SubResource("R43")
+instance_count = 34
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -5.99186, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -5.62871, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -5.26557, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -4.90243, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -4.53929, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -4.17614, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -3.813, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -3.44986, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -3.08671, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -2.72357, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -2.36043, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.99729, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.63414, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.271, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.90786, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.54471, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.18157, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.18157, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.54471, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.90786, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.271, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.63414, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.99729, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 2.36043, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 2.72357, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 3.08671, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 3.44986, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 3.813, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 4.17614, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 4.53929, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 4.90243, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 5.26557, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 5.62871, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 5.99186)
+
+[sub_resource type="BoxShape3D" id="R45"]
+size = Vector3(0.14, 1.13, 12.71)
+
+[sub_resource type="BoxMesh" id="R46"]
+material = SubResource("R40")
+size = Vector3(0.11, 0.09, 5.42)
+
+[sub_resource type="BoxMesh" id="R47"]
+material = SubResource("R40")
+size = Vector3(0.07, 0.055, 5.42)
+
+[sub_resource type="MultiMesh" id="R48"]
+transform_format = 1
+mesh = SubResource("R43")
+instance_count = 14
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -2.34867, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.98733, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.626, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.26467, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.90333, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.542, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.18067, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.18067, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.542, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.90333, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.26467, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.626, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.98733, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 2.34867)
+
+[sub_resource type="BoxShape3D" id="R49"]
+size = Vector3(0.14, 1.13, 5.42)
+
+[sub_resource type="BoxMesh" id="R50"]
+material = SubResource("R19")
+size = Vector3(5.64, 0.16, 3.85)
+
+[sub_resource type="BoxMesh" id="R51"]
+material = SubResource("R1")
+size = Vector3(5.49, 0.16, 26.8)
+
+[sub_resource type="BoxMesh" id="R52"]
+material = SubResource("R1")
+size = Vector3(48.74, 0.16, 26.8)
+
+[sub_resource type="BoxMesh" id="R53"]
+material = SubResource("R1")
+size = Vector3(5.5, 0.16, 8.6)
+
+[sub_resource type="BoxMesh" id="R54"]
+material = SubResource("R1")
+size = Vector3(5.5, 0.16, 5.4)
+
+[sub_resource type="StandardMaterial3D" id="R55"]
+albedo_color = Color(0.83137, 0.81569, 0.77647, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+albedo_texture = ExtResource("S1")
+uv1_scale = Vector3(0.72, 0.72, 0.72)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 6.0
+normal_enabled = true
+normal_scale = 0.075
+normal_texture = ExtResource("S2")
+
+[sub_resource type="BoxMesh" id="R56"]
+material = SubResource("R55")
+size = Vector3(0.53, 3.48, 0.53)
+
+[sub_resource type="BoxShape3D" id="R57"]
+size = Vector3(0.53, 3.48, 0.53)
+
+[sub_resource type="StandardMaterial3D" id="R58"]
+albedo_color = Color(0.7451, 0.61176, 0.38431, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R59"]
+material = SubResource("R58")
+size = Vector3(0.58, 0.42, 0.58)
+
+[sub_resource type="StandardMaterial3D" id="R60"]
+albedo_color = Color(0.94118, 0.92157, 0.8549, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+emission_enabled = true
+emission = Color(0.94118, 0.92157, 0.8549, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="R61"]
+material = SubResource("R60")
+size = Vector3(2.27, 0.098, 0.19)
+
+[sub_resource type="StandardMaterial3D" id="R62"]
+albedo_color = Color(0.67843, 0.6549, 0.6, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R63"]
+material = SubResource("R62")
+size = Vector3(0.074, 0.012, 4.52)
+
+[sub_resource type="MultiMesh" id="R64"]
+transform_format = 1
+mesh = SubResource("R63")
+instance_count = 14
+buffer = PackedFloat32Array(1, 0, 0, -26, 0, 1, 0, -4.183, 0, 0, 1, -12.4, 1, 0, 0, -22, 0, 1, 0, -4.183, 0, 0, 1, -12.4, 1, 0, 0, -18, 0, 1, 0, -4.183, 0, 0, 1, -12.4, 1, 0, 0, -14, 0, 1, 0, -4.183, 0, 0, 1, -12.4, 1, 0, 0, -10, 0, 1, 0, -4.183, 0, 0, 1, -12.4, 1, 0, 0, -6, 0, 1, 0, -4.183, 0, 0, 1, -12.4, 1, 0, 0, -2, 0, 1, 0, -4.183, 0, 0, 1, -12.4, 1, 0, 0, 2, 0, 1, 0, -4.183, 0, 0, 1, -12.4, 1, 0, 0, 6, 0, 1, 0, -4.183, 0, 0, 1, -12.4, 1, 0, 0, 10, 0, 1, 0, -4.183, 0, 0, 1, -12.4, 1, 0, 0, 14, 0, 1, 0, -4.183, 0, 0, 1, -12.4, 1, 0, 0, 18, 0, 1, 0, -4.183, 0, 0, 1, -12.4, 1, 0, 0, 22, 0, 1, 0, -4.183, 0, 0, 1, -12.4, 1, 0, 0, 26, 0, 1, 0, -4.183, 0, 0, 1, -12.4)
+
+[sub_resource type="MultiMesh" id="R65"]
+transform_format = 1
+mesh = SubResource("R63")
+instance_count = 14
+buffer = PackedFloat32Array(1, 0, 0, -26, 0, 1, 0, -4.183, 0, 0, 1, 7.3, 1, 0, 0, -22, 0, 1, 0, -4.183, 0, 0, 1, 7.3, 1, 0, 0, -18, 0, 1, 0, -4.183, 0, 0, 1, 7.3, 1, 0, 0, -14, 0, 1, 0, -4.183, 0, 0, 1, 7.3, 1, 0, 0, -10, 0, 1, 0, -4.183, 0, 0, 1, 7.3, 1, 0, 0, -6, 0, 1, 0, -4.183, 0, 0, 1, 7.3, 1, 0, 0, -2, 0, 1, 0, -4.183, 0, 0, 1, 7.3, 1, 0, 0, 2, 0, 1, 0, -4.183, 0, 0, 1, 7.3, 1, 0, 0, 6, 0, 1, 0, -4.183, 0, 0, 1, 7.3, 1, 0, 0, 10, 0, 1, 0, -4.183, 0, 0, 1, 7.3, 1, 0, 0, 14, 0, 1, 0, -4.183, 0, 0, 1, 7.3, 1, 0, 0, 18, 0, 1, 0, -4.183, 0, 0, 1, 7.3, 1, 0, 0, 22, 0, 1, 0, -4.183, 0, 0, 1, 7.3, 1, 0, 0, 26, 0, 1, 0, -4.183, 0, 0, 1, 7.3)
+
+[sub_resource type="BoxMesh" id="R66"]
+material = SubResource("R58")
+size = Vector3(2.24, 0.013, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="R67"]
+albedo_color = Color(0.32549, 0.40784, 0.43922, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R68"]
+material = SubResource("R67")
+size = Vector3(1.8, 0.55, 3.93)
+
+[sub_resource type="BoxShape3D" id="R69"]
+size = Vector3(1.8, 0.55, 3.93)
+
+[sub_resource type="BoxMesh" id="R70"]
+material = SubResource("R67")
+size = Vector3(1.52, 0.49, 2.14)
+
+[sub_resource type="BoxShape3D" id="R71"]
+size = Vector3(1.52, 0.49, 2.14)
+
+[sub_resource type="StandardMaterial3D" id="R72"]
+albedo_color = Color(0.38039, 0.47843, 0.49804, 1)
+roughness = 0.39
+metallic_specular = 0.48
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R73"]
+material = SubResource("R72")
+size = Vector3(1.35, 0.31, 0.022)
+
+[sub_resource type="StandardMaterial3D" id="R74"]
+albedo_color = Color(0.16078, 0.20392, 0.20392, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="CylinderMesh" id="R75"]
+material = SubResource("R74")
+top_radius = 0.33
+bottom_radius = 0.33
+height = 0.22
+radial_segments = 16
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="R76"]
+albedo_color = Color(0.61176, 0.30588, 0.27451, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R77"]
+material = SubResource("R76")
+size = Vector3(0.28, 0.15, 0.03)
+
+[sub_resource type="BoxMesh" id="R78"]
+material = SubResource("R76")
+size = Vector3(1.8, 0.55, 3.93)
+
+[sub_resource type="BoxMesh" id="R79"]
+material = SubResource("R76")
+size = Vector3(1.52, 0.49, 2.14)
+
+[sub_resource type="StandardMaterial3D" id="R80"]
+albedo_color = Color(0.63137, 0.64706, 0.64314, 1)
+roughness = 0.56
+metallic_specular = 0.46
+texture_filter = 5
+metallic = 0.37
+
+[sub_resource type="BoxMesh" id="R81"]
+material = SubResource("R80")
+size = Vector3(1.8, 0.55, 3.93)
+
+[sub_resource type="BoxMesh" id="R82"]
+material = SubResource("R80")
+size = Vector3(1.52, 0.49, 2.14)
+
+[sub_resource type="BoxMesh" id="R83"]
+material = SubResource("R40")
+size = Vector3(1.8, 0.55, 3.93)
+
+[sub_resource type="BoxMesh" id="R84"]
+material = SubResource("R40")
+size = Vector3(1.52, 0.49, 2.14)
+
+[sub_resource type="BoxMesh" id="R85"]
+material = SubResource("R19")
+size = Vector3(1.8, 0.55, 3.93)
+
+[sub_resource type="BoxMesh" id="R86"]
+material = SubResource("R19")
+size = Vector3(1.52, 0.49, 2.14)
+
+[node name="Underground" type="Node3D"]
+
+[node name="GarageSlab" type="MeshInstance3D" parent="."]
+position = Vector3(5.5, -4.32, -2.575)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 1
+
+[node name="Occluder" type="OccluderInstance3D" parent="GarageSlab"]
+occluder = SubResource("R3")
+
+[node name="GarageSlabCollision" type="StaticBody3D" parent="."]
+position = Vector3(5.5, -4.32, -2.575)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageSlabCollision"]
+shape = SubResource("R4")
+
+[node name="GarageEnd" type="MeshInstance3D" parent="."]
+position = Vector3(1.49, -2.25, -15.87)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R6")
+cast_shadow = 1
+
+[node name="GarageEndCollision" type="StaticBody3D" parent="."]
+position = Vector3(1.49, -2.25, -15.87)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageEndCollision"]
+shape = SubResource("R7")
+
+[node name="GarageEnd_1" type="MeshInstance3D" parent="."]
+position = Vector3(1.49, -2.25, 10.71)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R6")
+cast_shadow = 1
+
+[node name="GarageEndCollision_2" type="StaticBody3D" parent="."]
+position = Vector3(1.49, -2.25, 10.71)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageEndCollision_2"]
+shape = SubResource("R7")
+
+[node name="GarageWest" type="MeshInstance3D" parent="."]
+position = Vector3(-28.37, -2.26, -2.55)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R8")
+cast_shadow = 1
+
+[node name="GarageWestCollision" type="StaticBody3D" parent="."]
+position = Vector3(-28.37, -2.26, -2.55)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageWestCollision"]
+shape = SubResource("R9")
+
+[node name="GarageEast" type="MeshInstance3D" parent="."]
+position = Vector3(31.34, -2.26, -11.15)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R10")
+cast_shadow = 1
+
+[node name="GarageEastCollision" type="StaticBody3D" parent="."]
+position = Vector3(31.34, -2.26, -11.15)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageEastCollision"]
+shape = SubResource("R11")
+
+[node name="GarageEast_3" type="MeshInstance3D" parent="."]
+position = Vector3(31.34, -2.26, 4.385)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R12")
+cast_shadow = 1
+
+[node name="GarageEastCollision_4" type="StaticBody3D" parent="."]
+position = Vector3(31.34, -2.26, 4.385)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageEastCollision_4"]
+shape = SubResource("R13")
+
+[node name="VehicleRamp" type="MeshInstance3D" parent="."]
+position = Vector3(35.5, -2.19733, 6.91543)
+rotation = Vector3(-0.2314, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R15")
+cast_shadow = 1
+
+[node name="VehicleRampCollision" type="StaticBody3D" parent="."]
+position = Vector3(35.5, -2.19733, 6.91543)
+rotation = Vector3(-0.2314, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="VehicleRampCollision"]
+shape = SubResource("R16")
+
+[node name="RampSide" type="MeshInstance3D" parent="."]
+position = Vector3(31.55, -1.99, 6.915)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R17")
+cast_shadow = 1
+
+[node name="RampSideCollision" type="StaticBody3D" parent="."]
+position = Vector3(31.55, -1.99, 6.915)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="RampSideCollision"]
+shape = SubResource("R18")
+
+[node name="RampGuard" type="Node3D" parent="."]
+position = Vector3(31.55, 0, 4.745)
+rotation = Vector3(0, 0, 0)
+
+[node name="Handrail" type="MeshInstance3D" parent="RampGuard"]
+position = Vector3(0, 1.09, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R20")
+cast_shadow = 1
+
+[node name="BottomRail" type="MeshInstance3D" parent="RampGuard"]
+position = Vector3(0, 0.24, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R21")
+cast_shadow = 1
+
+[node name="Pickets" type="MultiMeshInstance3D" parent="RampGuard"]
+multimesh = SubResource("R23")
+cast_shadow = 0
+
+[node name="GuardCollision" type="StaticBody3D" parent="RampGuard"]
+position = Vector3(0, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="RampGuard/GuardCollision"]
+shape = SubResource("R24")
+
+[node name="RampSide_5" type="MeshInstance3D" parent="."]
+position = Vector3(39.45, -1.99, 4.75)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R25")
+cast_shadow = 1
+
+[node name="RampSideCollision_6" type="StaticBody3D" parent="."]
+position = Vector3(39.45, -1.99, 4.75)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="RampSideCollision_6"]
+shape = SubResource("R26")
+
+[node name="RampGuard_7" type="Node3D" parent="."]
+position = Vector3(39.45, 0, 4.745)
+rotation = Vector3(0, 0, 0)
+
+[node name="Handrail" type="MeshInstance3D" parent="RampGuard_7"]
+position = Vector3(0, 1.09, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R20")
+cast_shadow = 1
+
+[node name="BottomRail" type="MeshInstance3D" parent="RampGuard_7"]
+position = Vector3(0, 0.24, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R21")
+cast_shadow = 1
+
+[node name="Pickets" type="MultiMeshInstance3D" parent="RampGuard_7"]
+multimesh = SubResource("R23")
+cast_shadow = 0
+
+[node name="GuardCollision" type="StaticBody3D" parent="RampGuard_7"]
+position = Vector3(0, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="RampGuard_7/GuardCollision"]
+shape = SubResource("R24")
+
+[node name="RampRear" type="MeshInstance3D" parent="."]
+position = Vector3(35.52, -1.902, -6.28)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R27")
+cast_shadow = 1
+
+[node name="RampRearCollision" type="StaticBody3D" parent="."]
+position = Vector3(35.52, -1.902, -6.28)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="RampRearCollision"]
+shape = SubResource("R28")
+
+[node name="RampEntry" type="MeshInstance3D" parent="." groups=["weather_surfaces"]]
+position = Vector3(35.5, 0.006, 16.27)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R30")
+cast_shadow = 0
+
+[node name="GarageEntryPortal" type="MeshInstance3D" parent="."]
+position = Vector3(35.5, 2.72, 14.59)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R31")
+cast_shadow = 1
+
+[node name="GarageName" type="Label3D" parent="."]
+position = Vector3(35.5, 2.73, 14.755)
+rotation = Vector3(0, 0, 0)
+text = "地下停车场 · B1"
+font = ExtResource("S9")
+font_size = 80
+pixel_size = 0.00512
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="GaragePortalLeg" type="MeshInstance3D" parent="."]
+position = Vector3(31.58, 1.24, 14.59)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R32")
+cast_shadow = 1
+
+[node name="GaragePortalLegCollision" type="StaticBody3D" parent="."]
+position = Vector3(31.58, 1.24, 14.59)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GaragePortalLegCollision"]
+shape = SubResource("R33")
+
+[node name="GaragePortalLeg_8" type="MeshInstance3D" parent="."]
+position = Vector3(39.42, 1.24, 14.59)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R32")
+cast_shadow = 1
+
+[node name="GaragePortalLegCollision_9" type="StaticBody3D" parent="."]
+position = Vector3(39.42, 1.24, 14.59)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GaragePortalLegCollision_9"]
+shape = SubResource("R33")
+
+[node name="PersonStepsCollision" type="StaticBody3D" parent="."]
+position = Vector3(-20.25, -2.19391, -0.29763)
+rotation = Vector3(-0.35084, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="PersonStepsCollision"]
+shape = SubResource("R34")
+
+[node name="Tread" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -0.1775, 5.16692)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -0.0805, 5.34384)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_10" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -0.3525, 4.68875)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_11" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -0.2555, 4.86567)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_12" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -0.5275, 4.21058)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_13" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -0.4305, 4.3875)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_14" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -0.7025, 3.73242)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_15" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -0.6055, 3.90934)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_16" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -0.8775, 3.25425)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_17" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -0.7805, 3.43117)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_18" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -1.0525, 2.77608)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_19" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -0.9555, 2.95301)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_20" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -1.2275, 2.29792)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_21" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -1.1305, 2.47484)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_22" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -1.4025, 1.81975)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_23" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -1.3055, 1.99667)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_24" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -1.5775, 1.34158)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_25" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -1.4805, 1.5185)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_26" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -1.7525, 0.86342)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_27" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -1.6555, 1.04034)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_28" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -1.9275, 0.38525)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_29" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -1.8305, 0.56217)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_30" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -2.1025, -0.09292)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_31" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -2.0055, 0.08401)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_32" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -2.2775, -0.57108)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_33" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -2.1805, -0.39416)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_34" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -2.4525, -1.04925)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_35" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -2.3555, -0.87233)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_36" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -2.6275, -1.52742)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_37" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -2.5305, -1.35049)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_38" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -2.8025, -2.00558)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_39" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -2.7055, -1.82866)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_40" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -2.9775, -2.48375)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_41" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -2.8805, -2.30683)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_42" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -3.1525, -2.96192)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_43" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -3.0555, -2.78499)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_44" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -3.3275, -3.44008)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_45" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -3.2305, -3.26316)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_46" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -3.5025, -3.91825)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_47" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -3.4055, -3.74133)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_48" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -3.6775, -4.39642)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_49" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -3.5805, -4.21949)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_50" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -3.8525, -4.87458)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_51" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -3.7555, -4.69766)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_52" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -4.0275, -5.35275)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_53" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -3.9305, -5.17583)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="Tread_54" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -4.2025, -5.83092)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="Nosing_55" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -4.1055, -5.65399)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 0
+
+[node name="StairRetainingWall" type="MeshInstance3D" parent="."]
+position = Vector3(-22.98, -1.94, -0.98)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R38")
+cast_shadow = 1
+
+[node name="StairRetainingWallCollision" type="StaticBody3D" parent="."]
+position = Vector3(-22.98, -1.94, -0.98)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="StairRetainingWallCollision"]
+shape = SubResource("R39")
+
+[node name="PedestrianRail" type="Node3D" parent="."]
+position = Vector3(-22.98, 0, -1.025)
+rotation = Vector3(0, 0, 0)
+
+[node name="Handrail" type="MeshInstance3D" parent="PedestrianRail"]
+position = Vector3(0, 1.09, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="BottomRail" type="MeshInstance3D" parent="PedestrianRail"]
+position = Vector3(0, 0.24, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Pickets" type="MultiMeshInstance3D" parent="PedestrianRail"]
+multimesh = SubResource("R44")
+cast_shadow = 0
+
+[node name="GuardCollision" type="StaticBody3D" parent="PedestrianRail"]
+position = Vector3(0, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="PedestrianRail/GuardCollision"]
+shape = SubResource("R45")
+
+[node name="StairRetainingWall_56" type="MeshInstance3D" parent="."]
+position = Vector3(-17.53, -1.94, -0.98)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R38")
+cast_shadow = 1
+
+[node name="StairRetainingWallCollision_57" type="StaticBody3D" parent="."]
+position = Vector3(-17.53, -1.94, -0.98)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="StairRetainingWallCollision_57"]
+shape = SubResource("R39")
+
+[node name="PedestrianRail_58" type="Node3D" parent="."]
+position = Vector3(-17.53, 0, -1.025)
+rotation = Vector3(0, 0, 0)
+
+[node name="Handrail" type="MeshInstance3D" parent="PedestrianRail_58"]
+position = Vector3(0, 1.09, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="BottomRail" type="MeshInstance3D" parent="PedestrianRail_58"]
+position = Vector3(0, 0.24, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Pickets" type="MultiMeshInstance3D" parent="PedestrianRail_58"]
+multimesh = SubResource("R44")
+cast_shadow = 0
+
+[node name="GuardCollision" type="StaticBody3D" parent="PedestrianRail_58"]
+position = Vector3(0, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="PedestrianRail_58/GuardCollision"]
+shape = SubResource("R45")
+
+[node name="PedestrianRail_59" type="Node3D" parent="."]
+position = Vector3(-20.25, 0, -7.36)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Handrail" type="MeshInstance3D" parent="PedestrianRail_59"]
+position = Vector3(0, 1.09, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R46")
+cast_shadow = 1
+
+[node name="BottomRail" type="MeshInstance3D" parent="PedestrianRail_59"]
+position = Vector3(0, 0.24, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R47")
+cast_shadow = 1
+
+[node name="Pickets" type="MultiMeshInstance3D" parent="PedestrianRail_59"]
+multimesh = SubResource("R48")
+cast_shadow = 0
+
+[node name="GuardCollision" type="StaticBody3D" parent="PedestrianRail_59"]
+position = Vector3(0, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="PedestrianRail_59/GuardCollision"]
+shape = SubResource("R49")
+
+[node name="StairRoof" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, 2.44, 4.6)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R50")
+cast_shadow = 1
+
+[node name="ConcreteCeiling" type="MeshInstance3D" parent="."]
+position = Vector3(-25.745, -0.81, -2.6)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R51")
+cast_shadow = 0
+
+[node name="ConcreteCeiling_60" type="MeshInstance3D" parent="."]
+position = Vector3(6.87, -0.81, -2.6)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R52")
+cast_shadow = 0
+
+[node name="ConcreteCeiling_61" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -0.81, -11.7)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R53")
+cast_shadow = 0
+
+[node name="ConcreteCeiling_62" type="MeshInstance3D" parent="."]
+position = Vector3(-20.25, -0.81, 8.1)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R54")
+cast_shadow = 0
+
+[node name="GarageColumn" type="MeshInstance3D" parent="."]
+position = Vector3(-25, -2.46, -7.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="GarageColumnCollision" type="StaticBody3D" parent="."]
+position = Vector3(-25, -2.46, -7.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageColumnCollision"]
+shape = SubResource("R57")
+
+[node name="WarningBand" type="MeshInstance3D" parent="."]
+position = Vector3(-25, -3.75, -7.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R59")
+cast_shadow = 1
+
+[node name="GarageColumn_63" type="MeshInstance3D" parent="."]
+position = Vector3(-25, -2.46, 2.9)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="GarageColumnCollision_64" type="StaticBody3D" parent="."]
+position = Vector3(-25, -2.46, 2.9)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageColumnCollision_64"]
+shape = SubResource("R57")
+
+[node name="WarningBand_65" type="MeshInstance3D" parent="."]
+position = Vector3(-25, -3.75, 2.9)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R59")
+cast_shadow = 1
+
+[node name="GarageColumn_66" type="MeshInstance3D" parent="."]
+position = Vector3(-13.2, -2.46, -7.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="GarageColumnCollision_67" type="StaticBody3D" parent="."]
+position = Vector3(-13.2, -2.46, -7.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageColumnCollision_67"]
+shape = SubResource("R57")
+
+[node name="WarningBand_68" type="MeshInstance3D" parent="."]
+position = Vector3(-13.2, -3.75, -7.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R59")
+cast_shadow = 1
+
+[node name="GarageColumn_69" type="MeshInstance3D" parent="."]
+position = Vector3(-13.2, -2.46, 2.9)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="GarageColumnCollision_70" type="StaticBody3D" parent="."]
+position = Vector3(-13.2, -2.46, 2.9)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageColumnCollision_70"]
+shape = SubResource("R57")
+
+[node name="WarningBand_71" type="MeshInstance3D" parent="."]
+position = Vector3(-13.2, -3.75, 2.9)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R59")
+cast_shadow = 1
+
+[node name="GarageColumn_72" type="MeshInstance3D" parent="."]
+position = Vector3(0, -2.46, -7.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="GarageColumnCollision_73" type="StaticBody3D" parent="."]
+position = Vector3(0, -2.46, -7.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageColumnCollision_73"]
+shape = SubResource("R57")
+
+[node name="WarningBand_74" type="MeshInstance3D" parent="."]
+position = Vector3(0, -3.75, -7.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R59")
+cast_shadow = 1
+
+[node name="GarageColumn_75" type="MeshInstance3D" parent="."]
+position = Vector3(0, -2.46, 2.9)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="GarageColumnCollision_76" type="StaticBody3D" parent="."]
+position = Vector3(0, -2.46, 2.9)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageColumnCollision_76"]
+shape = SubResource("R57")
+
+[node name="WarningBand_77" type="MeshInstance3D" parent="."]
+position = Vector3(0, -3.75, 2.9)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R59")
+cast_shadow = 1
+
+[node name="GarageColumn_78" type="MeshInstance3D" parent="."]
+position = Vector3(13.2, -2.46, -7.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="GarageColumnCollision_79" type="StaticBody3D" parent="."]
+position = Vector3(13.2, -2.46, -7.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageColumnCollision_79"]
+shape = SubResource("R57")
+
+[node name="WarningBand_80" type="MeshInstance3D" parent="."]
+position = Vector3(13.2, -3.75, -7.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R59")
+cast_shadow = 1
+
+[node name="GarageColumn_81" type="MeshInstance3D" parent="."]
+position = Vector3(13.2, -2.46, 2.9)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="GarageColumnCollision_82" type="StaticBody3D" parent="."]
+position = Vector3(13.2, -2.46, 2.9)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageColumnCollision_82"]
+shape = SubResource("R57")
+
+[node name="WarningBand_83" type="MeshInstance3D" parent="."]
+position = Vector3(13.2, -3.75, 2.9)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R59")
+cast_shadow = 1
+
+[node name="GarageColumn_84" type="MeshInstance3D" parent="."]
+position = Vector3(25, -2.46, -7.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="GarageColumnCollision_85" type="StaticBody3D" parent="."]
+position = Vector3(25, -2.46, -7.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageColumnCollision_85"]
+shape = SubResource("R57")
+
+[node name="WarningBand_86" type="MeshInstance3D" parent="."]
+position = Vector3(25, -3.75, -7.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R59")
+cast_shadow = 1
+
+[node name="GarageColumn_87" type="MeshInstance3D" parent="."]
+position = Vector3(25, -2.46, 2.9)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="GarageColumnCollision_88" type="StaticBody3D" parent="."]
+position = Vector3(25, -2.46, 2.9)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GarageColumnCollision_88"]
+shape = SubResource("R57")
+
+[node name="WarningBand_89" type="MeshInstance3D" parent="."]
+position = Vector3(25, -3.75, 2.9)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R59")
+cast_shadow = 1
+
+[node name="StripLight" type="MeshInstance3D" parent="."]
+position = Vector3(-23, -0.95, -11.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight" type="OmniLight3D" parent="."]
+position = Vector3(-23, -1.77, -11.8)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="StripLight_90" type="MeshInstance3D" parent="."]
+position = Vector3(-12, -0.95, -11.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight_91" type="OmniLight3D" parent="."]
+position = Vector3(-12, -1.77, -11.8)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="StripLight_92" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.95, -11.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight_93" type="OmniLight3D" parent="."]
+position = Vector3(0, -1.77, -11.8)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="StripLight_94" type="MeshInstance3D" parent="."]
+position = Vector3(12, -0.95, -11.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight_95" type="OmniLight3D" parent="."]
+position = Vector3(12, -1.77, -11.8)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="StripLight_96" type="MeshInstance3D" parent="."]
+position = Vector3(24, -0.95, -11.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight_97" type="OmniLight3D" parent="."]
+position = Vector3(24, -1.77, -11.8)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="StripLight_98" type="MeshInstance3D" parent="."]
+position = Vector3(-23, -0.95, 2.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight_99" type="OmniLight3D" parent="."]
+position = Vector3(-23, -1.77, 2.3)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="StripLight_100" type="MeshInstance3D" parent="."]
+position = Vector3(-12, -0.95, 2.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight_101" type="OmniLight3D" parent="."]
+position = Vector3(-12, -1.77, 2.3)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="StripLight_102" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.95, 2.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight_103" type="OmniLight3D" parent="."]
+position = Vector3(0, -1.77, 2.3)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="StripLight_104" type="MeshInstance3D" parent="."]
+position = Vector3(12, -0.95, 2.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight_105" type="OmniLight3D" parent="."]
+position = Vector3(12, -1.77, 2.3)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="StripLight_106" type="MeshInstance3D" parent="."]
+position = Vector3(24, -0.95, 2.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight_107" type="OmniLight3D" parent="."]
+position = Vector3(24, -1.77, 2.3)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="StripLight_108" type="MeshInstance3D" parent="."]
+position = Vector3(-23, -0.95, 7.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight_109" type="OmniLight3D" parent="."]
+position = Vector3(-23, -1.77, 7.3)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="StripLight_110" type="MeshInstance3D" parent="."]
+position = Vector3(-12, -0.95, 7.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight_111" type="OmniLight3D" parent="."]
+position = Vector3(-12, -1.77, 7.3)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="StripLight_112" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.95, 7.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight_113" type="OmniLight3D" parent="."]
+position = Vector3(0, -1.77, 7.3)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="StripLight_114" type="MeshInstance3D" parent="."]
+position = Vector3(12, -0.95, 7.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight_115" type="OmniLight3D" parent="."]
+position = Vector3(12, -1.77, 7.3)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="StripLight_116" type="MeshInstance3D" parent="."]
+position = Vector3(24, -0.95, 7.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R61")
+cast_shadow = 0
+
+[node name="GarageLight_117" type="OmniLight3D" parent="."]
+position = Vector3(24, -1.77, 7.3)
+light_color = Color(0.90196, 0.92549, 0.83922, 1)
+light_energy = 0.75
+omni_range = 7.65
+
+[node name="ParkingMarking" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("R64")
+cast_shadow = 0
+
+[node name="ParkingMarking_118" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("R65")
+cast_shadow = 0
+
+[node name="LanePaint" type="MeshInstance3D" parent="."]
+position = Vector3(-25, -4.182, -3.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R66")
+cast_shadow = 0
+
+[node name="LanePaint_119" type="MeshInstance3D" parent="."]
+position = Vector3(-20, -4.182, -3.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R66")
+cast_shadow = 0
+
+[node name="LanePaint_120" type="MeshInstance3D" parent="."]
+position = Vector3(-15, -4.182, -3.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R66")
+cast_shadow = 0
+
+[node name="LanePaint_121" type="MeshInstance3D" parent="."]
+position = Vector3(-10, -4.182, -3.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R66")
+cast_shadow = 0
+
+[node name="LanePaint_122" type="MeshInstance3D" parent="."]
+position = Vector3(-5, -4.182, -3.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R66")
+cast_shadow = 0
+
+[node name="LanePaint_123" type="MeshInstance3D" parent="."]
+position = Vector3(0, -4.182, -3.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R66")
+cast_shadow = 0
+
+[node name="LanePaint_124" type="MeshInstance3D" parent="."]
+position = Vector3(5, -4.182, -3.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R66")
+cast_shadow = 0
+
+[node name="LanePaint_125" type="MeshInstance3D" parent="."]
+position = Vector3(10, -4.182, -3.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R66")
+cast_shadow = 0
+
+[node name="LanePaint_126" type="MeshInstance3D" parent="."]
+position = Vector3(15, -4.182, -3.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R66")
+cast_shadow = 0
+
+[node name="LanePaint_127" type="MeshInstance3D" parent="."]
+position = Vector3(20, -4.182, -3.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R66")
+cast_shadow = 0
+
+[node name="LanePaint_128" type="MeshInstance3D" parent="."]
+position = Vector3(25, -4.182, -3.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R66")
+cast_shadow = 0
+
+[node name="LanePaint_129" type="MeshInstance3D" parent="."]
+position = Vector3(30, -4.182, -3.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R66")
+cast_shadow = 0
+
+[node name="ParkedCar" type="Node3D" parent="."]
+position = Vector3(-15.9, -4.2, -12.6)
+rotation = Vector3(0, 0, 0)
+
+[node name="CarBody" type="MeshInstance3D" parent="ParkedCar"]
+position = Vector3(0, 0.48, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R68")
+cast_shadow = 1
+
+[node name="CarBodyCollision" type="StaticBody3D" parent="ParkedCar"]
+position = Vector3(0, 0.48, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ParkedCar/CarBodyCollision"]
+shape = SubResource("R69")
+
+[node name="CarCabin" type="MeshInstance3D" parent="ParkedCar"]
+position = Vector3(0, 0.94, -0.145)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R70")
+cast_shadow = 1
+
+[node name="CarCabinCollision" type="StaticBody3D" parent="ParkedCar"]
+position = Vector3(0, 0.94, -0.145)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ParkedCar/CarCabinCollision"]
+shape = SubResource("R71")
+
+[node name="Windshield" type="MeshInstance3D" parent="ParkedCar"]
+position = Vector3(0, 1.047, 0.935)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R73")
+cast_shadow = 1
+
+[node name="Tyre" type="MeshInstance3D" parent="ParkedCar"]
+position = Vector3(-0.83, 0.33, -1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="Tyre_130" type="MeshInstance3D" parent="ParkedCar"]
+position = Vector3(-0.83, 0.33, 1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="TailLamp" type="MeshInstance3D" parent="ParkedCar"]
+position = Vector3(-0.66, 0.57, 1.973)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R77")
+cast_shadow = 1
+
+[node name="Tyre_131" type="MeshInstance3D" parent="ParkedCar"]
+position = Vector3(0.83, 0.33, -1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="Tyre_132" type="MeshInstance3D" parent="ParkedCar"]
+position = Vector3(0.83, 0.33, 1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="TailLamp_133" type="MeshInstance3D" parent="ParkedCar"]
+position = Vector3(0.66, 0.57, 1.973)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R77")
+cast_shadow = 1
+
+[node name="ParkedCar_134" type="Node3D" parent="."]
+position = Vector3(3.9, -4.2, -12.6)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="CarBody" type="MeshInstance3D" parent="ParkedCar_134"]
+position = Vector3(0, 0.48, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R78")
+cast_shadow = 1
+
+[node name="CarBodyCollision" type="StaticBody3D" parent="ParkedCar_134"]
+position = Vector3(0, 0.48, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ParkedCar_134/CarBodyCollision"]
+shape = SubResource("R69")
+
+[node name="CarCabin" type="MeshInstance3D" parent="ParkedCar_134"]
+position = Vector3(0, 0.94, -0.145)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R79")
+cast_shadow = 1
+
+[node name="CarCabinCollision" type="StaticBody3D" parent="ParkedCar_134"]
+position = Vector3(0, 0.94, -0.145)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ParkedCar_134/CarCabinCollision"]
+shape = SubResource("R71")
+
+[node name="Windshield" type="MeshInstance3D" parent="ParkedCar_134"]
+position = Vector3(0, 1.047, 0.935)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R73")
+cast_shadow = 1
+
+[node name="Tyre" type="MeshInstance3D" parent="ParkedCar_134"]
+position = Vector3(-0.83, 0.33, -1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="Tyre_135" type="MeshInstance3D" parent="ParkedCar_134"]
+position = Vector3(-0.83, 0.33, 1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="TailLamp" type="MeshInstance3D" parent="ParkedCar_134"]
+position = Vector3(-0.66, 0.57, 1.973)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R77")
+cast_shadow = 1
+
+[node name="Tyre_136" type="MeshInstance3D" parent="ParkedCar_134"]
+position = Vector3(0.83, 0.33, -1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="Tyre_137" type="MeshInstance3D" parent="ParkedCar_134"]
+position = Vector3(0.83, 0.33, 1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="TailLamp_138" type="MeshInstance3D" parent="ParkedCar_134"]
+position = Vector3(0.66, 0.57, 1.973)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R77")
+cast_shadow = 1
+
+[node name="ParkedCar_139" type="Node3D" parent="."]
+position = Vector3(20, -4.2, -12.6)
+rotation = Vector3(0, 0, 0)
+
+[node name="CarBody" type="MeshInstance3D" parent="ParkedCar_139"]
+position = Vector3(0, 0.48, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R81")
+cast_shadow = 1
+
+[node name="CarBodyCollision" type="StaticBody3D" parent="ParkedCar_139"]
+position = Vector3(0, 0.48, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ParkedCar_139/CarBodyCollision"]
+shape = SubResource("R69")
+
+[node name="CarCabin" type="MeshInstance3D" parent="ParkedCar_139"]
+position = Vector3(0, 0.94, -0.145)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R82")
+cast_shadow = 1
+
+[node name="CarCabinCollision" type="StaticBody3D" parent="ParkedCar_139"]
+position = Vector3(0, 0.94, -0.145)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ParkedCar_139/CarCabinCollision"]
+shape = SubResource("R71")
+
+[node name="Windshield" type="MeshInstance3D" parent="ParkedCar_139"]
+position = Vector3(0, 1.047, 0.935)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R73")
+cast_shadow = 1
+
+[node name="Tyre" type="MeshInstance3D" parent="ParkedCar_139"]
+position = Vector3(-0.83, 0.33, -1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="Tyre_140" type="MeshInstance3D" parent="ParkedCar_139"]
+position = Vector3(-0.83, 0.33, 1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="TailLamp" type="MeshInstance3D" parent="ParkedCar_139"]
+position = Vector3(-0.66, 0.57, 1.973)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R77")
+cast_shadow = 1
+
+[node name="Tyre_141" type="MeshInstance3D" parent="ParkedCar_139"]
+position = Vector3(0.83, 0.33, -1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="Tyre_142" type="MeshInstance3D" parent="ParkedCar_139"]
+position = Vector3(0.83, 0.33, 1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="TailLamp_143" type="MeshInstance3D" parent="ParkedCar_139"]
+position = Vector3(0.66, 0.57, 1.973)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R77")
+cast_shadow = 1
+
+[node name="ParkedCar_144" type="Node3D" parent="."]
+position = Vector3(-11.95, -4.2, 7.38)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="CarBody" type="MeshInstance3D" parent="ParkedCar_144"]
+position = Vector3(0, 0.48, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R83")
+cast_shadow = 1
+
+[node name="CarBodyCollision" type="StaticBody3D" parent="ParkedCar_144"]
+position = Vector3(0, 0.48, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ParkedCar_144/CarBodyCollision"]
+shape = SubResource("R69")
+
+[node name="CarCabin" type="MeshInstance3D" parent="ParkedCar_144"]
+position = Vector3(0, 0.94, -0.145)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R84")
+cast_shadow = 1
+
+[node name="CarCabinCollision" type="StaticBody3D" parent="ParkedCar_144"]
+position = Vector3(0, 0.94, -0.145)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ParkedCar_144/CarCabinCollision"]
+shape = SubResource("R71")
+
+[node name="Windshield" type="MeshInstance3D" parent="ParkedCar_144"]
+position = Vector3(0, 1.047, 0.935)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R73")
+cast_shadow = 1
+
+[node name="Tyre" type="MeshInstance3D" parent="ParkedCar_144"]
+position = Vector3(-0.83, 0.33, -1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="Tyre_145" type="MeshInstance3D" parent="ParkedCar_144"]
+position = Vector3(-0.83, 0.33, 1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="TailLamp" type="MeshInstance3D" parent="ParkedCar_144"]
+position = Vector3(-0.66, 0.57, 1.973)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R77")
+cast_shadow = 1
+
+[node name="Tyre_146" type="MeshInstance3D" parent="ParkedCar_144"]
+position = Vector3(0.83, 0.33, -1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="Tyre_147" type="MeshInstance3D" parent="ParkedCar_144"]
+position = Vector3(0.83, 0.33, 1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="TailLamp_148" type="MeshInstance3D" parent="ParkedCar_144"]
+position = Vector3(0.66, 0.57, 1.973)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R77")
+cast_shadow = 1
+
+[node name="ParkedCar_149" type="Node3D" parent="."]
+position = Vector3(8.03, -4.2, 7.38)
+rotation = Vector3(0, 0, 0)
+
+[node name="CarBody" type="MeshInstance3D" parent="ParkedCar_149"]
+position = Vector3(0, 0.48, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R85")
+cast_shadow = 1
+
+[node name="CarBodyCollision" type="StaticBody3D" parent="ParkedCar_149"]
+position = Vector3(0, 0.48, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ParkedCar_149/CarBodyCollision"]
+shape = SubResource("R69")
+
+[node name="CarCabin" type="MeshInstance3D" parent="ParkedCar_149"]
+position = Vector3(0, 0.94, -0.145)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R86")
+cast_shadow = 1
+
+[node name="CarCabinCollision" type="StaticBody3D" parent="ParkedCar_149"]
+position = Vector3(0, 0.94, -0.145)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ParkedCar_149/CarCabinCollision"]
+shape = SubResource("R71")
+
+[node name="Windshield" type="MeshInstance3D" parent="ParkedCar_149"]
+position = Vector3(0, 1.047, 0.935)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R73")
+cast_shadow = 1
+
+[node name="Tyre" type="MeshInstance3D" parent="ParkedCar_149"]
+position = Vector3(-0.83, 0.33, -1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="Tyre_150" type="MeshInstance3D" parent="ParkedCar_149"]
+position = Vector3(-0.83, 0.33, 1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="TailLamp" type="MeshInstance3D" parent="ParkedCar_149"]
+position = Vector3(-0.66, 0.57, 1.973)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R77")
+cast_shadow = 1
+
+[node name="Tyre_151" type="MeshInstance3D" parent="ParkedCar_149"]
+position = Vector3(0.83, 0.33, -1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="Tyre_152" type="MeshInstance3D" parent="ParkedCar_149"]
+position = Vector3(0.83, 0.33, 1.19)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R75")
+cast_shadow = 1
+
+[node name="TailLamp_153" type="MeshInstance3D" parent="ParkedCar_149"]
+position = Vector3(0.66, 0.57, 1.973)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R77")
+cast_shadow = 1
+
+[node name="Place" type="Node3D" parent="."]
+script = ExtResource("S10")
+position = Vector3(1.5, -2.5, -2.6)
+size = Vector3(60.15, 3.29, 26.65)
+title = "B1 · 地下停车场"
+
+[node name="Place_154" type="Node3D" parent="."]
+script = ExtResource("S10")
+position = Vector3(35.5, -2.52, 4.72)
+size = Vector3(8.1, 5.16, 22.15)
+title = "地下车库坡道"
+
+[node name="Place_155" type="Node3D" parent="."]
+script = ExtResource("S10")
+position = Vector3(-20.25, -2.51, -0.98)
+size = Vector3(5.38, 5.2, 12.85)
+title = "车库行人楼梯"

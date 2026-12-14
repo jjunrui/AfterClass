@@ -1,0 +1,5024 @@
+[gd_scene load_steps=201 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/wood.tres" id="S1"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/wood_normal.tres" id="S2"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/terrazzo.png" id="S3"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/terrazzo_normal.png" id="S4"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/district_brick.png" id="S5"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/brick_normal.png" id="S6"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/mineral.tres" id="S7"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/mineral_normal.tres" id="S8"]
+
+[ext_resource type="Script" path="res://game/world/place_zone.gd" id="S9"]
+
+[ext_resource type="SystemFont" path="res://assets/materials/sign_font.tres" id="S10"]
+
+[ext_resource type="Script" path="res://game/interaction/campus_wall_clock.gd" id="S11"]
+
+[ext_resource type="Shader" path="res://game/weather/outdoor_surface.gdshader" id="S12"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/paving.png" id="S13"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/paving_normal.png" id="S14"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/ground.tres" id="S15"]
+
+[sub_resource type="StandardMaterial3D" id="R1"]
+albedo_color = Color(0.78431, 0.62353, 0.44314, 1)
+roughness = 0.46
+metallic_specular = 0.38
+texture_filter = 5
+albedo_texture = ExtResource("S1")
+uv1_scale = Vector3(0.23, 1.35, 1.64)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 6.0
+normal_enabled = true
+normal_scale = 0.14
+normal_texture = ExtResource("S2")
+
+[sub_resource type="BoxMesh" id="R2"]
+material = SubResource("R1")
+size = Vector3(17.1, 0.24, 22.7)
+
+[sub_resource type="StandardMaterial3D" id="R3"]
+albedo_color = Color(0.65098, 0.71373, 0.69412, 1)
+roughness = 0.40
+metallic_specular = 0.41
+texture_filter = 5
+albedo_texture = ExtResource("S3")
+uv1_scale = Vector3(0.42, 0.42, 0.42)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 6.0
+normal_enabled = true
+normal_scale = 0.78
+normal_texture = ExtResource("S4")
+
+[sub_resource type="BoxMesh" id="R4"]
+material = SubResource("R3")
+size = Vector3(5.8, 0.24, 7.1)
+
+[sub_resource type="BoxMesh" id="R5"]
+material = SubResource("R1")
+size = Vector3(2.95, 0.24, 22.7)
+
+[sub_resource type="StandardMaterial3D" id="R6"]
+albedo_color = Color(0.71765, 0.46667, 0.39608, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+albedo_texture = ExtResource("S5")
+texture_repeat = true
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 12.0
+normal_enabled = true
+normal_scale = 0.58
+normal_texture = ExtResource("S6")
+
+[sub_resource type="BoxMesh" id="R7"]
+material = SubResource("R6")
+size = Vector3(0.25, 3.34, 22.7)
+
+[sub_resource type="BoxShape3D" id="R8"]
+size = Vector3(0.25, 3.34, 22.7)
+
+[sub_resource type="BoxMesh" id="R9"]
+material = SubResource("R6")
+size = Vector3(0.25, 3.34, 22.72)
+
+[sub_resource type="BoxShape3D" id="R10"]
+size = Vector3(0.25, 3.34, 22.72)
+
+[sub_resource type="BoxMesh" id="R11"]
+material = SubResource("R6")
+size = Vector3(25.63, 3.34, 0.22)
+
+[sub_resource type="BoxShape3D" id="R12"]
+size = Vector3(25.63, 3.34, 0.22)
+
+[sub_resource type="BoxMesh" id="R13"]
+material = SubResource("R6")
+size = Vector3(9.65, 0.94, 0.23)
+
+[sub_resource type="BoxShape3D" id="R14"]
+size = Vector3(9.65, 0.94, 0.23)
+
+[sub_resource type="BoxMesh" id="R15"]
+material = SubResource("R6")
+size = Vector3(9.65, 0.96, 0.23)
+
+[sub_resource type="BoxShape3D" id="R16"]
+size = Vector3(9.65, 0.96, 0.23)
+
+[sub_resource type="StandardMaterial3D" id="R17"]
+albedo_color = Color(0.23137, 0.22353, 0.18431, 1)
+roughness = 0.53
+metallic_specular = 0.35
+texture_filter = 5
+metallic = 0.17
+
+[sub_resource type="BoxMesh" id="R18"]
+material = SubResource("R17")
+size = Vector3(3.09667, 0.075, 0.16)
+
+[sub_resource type="BoxMesh" id="R19"]
+material = SubResource("R17")
+size = Vector3(0.078, 1.43, 0.16)
+
+[sub_resource type="BoxMesh" id="R20"]
+material = SubResource("R17")
+size = Vector3(3.09667, 0.045, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="R21"]
+albedo_color = Color(0.65098, 0.71373, 0.71373, 0.136)
+roughness = 0.24
+metallic_specular = 0.44
+texture_filter = 5
+transparency = 1
+metallic = 0.05
+
+[sub_resource type="BoxMesh" id="R22"]
+material = SubResource("R21")
+size = Vector3(1.45633, 1.33, 0.016)
+
+[sub_resource type="StandardMaterial3D" id="R23"]
+albedo_color = Color(0.91373, 0.86667, 0.76863, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+albedo_texture = ExtResource("S7")
+uv1_scale = Vector3(0.72, 0.72, 0.72)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 6.0
+normal_enabled = true
+normal_scale = 0.26
+normal_texture = ExtResource("S8")
+
+[sub_resource type="BoxMesh" id="R24"]
+material = SubResource("R23")
+size = Vector3(3.27667, 0.1, 0.38)
+
+[sub_resource type="BoxMesh" id="R25"]
+material = SubResource("R23")
+size = Vector3(3.37667, 0.14, 0.34)
+
+[sub_resource type="BoxShape3D" id="R26"]
+size = Vector3(3.09667, 1.43, 0.1)
+
+[sub_resource type="BoxMesh" id="R27"]
+material = SubResource("R6")
+size = Vector3(11.64, 0.94, 0.23)
+
+[sub_resource type="BoxShape3D" id="R28"]
+size = Vector3(11.64, 0.94, 0.23)
+
+[sub_resource type="BoxMesh" id="R29"]
+material = SubResource("R6")
+size = Vector3(11.64, 0.96, 0.23)
+
+[sub_resource type="BoxShape3D" id="R30"]
+size = Vector3(11.64, 0.96, 0.23)
+
+[sub_resource type="BoxMesh" id="R31"]
+material = SubResource("R17")
+size = Vector3(2.79, 0.075, 0.16)
+
+[sub_resource type="BoxMesh" id="R32"]
+material = SubResource("R17")
+size = Vector3(2.79, 0.045, 0.12)
+
+[sub_resource type="BoxMesh" id="R33"]
+material = SubResource("R21")
+size = Vector3(1.303, 1.33, 0.016)
+
+[sub_resource type="BoxMesh" id="R34"]
+material = SubResource("R23")
+size = Vector3(2.97, 0.1, 0.38)
+
+[sub_resource type="BoxMesh" id="R35"]
+material = SubResource("R23")
+size = Vector3(3.07, 0.14, 0.34)
+
+[sub_resource type="BoxShape3D" id="R36"]
+size = Vector3(2.79, 1.43, 0.1)
+
+[sub_resource type="BoxMesh" id="R37"]
+material = SubResource("R23")
+size = Vector3(26.05, 0.18, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="R38"]
+albedo_color = Color(0.44314, 0.35294, 0.27843, 1)
+roughness = 0.46
+metallic_specular = 0.38
+texture_filter = 5
+albedo_texture = ExtResource("S1")
+uv1_scale = Vector3(0.23, 1.35, 1.64)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 6.0
+normal_enabled = true
+normal_scale = 0.14
+normal_texture = ExtResource("S2")
+
+[sub_resource type="BoxMesh" id="R39"]
+material = SubResource("R38")
+size = Vector3(1.84, 1.88, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="R40"]
+albedo_color = Color(0.66667, 0.47451, 0.31765, 1)
+roughness = 0.46
+metallic_specular = 0.38
+texture_filter = 5
+albedo_texture = ExtResource("S1")
+uv1_scale = Vector3(0.23, 1.35, 1.64)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 6.0
+normal_enabled = true
+normal_scale = 0.14
+normal_texture = ExtResource("S2")
+
+[sub_resource type="BoxMesh" id="R41"]
+material = SubResource("R40")
+size = Vector3(0.076, 1.88, 0.52)
+
+[sub_resource type="BoxMesh" id="R42"]
+material = SubResource("R40")
+size = Vector3(1.81, 0.055, 0.48)
+
+[sub_resource type="StandardMaterial3D" id="R43"]
+albedo_color = Color(0.61176, 0.30588, 0.27451, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R44"]
+material = SubResource("R43")
+size = Vector3(0.135, 0.267, 0.22)
+
+[sub_resource type="MultiMesh" id="R45"]
+transform_format = 1
+mesh = SubResource("R44")
+instance_count = 10
+buffer = PackedFloat32Array(1, 0, 0, -0.787, 0, 1, 0, 0.32, 0, 0, 1, 0.065, 1, 0, 0, -0.095, 0, 1, 0, 0.32, 0, 0, 1, 0.065, 1, 0, 0, 0.597, 0, 1, 0, 0.32, 0, 0, 1, 0.065, 1, 0, 0, -0.614, 0, 1, 0, 0.75, 0, 0, 1, 0.065, 1, 0, 0, 0.078, 0, 1, 0, 0.75, 0, 0, 1, 0.065, 1, 0, 0, 0.77, 0, 1, 0, 0.75, 0, 0, 1, 0.065, 1, 0, 0, -0.441, 0, 1, 0, 1.18, 0, 0, 1, 0.065, 1, 0, 0, 0.251, 0, 1, 0, 1.18, 0, 0, 1, 0.065, 1, 0, 0, -0.268, 0, 1, 0, 1.61, 0, 0, 1, 0.065, 1, 0, 0, 0.424, 0, 1, 0, 1.61, 0, 0, 1, 0.065)
+
+[sub_resource type="StandardMaterial3D" id="R46"]
+albedo_color = Color(0.31373, 0.44314, 0.42353, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R47"]
+material = SubResource("R46")
+size = Vector3(0.135, 0.267, 0.22)
+
+[sub_resource type="MultiMesh" id="R48"]
+transform_format = 1
+mesh = SubResource("R47")
+instance_count = 10
+buffer = PackedFloat32Array(1, 0, 0, -0.614, 0, 1, 0, 0.32, 0, 0, 1, 0.065, 1, 0, 0, 0.078, 0, 1, 0, 0.32, 0, 0, 1, 0.065, 1, 0, 0, 0.77, 0, 1, 0, 0.32, 0, 0, 1, 0.065, 1, 0, 0, -0.441, 0, 1, 0, 0.75, 0, 0, 1, 0.065, 1, 0, 0, 0.251, 0, 1, 0, 0.75, 0, 0, 1, 0.065, 1, 0, 0, -0.268, 0, 1, 0, 1.18, 0, 0, 1, 0.065, 1, 0, 0, 0.424, 0, 1, 0, 1.18, 0, 0, 1, 0.065, 1, 0, 0, -0.787, 0, 1, 0, 1.61, 0, 0, 1, 0.065, 1, 0, 0, -0.095, 0, 1, 0, 1.61, 0, 0, 1, 0.065, 1, 0, 0, 0.597, 0, 1, 0, 1.61, 0, 0, 1, 0.065)
+
+[sub_resource type="StandardMaterial3D" id="R49"]
+albedo_color = Color(0.7451, 0.61176, 0.38431, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R50"]
+material = SubResource("R49")
+size = Vector3(0.135, 0.267, 0.22)
+
+[sub_resource type="MultiMesh" id="R51"]
+transform_format = 1
+mesh = SubResource("R50")
+instance_count = 10
+buffer = PackedFloat32Array(1, 0, 0, -0.441, 0, 1, 0, 0.32, 0, 0, 1, 0.065, 1, 0, 0, 0.251, 0, 1, 0, 0.32, 0, 0, 1, 0.065, 1, 0, 0, -0.268, 0, 1, 0, 0.75, 0, 0, 1, 0.065, 1, 0, 0, 0.424, 0, 1, 0, 0.75, 0, 0, 1, 0.065, 1, 0, 0, -0.787, 0, 1, 0, 1.18, 0, 0, 1, 0.065, 1, 0, 0, -0.095, 0, 1, 0, 1.18, 0, 0, 1, 0.065, 1, 0, 0, 0.597, 0, 1, 0, 1.18, 0, 0, 1, 0.065, 1, 0, 0, -0.614, 0, 1, 0, 1.61, 0, 0, 1, 0.065, 1, 0, 0, 0.078, 0, 1, 0, 1.61, 0, 0, 1, 0.065, 1, 0, 0, 0.77, 0, 1, 0, 1.61, 0, 0, 1, 0.065)
+
+[sub_resource type="StandardMaterial3D" id="R52"]
+albedo_color = Color(0.92941, 0.92549, 0.89412, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R53"]
+material = SubResource("R52")
+size = Vector3(0.135, 0.267, 0.22)
+
+[sub_resource type="MultiMesh" id="R54"]
+transform_format = 1
+mesh = SubResource("R53")
+instance_count = 10
+buffer = PackedFloat32Array(1, 0, 0, -0.268, 0, 1, 0, 0.32, 0, 0, 1, 0.065, 1, 0, 0, 0.424, 0, 1, 0, 0.32, 0, 0, 1, 0.065, 1, 0, 0, -0.787, 0, 1, 0, 0.75, 0, 0, 1, 0.065, 1, 0, 0, -0.095, 0, 1, 0, 0.75, 0, 0, 1, 0.065, 1, 0, 0, 0.597, 0, 1, 0, 0.75, 0, 0, 1, 0.065, 1, 0, 0, -0.614, 0, 1, 0, 1.18, 0, 0, 1, 0.065, 1, 0, 0, 0.078, 0, 1, 0, 1.18, 0, 0, 1, 0.065, 1, 0, 0, 0.77, 0, 1, 0, 1.18, 0, 0, 1, 0.065, 1, 0, 0, -0.441, 0, 1, 0, 1.61, 0, 0, 1, 0.065, 1, 0, 0, 0.251, 0, 1, 0, 1.61, 0, 0, 1, 0.065)
+
+[sub_resource type="BoxShape3D" id="R55"]
+size = Vector3(1.93, 1.88, 0.5)
+
+[sub_resource type="BoxMesh" id="R56"]
+material = SubResource("R1")
+size = Vector3(2.23, 0.069, 1.04)
+
+[sub_resource type="StandardMaterial3D" id="R57"]
+albedo_color = Color(0.32941, 0.40392, 0.38824, 1)
+roughness = 0.53
+metallic_specular = 0.35
+texture_filter = 5
+metallic = 0.17
+
+[sub_resource type="BoxMesh" id="R58"]
+material = SubResource("R57")
+size = Vector3(0.075, 0.73, 0.076)
+
+[sub_resource type="MultiMesh" id="R59"]
+transform_format = 1
+mesh = SubResource("R58")
+instance_count = 4
+buffer = PackedFloat32Array(1, 0, 0, 50.135, 0, 1, 0, 0.36, 0, 0, 1, -44.42, 1, 0, 0, 50.135, 0, 1, 0, 0.36, 0, 0, 1, -43.58, 1, 0, 0, 52.125, 0, 1, 0, 0.36, 0, 0, 1, -44.42, 1, 0, 0, 52.125, 0, 1, 0, 0.36, 0, 0, 1, -43.58)
+
+[sub_resource type="BoxShape3D" id="R60"]
+size = Vector3(2.23, 0.8, 1.04)
+
+[sub_resource type="MultiMesh" id="R61"]
+transform_format = 1
+mesh = SubResource("R58")
+instance_count = 4
+buffer = PackedFloat32Array(1, 0, 0, 50.135, 0, 1, 0, 0.36, 0, 0, 1, -58.96, 1, 0, 0, 50.135, 0, 1, 0, 0.36, 0, 0, 1, -58.12, 1, 0, 0, 52.125, 0, 1, 0, 0.36, 0, 0, 1, -58.96, 1, 0, 0, 52.125, 0, 1, 0, 0.36, 0, 0, 1, -58.12)
+
+[sub_resource type="MultiMesh" id="R62"]
+transform_format = 1
+mesh = SubResource("R58")
+instance_count = 4
+buffer = PackedFloat32Array(1, 0, 0, 56.485, 0, 1, 0, 0.36, 0, 0, 1, -44.42, 1, 0, 0, 56.485, 0, 1, 0, 0.36, 0, 0, 1, -43.58, 1, 0, 0, 58.475, 0, 1, 0, 0.36, 0, 0, 1, -44.42, 1, 0, 0, 58.475, 0, 1, 0, 0.36, 0, 0, 1, -43.58)
+
+[sub_resource type="MultiMesh" id="R63"]
+transform_format = 1
+mesh = SubResource("R58")
+instance_count = 4
+buffer = PackedFloat32Array(1, 0, 0, 56.485, 0, 1, 0, 0.36, 0, 0, 1, -58.96, 1, 0, 0, 56.485, 0, 1, 0, 0.36, 0, 0, 1, -58.12, 1, 0, 0, 58.475, 0, 1, 0, 0.36, 0, 0, 1, -58.96, 1, 0, 0, 58.475, 0, 1, 0, 0.36, 0, 0, 1, -58.12)
+
+[sub_resource type="BoxMesh" id="R64"]
+material = SubResource("R1")
+size = Vector3(5.15, 0.24, 22.7)
+
+[sub_resource type="BoxOccluder3D" id="R65"]
+size = Vector3(5.11, 0.2, 22.66)
+
+[sub_resource type="BoxShape3D" id="R66"]
+size = Vector3(5.15, 0.24, 22.7)
+
+[sub_resource type="BoxMesh" id="R67"]
+material = SubResource("R1")
+size = Vector3(3.55, 0.24, 22.7)
+
+[sub_resource type="BoxOccluder3D" id="R68"]
+size = Vector3(3.51, 0.2, 22.66)
+
+[sub_resource type="BoxShape3D" id="R69"]
+size = Vector3(3.55, 0.24, 22.7)
+
+[sub_resource type="BoxMesh" id="R70"]
+material = SubResource("R1")
+size = Vector3(8.4, 0.24, 7.3)
+
+[sub_resource type="BoxOccluder3D" id="R71"]
+size = Vector3(8.36, 0.2, 7.26)
+
+[sub_resource type="BoxShape3D" id="R72"]
+size = Vector3(8.4, 0.24, 7.3)
+
+[sub_resource type="BoxMesh" id="R73"]
+material = SubResource("R1")
+size = Vector3(8.4, 0.24, 6.1)
+
+[sub_resource type="BoxOccluder3D" id="R74"]
+size = Vector3(8.36, 0.2, 6.06)
+
+[sub_resource type="BoxShape3D" id="R75"]
+size = Vector3(8.4, 0.24, 6.1)
+
+[sub_resource type="StandardMaterial3D" id="R76"]
+albedo_color = Color(0.31373, 0.37255, 0.33725, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R77"]
+material = SubResource("R76")
+size = Vector3(0.11, 0.09, 9.2)
+
+[sub_resource type="BoxMesh" id="R78"]
+material = SubResource("R76")
+size = Vector3(0.07, 0.055, 9.2)
+
+[sub_resource type="BoxMesh" id="R79"]
+material = SubResource("R76")
+size = Vector3(0.041, 0.91, 0.042)
+
+[sub_resource type="MultiMesh" id="R80"]
+transform_format = 1
+mesh = SubResource("R79")
+instance_count = 25
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -4.24615, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -3.89231, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -3.53846, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -3.18462, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -2.83077, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -2.47692, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -2.12308, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.76923, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.41538, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.06154, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.70769, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.35385, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.35385, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.70769, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.06154, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.41538, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.76923, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 2.12308, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 2.47692, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 2.83077, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 3.18462, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 3.53846, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 3.89231, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 4.24615)
+
+[sub_resource type="BoxShape3D" id="R81"]
+size = Vector3(0.14, 1.13, 9.2)
+
+[sub_resource type="BoxMesh" id="R82"]
+material = SubResource("R76")
+size = Vector3(0.11, 0.09, 8.3)
+
+[sub_resource type="BoxMesh" id="R83"]
+material = SubResource("R76")
+size = Vector3(0.07, 0.055, 8.3)
+
+[sub_resource type="MultiMesh" id="R84"]
+transform_format = 1
+mesh = SubResource("R79")
+instance_count = 22
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -3.78913, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -3.42826, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -3.06739, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -2.70652, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -2.34565, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.98478, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.62391, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -1.26304, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.90217, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.5413, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.18043, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.18043, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.5413, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.90217, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.26304, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.62391, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 1.98478, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 2.34565, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 2.70652, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 3.06739, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 3.42826, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 3.78913)
+
+[sub_resource type="BoxShape3D" id="R85"]
+size = Vector3(0.14, 1.13, 8.3)
+
+[sub_resource type="BoxOccluder3D" id="R86"]
+size = Vector3(5.76, 0.2, 7.06)
+
+[sub_resource type="BoxShape3D" id="R87"]
+size = Vector3(5.8, 0.24, 7.1)
+
+[sub_resource type="BoxOccluder3D" id="R88"]
+size = Vector3(2.91, 0.2, 22.66)
+
+[sub_resource type="BoxShape3D" id="R89"]
+size = Vector3(2.95, 0.24, 22.7)
+
+[sub_resource type="BoxMesh" id="R90"]
+material = SubResource("R6")
+size = Vector3(25.82, 0.94, 0.23)
+
+[sub_resource type="BoxShape3D" id="R91"]
+size = Vector3(25.82, 0.94, 0.23)
+
+[sub_resource type="BoxMesh" id="R92"]
+material = SubResource("R6")
+size = Vector3(25.82, 0.96, 0.23)
+
+[sub_resource type="BoxShape3D" id="R93"]
+size = Vector3(25.82, 0.96, 0.23)
+
+[sub_resource type="BoxMesh" id="R94"]
+material = SubResource("R17")
+size = Vector3(2.74889, 0.075, 0.16)
+
+[sub_resource type="BoxMesh" id="R95"]
+material = SubResource("R17")
+size = Vector3(2.74889, 0.045, 0.12)
+
+[sub_resource type="BoxMesh" id="R96"]
+material = SubResource("R21")
+size = Vector3(1.28244, 1.33, 0.016)
+
+[sub_resource type="BoxMesh" id="R97"]
+material = SubResource("R23")
+size = Vector3(2.92889, 0.1, 0.38)
+
+[sub_resource type="BoxMesh" id="R98"]
+material = SubResource("R23")
+size = Vector3(3.02889, 0.14, 0.34)
+
+[sub_resource type="BoxShape3D" id="R99"]
+size = Vector3(2.74889, 1.43, 0.1)
+
+[sub_resource type="BoxMesh" id="R100"]
+material = SubResource("R1")
+size = Vector3(2.26, 0.069, 0.86)
+
+[sub_resource type="MultiMesh" id="R101"]
+transform_format = 1
+mesh = SubResource("R58")
+instance_count = 4
+buffer = PackedFloat32Array(1, 0, 0, 56.1, 0, 1, 0, 0.36, 0, 0, 1, -47.13, 1, 0, 0, 56.1, 0, 1, 0, 0.36, 0, 0, 1, -46.47, 1, 0, 0, 58.12, 0, 1, 0, 0.36, 0, 0, 1, -47.13, 1, 0, 0, 58.12, 0, 1, 0, 0.36, 0, 0, 1, -46.47)
+
+[sub_resource type="BoxShape3D" id="R102"]
+size = Vector3(2.26, 0.8, 0.86)
+
+[sub_resource type="BoxMesh" id="R103"]
+material = SubResource("R46")
+size = Vector3(2.09, 0.49, 0.41)
+
+[sub_resource type="BoxMesh" id="R104"]
+material = SubResource("R38")
+size = Vector3(1.67, 1.06, 0.12)
+
+[sub_resource type="BoxMesh" id="R105"]
+material = SubResource("R1")
+size = Vector3(1.54, 0.95, 0.019)
+
+[sub_resource type="StandardMaterial3D" id="R106"]
+albedo_color = Color(0.20784, 0.32549, 0.3098, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R107"]
+material = SubResource("R106")
+size = Vector3(1.5, 0.232, 0.015)
+
+[sub_resource type="StandardMaterial3D" id="R108"]
+albedo_color = Color(0.91373, 0.89804, 0.85098, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R109"]
+material = SubResource("R108")
+size = Vector3(0.399, 0.51, 0.011)
+
+[sub_resource type="StandardMaterial3D" id="R110"]
+albedo_color = Color(0.25882, 0.4, 0.47059, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R111"]
+material = SubResource("R110")
+size = Vector3(0.337, 0.077, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="R112"]
+albedo_color = Color(0.53333, 0.57647, 0.54118, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+albedo_texture = ExtResource("S7")
+uv1_scale = Vector3(0.72, 0.72, 0.72)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 6.0
+normal_enabled = true
+normal_scale = 0.075
+normal_texture = ExtResource("S8")
+
+[sub_resource type="BoxMesh" id="R113"]
+material = SubResource("R112")
+size = Vector3(0.25, 0.011, 0.004)
+
+[sub_resource type="MultiMesh" id="R114"]
+transform_format = 1
+mesh = SubResource("R113")
+instance_count = 5
+buffer = PackedFloat32Array(1, 0, 0, -0.515, 0, 1, 0, -0.063, 0, 0, 1, 0.143, 1, 0, 0, -0.515, 0, 1, 0, -0.11, 0, 0, 1, 0.143, 1, 0, 0, -0.515, 0, 1, 0, -0.157, 0, 0, 1, 0.143, 1, 0, 0, -0.515, 0, 1, 0, -0.204, 0, 0, 1, 0.143, 1, 0, 0, -0.515, 0, 1, 0, -0.251, 0, 0, 1, 0.143)
+
+[sub_resource type="SphereMesh" id="R115"]
+material = SubResource("R49")
+radius = 1.0
+height = 2.0
+radial_segments = 10
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="R116"]
+albedo_color = Color(0.77255, 0.76863, 0.72157, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R117"]
+material = SubResource("R116")
+size = Vector3(0.399, 0.51, 0.011)
+
+[sub_resource type="BoxMesh" id="R118"]
+material = SubResource("R46")
+size = Vector3(0.337, 0.077, 0.006)
+
+[sub_resource type="MultiMesh" id="R119"]
+transform_format = 1
+mesh = SubResource("R113")
+instance_count = 5
+buffer = PackedFloat32Array(1, 0, 0, -0.025, 0, 1, 0, -0.111, 0, 0, 1, 0.143, 1, 0, 0, -0.025, 0, 1, 0, -0.158, 0, 0, 1, 0.143, 1, 0, 0, -0.025, 0, 1, 0, -0.205, 0, 0, 1, 0.143, 1, 0, 0, -0.025, 0, 1, 0, -0.252, 0, 0, 1, 0.143, 1, 0, 0, -0.025, 0, 1, 0, -0.299, 0, 0, 1, 0.143)
+
+[sub_resource type="StandardMaterial3D" id="R120"]
+albedo_color = Color(0.52549, 0.36471, 0.31765, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R121"]
+material = SubResource("R120")
+size = Vector3(0.337, 0.077, 0.006)
+
+[sub_resource type="MultiMesh" id="R122"]
+transform_format = 1
+mesh = SubResource("R113")
+instance_count = 5
+buffer = PackedFloat32Array(1, 0, 0, 0.465, 0, 1, 0, -0.063, 0, 0, 1, 0.143, 1, 0, 0, 0.465, 0, 1, 0, -0.11, 0, 0, 1, 0.143, 1, 0, 0, 0.465, 0, 1, 0, -0.157, 0, 0, 1, 0.143, 1, 0, 0, 0.465, 0, 1, 0, -0.204, 0, 0, 1, 0.143, 1, 0, 0, 0.465, 0, 1, 0, -0.251, 0, 0, 1, 0.143)
+
+[sub_resource type="BoxMesh" id="R123"]
+material = SubResource("R21")
+size = Vector3(1.55, 0.874, 0.01)
+
+[sub_resource type="CylinderMesh" id="R124"]
+material = SubResource("R17")
+top_radius = 0.209
+bottom_radius = 0.209
+height = 0.065
+radial_segments = 32
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="R125"]
+albedo_color = Color(0.93333, 0.91765, 0.87059, 1)
+roughness = 0.40
+metallic_specular = 0.41
+texture_filter = 5
+
+[sub_resource type="CylinderMesh" id="R126"]
+material = SubResource("R125")
+top_radius = 0.188
+bottom_radius = 0.188
+height = 0.022
+radial_segments = 32
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="R127"]
+albedo_color = Color(0.16078, 0.20392, 0.20392, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R128"]
+material = SubResource("R127")
+size = Vector3(0.01, 0.01, 0.006)
+
+[sub_resource type="MultiMesh" id="R129"]
+transform_format = 1
+mesh = SubResource("R128")
+instance_count = 12
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0.158, 0, 0, 1, 0.091, 1, 0, 0, 0.079, 0, 1, 0, 0.13683, 0, 0, 1, 0.091, 1, 0, 0, 0.13683, 0, 1, 0, 0.079, 0, 0, 1, 0.091, 1, 0, 0, 0.158, 0, 1, 0, 0, 0, 0, 1, 0.091, 1, 0, 0, 0.13683, 0, 1, 0, -0.079, 0, 0, 1, 0.091, 1, 0, 0, 0.079, 0, 1, 0, -0.13683, 0, 0, 1, 0.091, 1, 0, 0, 0, 0, 1, 0, -0.158, 0, 0, 1, 0.091, 1, 0, 0, -0.079, 0, 1, 0, -0.13683, 0, 0, 1, 0.091, 1, 0, 0, -0.13683, 0, 1, 0, -0.079, 0, 0, 1, 0.091, 1, 0, 0, -0.158, 0, 1, 0, -0, 0, 0, 1, 0.091, 1, 0, 0, -0.13683, 0, 1, 0, 0.079, 0, 0, 1, 0.091, 1, 0, 0, -0.079, 0, 1, 0, 0.13683, 0, 0, 1, 0.091)
+
+[sub_resource type="BoxMesh" id="R130"]
+material = SubResource("R127")
+size = Vector3(0.016, 0.109, 0.007)
+
+[sub_resource type="BoxMesh" id="R131"]
+material = SubResource("R127")
+size = Vector3(0.011, 0.153, 0.007)
+
+[sub_resource type="CylinderMesh" id="R132"]
+material = SubResource("R127")
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.012
+radial_segments = 10
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="R133"]
+albedo_color = Color(0.94118, 0.92157, 0.8549, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+emission_enabled = true
+emission = Color(0.94118, 0.92157, 0.8549, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="R134"]
+material = SubResource("R133")
+size = Vector3(0.3, 0.11, 2.4)
+
+[sub_resource type="BoxMesh" id="R135"]
+material = SubResource("R3")
+size = Vector3(5.48, 0.24, 1.58)
+
+[sub_resource type="BoxMesh" id="R136"]
+material = SubResource("R3")
+size = Vector3(5.48, 0.24, 1.86)
+
+[sub_resource type="BoxShape3D" id="R137"]
+size = Vector3(5.48, 0.24, 1.86)
+
+[sub_resource type="BoxShape3D" id="R138"]
+size = Vector3(2.52, 0.2, 5.6083)
+
+[sub_resource type="StandardMaterial3D" id="R139"]
+albedo_color = Color(0.55294, 0.5451, 0.5098, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+albedo_texture = ExtResource("S7")
+uv1_scale = Vector3(0.72, 0.72, 0.72)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 6.0
+normal_enabled = true
+normal_scale = 0.26
+normal_texture = ExtResource("S8")
+
+[sub_resource type="BoxMesh" id="R140"]
+material = SubResource("R139")
+size = Vector3(2.52, 0.18, 0.532)
+
+[sub_resource type="StandardMaterial3D" id="R141"]
+albedo_color = Color(0.63922, 0.61569, 0.56471, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="R142"]
+material = SubResource("R141")
+size = Vector3(2.475, 0.018, 0.055)
+
+[sub_resource type="BoxMesh" id="R143"]
+material = SubResource("R46")
+size = Vector3(0.16, 3.89, 5.18)
+
+[sub_resource type="BoxShape3D" id="R144"]
+size = Vector3(0.16, 3.89, 5.18)
+
+[sub_resource type="BoxMesh" id="R145"]
+material = SubResource("R1")
+size = Vector3(0.23, 0.1, 5.23)
+
+[sub_resource type="BoxMesh" id="R146"]
+material = SubResource("R6")
+size = Vector3(0.22, 3.525, 8.59)
+
+[sub_resource type="BoxShape3D" id="R147"]
+size = Vector3(0.22, 3.525, 8.59)
+
+[sub_resource type="BoxMesh" id="R148"]
+material = SubResource("R6")
+size = Vector3(5.7, 0.98, 0.23)
+
+[sub_resource type="BoxShape3D" id="R149"]
+size = Vector3(5.7, 0.98, 0.23)
+
+[sub_resource type="BoxMesh" id="R150"]
+material = SubResource("R6")
+size = Vector3(5.7, 1.16, 0.23)
+
+[sub_resource type="BoxShape3D" id="R151"]
+size = Vector3(5.7, 1.16, 0.23)
+
+[sub_resource type="BoxMesh" id="R152"]
+material = SubResource("R6")
+size = Vector3(1.4, 1.44, 0.23)
+
+[sub_resource type="BoxShape3D" id="R153"]
+size = Vector3(1.4, 1.44, 0.23)
+
+[sub_resource type="BoxMesh" id="R154"]
+material = SubResource("R17")
+size = Vector3(2.88, 0.075, 0.16)
+
+[sub_resource type="BoxMesh" id="R155"]
+material = SubResource("R17")
+size = Vector3(2.88, 0.045, 0.12)
+
+[sub_resource type="BoxMesh" id="R156"]
+material = SubResource("R21")
+size = Vector3(1.348, 1.33, 0.016)
+
+[sub_resource type="BoxMesh" id="R157"]
+material = SubResource("R23")
+size = Vector3(3.06, 0.1, 0.38)
+
+[sub_resource type="BoxMesh" id="R158"]
+material = SubResource("R23")
+size = Vector3(3.16, 0.14, 0.34)
+
+[sub_resource type="BoxShape3D" id="R159"]
+size = Vector3(2.88, 1.43, 0.1)
+
+[sub_resource type="BoxMesh" id="R160"]
+material = SubResource("R23")
+size = Vector3(5.77, 0.13, 0.36)
+
+[sub_resource type="BoxShape3D" id="R161"]
+size = Vector3(5.48, 0.24, 1.58)
+
+[sub_resource type="BoxMesh" id="R162"]
+material = SubResource("R46")
+size = Vector3(0.11, 0.09, 2.66)
+
+[sub_resource type="BoxMesh" id="R163"]
+material = SubResource("R46")
+size = Vector3(0.07, 0.055, 2.66)
+
+[sub_resource type="BoxMesh" id="R164"]
+material = SubResource("R46")
+size = Vector3(0.041, 0.91, 0.042)
+
+[sub_resource type="MultiMesh" id="R165"]
+transform_format = 1
+mesh = SubResource("R164")
+instance_count = 6
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.95, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.57, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, -0.19, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.19, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.57, 1, 0, 0, 0, 0, 1, 0, 0.63, 0, 0, 1, 0.95)
+
+[sub_resource type="BoxShape3D" id="R166"]
+size = Vector3(0.14, 1.13, 2.66)
+
+[sub_resource type="StandardMaterial3D" id="R167"]
+albedo_color = Color(0.31373, 0.27843, 0.25098, 1)
+roughness = 0.88
+metallic_specular = 0.31
+texture_filter = 5
+albedo_texture = ExtResource("S7")
+uv1_scale = Vector3(0.72, 0.72, 0.72)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_triplanar_sharpness = 6.0
+
+[sub_resource type="BoxMesh" id="R168"]
+material = SubResource("R167")
+size = Vector3(5.91, 0.29, 8.98)
+
+[sub_resource type="BoxShape3D" id="R169"]
+size = Vector3(5.91, 0.29, 8.98)
+
+[sub_resource type="BoxMesh" id="R170"]
+material = SubResource("R167")
+size = Vector3(26.21, 0.24, 22.98)
+
+[sub_resource type="BoxOccluder3D" id="R171"]
+size = Vector3(26.17, 0.2, 22.94)
+
+[sub_resource type="BoxShape3D" id="R172"]
+size = Vector3(26.21, 0.24, 22.98)
+
+[sub_resource type="BoxMesh" id="R173"]
+material = SubResource("R23")
+size = Vector3(5.35, 0.24, 1.82)
+
+[sub_resource type="BoxMesh" id="R174"]
+material = SubResource("R23")
+size = Vector3(0.36, 2.64, 0.3)
+
+[sub_resource type="BoxMesh" id="R175"]
+material = SubResource("R23")
+size = Vector3(0.54, 0.18, 0.41)
+
+[sub_resource type="BoxMesh" id="R176"]
+material = SubResource("R17")
+size = Vector3(4.1, 0.51, 0.132)
+
+[sub_resource type="ShaderMaterial" id="R177"]
+shader = ExtResource("S12")
+shader_parameter/tint = Color(0.70588, 0.6902, 0.64706, 1)
+shader_parameter/diffuse_map = ExtResource("S13")
+shader_parameter/relief_map = ExtResource("S14")
+shader_parameter/moisture_map = ExtResource("S15")
+shader_parameter/frequency = 0.72
+shader_parameter/absorbency = 0.0
+shader_parameter/courtyard = false
+
+[sub_resource type="BoxMesh" id="R178"]
+material = SubResource("R177")
+size = Vector3(28.2, 0.028, 6.2)
+
+[sub_resource type="StandardMaterial3D" id="R179"]
+albedo_color = Color(0.39216, 0.42745, 0.42745, 1)
+roughness = 0.56
+metallic_specular = 0.46
+texture_filter = 5
+metallic = 0.37
+
+[sub_resource type="CylinderMesh" id="R180"]
+material = SubResource("R179")
+top_radius = 0.063
+bottom_radius = 0.063
+height = 6.61
+radial_segments = 10
+rings = 0
+
+[sub_resource type="CylinderMesh" id="R181"]
+material = SubResource("R179")
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.21601
+radial_segments = 10
+rings = 0
+
+[sub_resource type="CylinderMesh" id="R182"]
+material = SubResource("R179")
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.26203
+radial_segments = 10
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="R183"]
+albedo_color = Color(0.30196, 0.35294, 0.36078, 1)
+roughness = 0.56
+metallic_specular = 0.46
+texture_filter = 5
+metallic = 0.37
+
+[sub_resource type="BoxMesh" id="R184"]
+material = SubResource("R183")
+size = Vector3(0.21, 0.095, 0.065)
+
+[sub_resource type="CylinderMesh" id="R185"]
+material = SubResource("R17")
+top_radius = 0.077
+bottom_radius = 0.077
+height = 0.055
+radial_segments = 12
+rings = 0
+
+[node name="Library" type="Node3D"]
+
+[node name="LibraryFloor" type="MeshInstance3D" parent="."]
+position = Vector3(52.55, -0.092, -52.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R2")
+cast_shadow = 1
+
+[node name="StairApproach" type="MeshInstance3D" parent="."]
+position = Vector3(64, -0.092, -44.65)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="EastGallery" type="MeshInstance3D" parent="."]
+position = Vector3(68.375, -0.092, -52.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 1
+
+[node name="WestWall" type="MeshInstance3D" parent="."]
+position = Vector3(44.125, 1.67, -52.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="WestWallCollision" type="StaticBody3D" parent="."]
+position = Vector3(44.125, 1.67, -52.45)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WestWallCollision"]
+shape = SubResource("R8")
+
+[node name="EastWall" type="MeshInstance3D" parent="."]
+position = Vector3(69.7, 1.67, -52.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="EastWallCollision" type="StaticBody3D" parent="."]
+position = Vector3(69.7, 1.67, -52.45)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="EastWallCollision"]
+shape = SubResource("R10")
+
+[node name="RearWall" type="MeshInstance3D" parent="."]
+position = Vector3(56.92, 1.67, -63.67)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="RearWallCollision" type="StaticBody3D" parent="."]
+position = Vector3(56.92, 1.67, -63.67)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="RearWallCollision"]
+shape = SubResource("R12")
+
+[node name="FrontSill" type="MeshInstance3D" parent="."]
+position = Vector3(48.825, 0.47, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R13")
+cast_shadow = 1
+
+[node name="FrontSillCollision" type="StaticBody3D" parent="."]
+position = Vector3(48.825, 0.47, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="FrontSillCollision"]
+shape = SubResource("R14")
+
+[node name="FrontCrown" type="MeshInstance3D" parent="."]
+position = Vector3(48.825, 2.86, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R15")
+cast_shadow = 1
+
+[node name="FrontCrownCollision" type="StaticBody3D" parent="."]
+position = Vector3(48.825, 2.86, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="FrontCrownCollision"]
+shape = SubResource("R16")
+
+[node name="FrameRail" type="MeshInstance3D" parent="."]
+position = Vector3(45.60833, 0.96, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R18")
+cast_shadow = 1
+
+[node name="FrameRail_1" type="MeshInstance3D" parent="."]
+position = Vector3(45.60833, 2.38, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R18")
+cast_shadow = 1
+
+[node name="FrameVertical" type="MeshInstance3D" parent="."]
+position = Vector3(44.099, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_2" type="MeshInstance3D" parent="."]
+position = Vector3(45.60833, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_3" type="MeshInstance3D" parent="."]
+position = Vector3(47.11767, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom" type="MeshInstance3D" parent="."]
+position = Vector3(45.60833, 1.89, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R20")
+cast_shadow = 0
+
+[node name="WindowPane" type="MeshInstance3D" parent="."]
+position = Vector3(44.83417, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R22")
+cast_shadow = 0
+
+[node name="WindowPane_4" type="MeshInstance3D" parent="."]
+position = Vector3(46.3825, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R22")
+cast_shadow = 0
+
+[node name="WindowSill" type="MeshInstance3D" parent="."]
+position = Vector3(45.60833, 0.9, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R24")
+cast_shadow = 1
+
+[node name="WindowLintel" type="MeshInstance3D" parent="."]
+position = Vector3(45.60833, 2.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R25")
+cast_shadow = 1
+
+[node name="WindowGlassCollision" type="StaticBody3D" parent="."]
+position = Vector3(45.60833, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision"]
+shape = SubResource("R26")
+
+[node name="FrameRail_5" type="MeshInstance3D" parent="."]
+position = Vector3(48.825, 0.96, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R18")
+cast_shadow = 1
+
+[node name="FrameRail_6" type="MeshInstance3D" parent="."]
+position = Vector3(48.825, 2.38, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R18")
+cast_shadow = 1
+
+[node name="FrameVertical_7" type="MeshInstance3D" parent="."]
+position = Vector3(47.31567, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_8" type="MeshInstance3D" parent="."]
+position = Vector3(48.825, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_9" type="MeshInstance3D" parent="."]
+position = Vector3(50.33433, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_10" type="MeshInstance3D" parent="."]
+position = Vector3(48.825, 1.89, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R20")
+cast_shadow = 0
+
+[node name="WindowPane_11" type="MeshInstance3D" parent="."]
+position = Vector3(48.05083, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R22")
+cast_shadow = 0
+
+[node name="WindowPane_12" type="MeshInstance3D" parent="."]
+position = Vector3(49.59917, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R22")
+cast_shadow = 0
+
+[node name="WindowSill_13" type="MeshInstance3D" parent="."]
+position = Vector3(48.825, 0.9, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R24")
+cast_shadow = 1
+
+[node name="WindowLintel_14" type="MeshInstance3D" parent="."]
+position = Vector3(48.825, 2.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R25")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_15" type="StaticBody3D" parent="."]
+position = Vector3(48.825, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_15"]
+shape = SubResource("R26")
+
+[node name="FrameRail_16" type="MeshInstance3D" parent="."]
+position = Vector3(52.04167, 0.96, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R18")
+cast_shadow = 1
+
+[node name="FrameRail_17" type="MeshInstance3D" parent="."]
+position = Vector3(52.04167, 2.38, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R18")
+cast_shadow = 1
+
+[node name="FrameVertical_18" type="MeshInstance3D" parent="."]
+position = Vector3(50.53233, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_19" type="MeshInstance3D" parent="."]
+position = Vector3(52.04167, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_20" type="MeshInstance3D" parent="."]
+position = Vector3(53.551, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_21" type="MeshInstance3D" parent="."]
+position = Vector3(52.04167, 1.89, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R20")
+cast_shadow = 0
+
+[node name="WindowPane_22" type="MeshInstance3D" parent="."]
+position = Vector3(51.2675, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R22")
+cast_shadow = 0
+
+[node name="WindowPane_23" type="MeshInstance3D" parent="."]
+position = Vector3(52.81583, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R22")
+cast_shadow = 0
+
+[node name="WindowSill_24" type="MeshInstance3D" parent="."]
+position = Vector3(52.04167, 0.9, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R24")
+cast_shadow = 1
+
+[node name="WindowLintel_25" type="MeshInstance3D" parent="."]
+position = Vector3(52.04167, 2.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R25")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_26" type="StaticBody3D" parent="."]
+position = Vector3(52.04167, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_26"]
+shape = SubResource("R26")
+
+[node name="FrontSill_27" type="MeshInstance3D" parent="."]
+position = Vector3(64, 0.47, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R27")
+cast_shadow = 1
+
+[node name="FrontSillCollision_28" type="StaticBody3D" parent="."]
+position = Vector3(64, 0.47, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="FrontSillCollision_28"]
+shape = SubResource("R28")
+
+[node name="FrontCrown_29" type="MeshInstance3D" parent="."]
+position = Vector3(64, 2.86, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R29")
+cast_shadow = 1
+
+[node name="FrontCrownCollision_30" type="StaticBody3D" parent="."]
+position = Vector3(64, 2.86, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="FrontCrownCollision_30"]
+shape = SubResource("R30")
+
+[node name="FrameRail_31" type="MeshInstance3D" parent="."]
+position = Vector3(59.635, 0.96, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R31")
+cast_shadow = 1
+
+[node name="FrameRail_32" type="MeshInstance3D" parent="."]
+position = Vector3(59.635, 2.38, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R31")
+cast_shadow = 1
+
+[node name="FrameVertical_33" type="MeshInstance3D" parent="."]
+position = Vector3(58.279, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_34" type="MeshInstance3D" parent="."]
+position = Vector3(59.635, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_35" type="MeshInstance3D" parent="."]
+position = Vector3(60.991, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_36" type="MeshInstance3D" parent="."]
+position = Vector3(59.635, 1.89, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R32")
+cast_shadow = 0
+
+[node name="WindowPane_37" type="MeshInstance3D" parent="."]
+position = Vector3(58.9375, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R33")
+cast_shadow = 0
+
+[node name="WindowPane_38" type="MeshInstance3D" parent="."]
+position = Vector3(60.3325, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R33")
+cast_shadow = 0
+
+[node name="WindowSill_39" type="MeshInstance3D" parent="."]
+position = Vector3(59.635, 0.9, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R34")
+cast_shadow = 1
+
+[node name="WindowLintel_40" type="MeshInstance3D" parent="."]
+position = Vector3(59.635, 2.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_41" type="StaticBody3D" parent="."]
+position = Vector3(59.635, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_41"]
+shape = SubResource("R36")
+
+[node name="FrameRail_42" type="MeshInstance3D" parent="."]
+position = Vector3(62.545, 0.96, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R31")
+cast_shadow = 1
+
+[node name="FrameRail_43" type="MeshInstance3D" parent="."]
+position = Vector3(62.545, 2.38, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R31")
+cast_shadow = 1
+
+[node name="FrameVertical_44" type="MeshInstance3D" parent="."]
+position = Vector3(61.189, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_45" type="MeshInstance3D" parent="."]
+position = Vector3(62.545, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_46" type="MeshInstance3D" parent="."]
+position = Vector3(63.901, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_47" type="MeshInstance3D" parent="."]
+position = Vector3(62.545, 1.89, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R32")
+cast_shadow = 0
+
+[node name="WindowPane_48" type="MeshInstance3D" parent="."]
+position = Vector3(61.8475, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R33")
+cast_shadow = 0
+
+[node name="WindowPane_49" type="MeshInstance3D" parent="."]
+position = Vector3(63.2425, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R33")
+cast_shadow = 0
+
+[node name="WindowSill_50" type="MeshInstance3D" parent="."]
+position = Vector3(62.545, 0.9, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R34")
+cast_shadow = 1
+
+[node name="WindowLintel_51" type="MeshInstance3D" parent="."]
+position = Vector3(62.545, 2.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_52" type="StaticBody3D" parent="."]
+position = Vector3(62.545, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_52"]
+shape = SubResource("R36")
+
+[node name="FrameRail_53" type="MeshInstance3D" parent="."]
+position = Vector3(65.455, 0.96, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R31")
+cast_shadow = 1
+
+[node name="FrameRail_54" type="MeshInstance3D" parent="."]
+position = Vector3(65.455, 2.38, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R31")
+cast_shadow = 1
+
+[node name="FrameVertical_55" type="MeshInstance3D" parent="."]
+position = Vector3(64.099, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_56" type="MeshInstance3D" parent="."]
+position = Vector3(65.455, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_57" type="MeshInstance3D" parent="."]
+position = Vector3(66.811, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_58" type="MeshInstance3D" parent="."]
+position = Vector3(65.455, 1.89, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R32")
+cast_shadow = 0
+
+[node name="WindowPane_59" type="MeshInstance3D" parent="."]
+position = Vector3(64.7575, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R33")
+cast_shadow = 0
+
+[node name="WindowPane_60" type="MeshInstance3D" parent="."]
+position = Vector3(66.1525, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R33")
+cast_shadow = 0
+
+[node name="WindowSill_61" type="MeshInstance3D" parent="."]
+position = Vector3(65.455, 0.9, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R34")
+cast_shadow = 1
+
+[node name="WindowLintel_62" type="MeshInstance3D" parent="."]
+position = Vector3(65.455, 2.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_63" type="StaticBody3D" parent="."]
+position = Vector3(65.455, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_63"]
+shape = SubResource("R36")
+
+[node name="FrameRail_64" type="MeshInstance3D" parent="."]
+position = Vector3(68.365, 0.96, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R31")
+cast_shadow = 1
+
+[node name="FrameRail_65" type="MeshInstance3D" parent="."]
+position = Vector3(68.365, 2.38, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R31")
+cast_shadow = 1
+
+[node name="FrameVertical_66" type="MeshInstance3D" parent="."]
+position = Vector3(67.009, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_67" type="MeshInstance3D" parent="."]
+position = Vector3(68.365, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_68" type="MeshInstance3D" parent="."]
+position = Vector3(69.721, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_69" type="MeshInstance3D" parent="."]
+position = Vector3(68.365, 1.89, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R32")
+cast_shadow = 0
+
+[node name="WindowPane_70" type="MeshInstance3D" parent="."]
+position = Vector3(67.6675, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R33")
+cast_shadow = 0
+
+[node name="WindowPane_71" type="MeshInstance3D" parent="."]
+position = Vector3(69.0625, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R33")
+cast_shadow = 0
+
+[node name="WindowSill_72" type="MeshInstance3D" parent="."]
+position = Vector3(68.365, 0.9, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R34")
+cast_shadow = 1
+
+[node name="WindowLintel_73" type="MeshInstance3D" parent="."]
+position = Vector3(68.365, 2.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R35")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_74" type="StaticBody3D" parent="."]
+position = Vector3(68.365, 1.67, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_74"]
+shape = SubResource("R36")
+
+[node name="LibraryStringcourse" type="MeshInstance3D" parent="."]
+position = Vector3(56.91, 3.32, -41.05)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 1
+
+[node name="Place" type="Node3D" parent="."]
+script = ExtResource("S9")
+position = Vector3(56.93, 1.5, -52.45)
+size = Vector3(25.8, 3.06, 22.7)
+title = "1F · 馆藏阅览"
+
+[node name="LibraryFurniture" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Bookcase" type="Node3D" parent="LibraryFurniture"]
+position = Vector3(46.7, 0, -52.95)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Back" type="MeshInstance3D" parent="LibraryFurniture/Bookcase"]
+position = Vector3(0, 0.94, -0.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R39")
+cast_shadow = 1
+
+[node name="End" type="MeshInstance3D" parent="LibraryFurniture/Bookcase"]
+position = Vector3(-0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="End_75" type="MeshInstance3D" parent="LibraryFurniture/Bookcase"]
+position = Vector3(0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="Shelf" type="MeshInstance3D" parent="LibraryFurniture/Bookcase"]
+position = Vector3(0, 0.12, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_76" type="MeshInstance3D" parent="LibraryFurniture/Bookcase"]
+position = Vector3(0, 0.55, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_77" type="MeshInstance3D" parent="LibraryFurniture/Bookcase"]
+position = Vector3(0, 0.98, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_78" type="MeshInstance3D" parent="LibraryFurniture/Bookcase"]
+position = Vector3(0, 1.41, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_79" type="MeshInstance3D" parent="LibraryFurniture/Bookcase"]
+position = Vector3(0, 1.84, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="BookSpines" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase"]
+multimesh = SubResource("R45")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_80" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase"]
+multimesh = SubResource("R48")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_81" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase"]
+multimesh = SubResource("R51")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_82" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase"]
+multimesh = SubResource("R54")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="CaseCollision" type="StaticBody3D" parent="LibraryFurniture/Bookcase"]
+position = Vector3(0, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture/Bookcase/CaseCollision"]
+shape = SubResource("R55")
+
+[node name="Bookcase_83" type="Node3D" parent="LibraryFurniture"]
+position = Vector3(46.7, 0, -57.9)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Back" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_83"]
+position = Vector3(0, 0.94, -0.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R39")
+cast_shadow = 1
+
+[node name="End" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_83"]
+position = Vector3(-0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="End_84" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_83"]
+position = Vector3(0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="Shelf" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_83"]
+position = Vector3(0, 0.12, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_85" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_83"]
+position = Vector3(0, 0.55, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_86" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_83"]
+position = Vector3(0, 0.98, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_87" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_83"]
+position = Vector3(0, 1.41, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_88" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_83"]
+position = Vector3(0, 1.84, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="BookSpines" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_83"]
+multimesh = SubResource("R45")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_89" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_83"]
+multimesh = SubResource("R48")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_90" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_83"]
+multimesh = SubResource("R51")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_91" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_83"]
+multimesh = SubResource("R54")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="CaseCollision" type="StaticBody3D" parent="LibraryFurniture/Bookcase_83"]
+position = Vector3(0, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture/Bookcase_83/CaseCollision"]
+shape = SubResource("R55")
+
+[node name="Bookcase_92" type="Node3D" parent="LibraryFurniture"]
+position = Vector3(46.7, 0, -62.61)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Back" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_92"]
+position = Vector3(0, 0.94, -0.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R39")
+cast_shadow = 1
+
+[node name="End" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_92"]
+position = Vector3(-0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="End_93" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_92"]
+position = Vector3(0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="Shelf" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_92"]
+position = Vector3(0, 0.12, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_94" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_92"]
+position = Vector3(0, 0.55, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_95" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_92"]
+position = Vector3(0, 0.98, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_96" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_92"]
+position = Vector3(0, 1.41, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_97" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_92"]
+position = Vector3(0, 1.84, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="BookSpines" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_92"]
+multimesh = SubResource("R45")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_98" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_92"]
+multimesh = SubResource("R48")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_99" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_92"]
+multimesh = SubResource("R51")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_100" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_92"]
+multimesh = SubResource("R54")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="CaseCollision" type="StaticBody3D" parent="LibraryFurniture/Bookcase_92"]
+position = Vector3(0, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture/Bookcase_92/CaseCollision"]
+shape = SubResource("R55")
+
+[node name="Bookcase_101" type="Node3D" parent="LibraryFurniture"]
+position = Vector3(60.3, 0, -52.95)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Back" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_101"]
+position = Vector3(0, 0.94, -0.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R39")
+cast_shadow = 1
+
+[node name="End" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_101"]
+position = Vector3(-0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="End_102" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_101"]
+position = Vector3(0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="Shelf" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_101"]
+position = Vector3(0, 0.12, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_103" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_101"]
+position = Vector3(0, 0.55, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_104" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_101"]
+position = Vector3(0, 0.98, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_105" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_101"]
+position = Vector3(0, 1.41, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_106" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_101"]
+position = Vector3(0, 1.84, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="BookSpines" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_101"]
+multimesh = SubResource("R45")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_107" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_101"]
+multimesh = SubResource("R48")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_108" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_101"]
+multimesh = SubResource("R51")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_109" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_101"]
+multimesh = SubResource("R54")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="CaseCollision" type="StaticBody3D" parent="LibraryFurniture/Bookcase_101"]
+position = Vector3(0, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture/Bookcase_101/CaseCollision"]
+shape = SubResource("R55")
+
+[node name="Bookcase_110" type="Node3D" parent="LibraryFurniture"]
+position = Vector3(60.3, 0, -57.9)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Back" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_110"]
+position = Vector3(0, 0.94, -0.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R39")
+cast_shadow = 1
+
+[node name="End" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_110"]
+position = Vector3(-0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="End_111" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_110"]
+position = Vector3(0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="Shelf" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_110"]
+position = Vector3(0, 0.12, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_112" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_110"]
+position = Vector3(0, 0.55, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_113" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_110"]
+position = Vector3(0, 0.98, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_114" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_110"]
+position = Vector3(0, 1.41, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_115" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_110"]
+position = Vector3(0, 1.84, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="BookSpines" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_110"]
+multimesh = SubResource("R45")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_116" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_110"]
+multimesh = SubResource("R48")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_117" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_110"]
+multimesh = SubResource("R51")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_118" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_110"]
+multimesh = SubResource("R54")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="CaseCollision" type="StaticBody3D" parent="LibraryFurniture/Bookcase_110"]
+position = Vector3(0, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture/Bookcase_110/CaseCollision"]
+shape = SubResource("R55")
+
+[node name="Bookcase_119" type="Node3D" parent="LibraryFurniture"]
+position = Vector3(60.3, 0, -62.61)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Back" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_119"]
+position = Vector3(0, 0.94, -0.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R39")
+cast_shadow = 1
+
+[node name="End" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_119"]
+position = Vector3(-0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="End_120" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_119"]
+position = Vector3(0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="Shelf" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_119"]
+position = Vector3(0, 0.12, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_121" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_119"]
+position = Vector3(0, 0.55, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_122" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_119"]
+position = Vector3(0, 0.98, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_123" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_119"]
+position = Vector3(0, 1.41, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_124" type="MeshInstance3D" parent="LibraryFurniture/Bookcase_119"]
+position = Vector3(0, 1.84, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="BookSpines" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_119"]
+multimesh = SubResource("R45")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_125" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_119"]
+multimesh = SubResource("R48")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_126" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_119"]
+multimesh = SubResource("R51")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_127" type="MultiMeshInstance3D" parent="LibraryFurniture/Bookcase_119"]
+multimesh = SubResource("R54")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="CaseCollision" type="StaticBody3D" parent="LibraryFurniture/Bookcase_119"]
+position = Vector3(0, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture/Bookcase_119/CaseCollision"]
+shape = SubResource("R55")
+
+[node name="Top" type="MeshInstance3D" parent="LibraryFurniture"]
+position = Vector3(51.13, 0.77, -44)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="Legs" type="MultiMeshInstance3D" parent="LibraryFurniture"]
+multimesh = SubResource("R59")
+cast_shadow = 1
+
+[node name="TableCollision" type="StaticBody3D" parent="LibraryFurniture"]
+position = Vector3(51.13, 0.4, -44)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture/TableCollision"]
+shape = SubResource("R60")
+
+[node name="Top_128" type="MeshInstance3D" parent="LibraryFurniture"]
+position = Vector3(51.13, 0.77, -58.54)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="Legs_129" type="MultiMeshInstance3D" parent="LibraryFurniture"]
+multimesh = SubResource("R61")
+cast_shadow = 1
+
+[node name="TableCollision_130" type="StaticBody3D" parent="LibraryFurniture"]
+position = Vector3(51.13, 0.4, -58.54)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture/TableCollision_130"]
+shape = SubResource("R60")
+
+[node name="Top_131" type="MeshInstance3D" parent="LibraryFurniture"]
+position = Vector3(57.48, 0.77, -44)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="Legs_132" type="MultiMeshInstance3D" parent="LibraryFurniture"]
+multimesh = SubResource("R62")
+cast_shadow = 1
+
+[node name="TableCollision_133" type="StaticBody3D" parent="LibraryFurniture"]
+position = Vector3(57.48, 0.4, -44)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture/TableCollision_133"]
+shape = SubResource("R60")
+
+[node name="Top_134" type="MeshInstance3D" parent="LibraryFurniture"]
+position = Vector3(57.48, 0.77, -58.54)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="Legs_135" type="MultiMeshInstance3D" parent="LibraryFurniture"]
+multimesh = SubResource("R63")
+cast_shadow = 1
+
+[node name="TableCollision_136" type="StaticBody3D" parent="LibraryFurniture"]
+position = Vector3(57.48, 0.4, -58.54)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture/TableCollision_136"]
+shape = SubResource("R60")
+
+[node name="LibraryFill" type="OmniLight3D" parent="LibraryFurniture"]
+position = Vector3(47, 2.42, -44.5)
+light_color = Color(1, 0.95294, 0.8549, 1)
+light_energy = 0.43
+omni_range = 9.9
+
+[node name="LibraryFill_137" type="OmniLight3D" parent="LibraryFurniture"]
+position = Vector3(57.9, 2.42, -44.5)
+light_color = Color(1, 0.95294, 0.8549, 1)
+light_energy = 0.43
+omni_range = 9.9
+
+[node name="LibraryFill_138" type="OmniLight3D" parent="LibraryFurniture"]
+position = Vector3(65.5, 2.42, -44.5)
+light_color = Color(1, 0.95294, 0.8549, 1)
+light_energy = 0.43
+omni_range = 9.9
+
+[node name="GalleryFloor" type="MeshInstance3D" parent="."]
+position = Vector3(46.575, 3.43, -52.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R64")
+cast_shadow = 1
+
+[node name="Occluder" type="OccluderInstance3D" parent="GalleryFloor"]
+occluder = SubResource("R65")
+
+[node name="GalleryFloorCollision" type="StaticBody3D" parent="."]
+position = Vector3(46.575, 3.43, -52.45)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GalleryFloorCollision"]
+shape = SubResource("R66")
+
+[node name="GalleryFloor_139" type="MeshInstance3D" parent="."]
+position = Vector3(59.325, 3.43, -52.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R67")
+cast_shadow = 1
+
+[node name="Occluder" type="OccluderInstance3D" parent="GalleryFloor_139"]
+occluder = SubResource("R68")
+
+[node name="GalleryFloorCollision_140" type="StaticBody3D" parent="."]
+position = Vector3(59.325, 3.43, -52.45)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GalleryFloorCollision_140"]
+shape = SubResource("R69")
+
+[node name="GalleryFloor_141" type="MeshInstance3D" parent="."]
+position = Vector3(53.35, 3.43, -60.15)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R70")
+cast_shadow = 1
+
+[node name="Occluder" type="OccluderInstance3D" parent="GalleryFloor_141"]
+occluder = SubResource("R71")
+
+[node name="GalleryFloorCollision_142" type="StaticBody3D" parent="."]
+position = Vector3(53.35, 3.43, -60.15)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GalleryFloorCollision_142"]
+shape = SubResource("R72")
+
+[node name="GalleryFloor_143" type="MeshInstance3D" parent="."]
+position = Vector3(53.35, 3.43, -44.15)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R73")
+cast_shadow = 1
+
+[node name="Occluder" type="OccluderInstance3D" parent="GalleryFloor_143"]
+occluder = SubResource("R74")
+
+[node name="GalleryFloorCollision_144" type="StaticBody3D" parent="."]
+position = Vector3(53.35, 3.43, -44.15)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GalleryFloorCollision_144"]
+shape = SubResource("R75")
+
+[node name="LibraryAtriumRail" type="Node3D" parent="."]
+position = Vector3(49.2, 3.55, -51.85)
+rotation = Vector3(0, 0, 0)
+
+[node name="Handrail" type="MeshInstance3D" parent="LibraryAtriumRail"]
+position = Vector3(0, 1.09, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R77")
+cast_shadow = 1
+
+[node name="BottomRail" type="MeshInstance3D" parent="LibraryAtriumRail"]
+position = Vector3(0, 0.24, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R78")
+cast_shadow = 1
+
+[node name="Pickets" type="MultiMeshInstance3D" parent="LibraryAtriumRail"]
+multimesh = SubResource("R80")
+cast_shadow = 0
+
+[node name="GuardCollision" type="StaticBody3D" parent="LibraryAtriumRail"]
+position = Vector3(0, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryAtriumRail/GuardCollision"]
+shape = SubResource("R81")
+
+[node name="LibraryAtriumRail_145" type="Node3D" parent="."]
+position = Vector3(57.5, 3.55, -51.85)
+rotation = Vector3(0, 0, 0)
+
+[node name="Handrail" type="MeshInstance3D" parent="LibraryAtriumRail_145"]
+position = Vector3(0, 1.09, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R77")
+cast_shadow = 1
+
+[node name="BottomRail" type="MeshInstance3D" parent="LibraryAtriumRail_145"]
+position = Vector3(0, 0.24, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R78")
+cast_shadow = 1
+
+[node name="Pickets" type="MultiMeshInstance3D" parent="LibraryAtriumRail_145"]
+multimesh = SubResource("R80")
+cast_shadow = 0
+
+[node name="GuardCollision" type="StaticBody3D" parent="LibraryAtriumRail_145"]
+position = Vector3(0, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryAtriumRail_145/GuardCollision"]
+shape = SubResource("R81")
+
+[node name="LibraryAtriumRail_146" type="Node3D" parent="."]
+position = Vector3(53.35, 3.55, -56.45)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Handrail" type="MeshInstance3D" parent="LibraryAtriumRail_146"]
+position = Vector3(0, 1.09, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R82")
+cast_shadow = 1
+
+[node name="BottomRail" type="MeshInstance3D" parent="LibraryAtriumRail_146"]
+position = Vector3(0, 0.24, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R83")
+cast_shadow = 1
+
+[node name="Pickets" type="MultiMeshInstance3D" parent="LibraryAtriumRail_146"]
+multimesh = SubResource("R84")
+cast_shadow = 0
+
+[node name="GuardCollision" type="StaticBody3D" parent="LibraryAtriumRail_146"]
+position = Vector3(0, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryAtriumRail_146/GuardCollision"]
+shape = SubResource("R85")
+
+[node name="LibraryAtriumRail_147" type="Node3D" parent="."]
+position = Vector3(53.35, 3.55, -47.25)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Handrail" type="MeshInstance3D" parent="LibraryAtriumRail_147"]
+position = Vector3(0, 1.09, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R82")
+cast_shadow = 1
+
+[node name="BottomRail" type="MeshInstance3D" parent="LibraryAtriumRail_147"]
+position = Vector3(0, 0.24, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R83")
+cast_shadow = 1
+
+[node name="Pickets" type="MultiMeshInstance3D" parent="LibraryAtriumRail_147"]
+multimesh = SubResource("R84")
+cast_shadow = 0
+
+[node name="GuardCollision" type="StaticBody3D" parent="LibraryAtriumRail_147"]
+position = Vector3(0, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryAtriumRail_147/GuardCollision"]
+shape = SubResource("R85")
+
+[node name="StairApproach_148" type="MeshInstance3D" parent="."]
+position = Vector3(64, 3.43, -44.65)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R4")
+cast_shadow = 1
+
+[node name="Occluder" type="OccluderInstance3D" parent="StairApproach_148"]
+occluder = SubResource("R86")
+
+[node name="StairApproachCollision" type="StaticBody3D" parent="."]
+position = Vector3(64, 3.43, -44.65)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="StairApproachCollision"]
+shape = SubResource("R87")
+
+[node name="EastGallery_149" type="MeshInstance3D" parent="."]
+position = Vector3(68.375, 3.43, -52.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R5")
+cast_shadow = 1
+
+[node name="Occluder" type="OccluderInstance3D" parent="EastGallery_149"]
+occluder = SubResource("R88")
+
+[node name="EastGalleryCollision" type="StaticBody3D" parent="."]
+position = Vector3(68.375, 3.43, -52.45)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="EastGalleryCollision"]
+shape = SubResource("R89")
+
+[node name="WestWall_150" type="MeshInstance3D" parent="."]
+position = Vector3(44.125, 5.22, -52.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R7")
+cast_shadow = 1
+
+[node name="WestWallCollision_151" type="StaticBody3D" parent="."]
+position = Vector3(44.125, 5.22, -52.45)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WestWallCollision_151"]
+shape = SubResource("R8")
+
+[node name="EastWall_152" type="MeshInstance3D" parent="."]
+position = Vector3(69.7, 5.22, -52.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R9")
+cast_shadow = 1
+
+[node name="EastWallCollision_153" type="StaticBody3D" parent="."]
+position = Vector3(69.7, 5.22, -52.45)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="EastWallCollision_153"]
+shape = SubResource("R10")
+
+[node name="RearWall_154" type="MeshInstance3D" parent="."]
+position = Vector3(56.92, 5.22, -63.67)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R11")
+cast_shadow = 1
+
+[node name="RearWallCollision_155" type="StaticBody3D" parent="."]
+position = Vector3(56.92, 5.22, -63.67)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="RearWallCollision_155"]
+shape = SubResource("R12")
+
+[node name="FrontSill_156" type="MeshInstance3D" parent="."]
+position = Vector3(56.91, 4.02, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R90")
+cast_shadow = 1
+
+[node name="FrontSillCollision_157" type="StaticBody3D" parent="."]
+position = Vector3(56.91, 4.02, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="FrontSillCollision_157"]
+shape = SubResource("R91")
+
+[node name="FrontCrown_158" type="MeshInstance3D" parent="."]
+position = Vector3(56.91, 6.41, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R92")
+cast_shadow = 1
+
+[node name="FrontCrownCollision_159" type="StaticBody3D" parent="."]
+position = Vector3(56.91, 6.41, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="FrontCrownCollision_159"]
+shape = SubResource("R93")
+
+[node name="FrameRail_160" type="MeshInstance3D" parent="."]
+position = Vector3(45.43444, 4.51, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameRail_161" type="MeshInstance3D" parent="."]
+position = Vector3(45.43444, 5.93, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameVertical_162" type="MeshInstance3D" parent="."]
+position = Vector3(44.099, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_163" type="MeshInstance3D" parent="."]
+position = Vector3(45.43444, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_164" type="MeshInstance3D" parent="."]
+position = Vector3(46.76989, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_165" type="MeshInstance3D" parent="."]
+position = Vector3(45.43444, 5.44, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R95")
+cast_shadow = 0
+
+[node name="WindowPane_166" type="MeshInstance3D" parent="."]
+position = Vector3(44.74722, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowPane_167" type="MeshInstance3D" parent="."]
+position = Vector3(46.12167, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowSill_168" type="MeshInstance3D" parent="."]
+position = Vector3(45.43444, 4.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R97")
+cast_shadow = 1
+
+[node name="WindowLintel_169" type="MeshInstance3D" parent="."]
+position = Vector3(45.43444, 6, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R98")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_170" type="StaticBody3D" parent="."]
+position = Vector3(45.43444, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_170"]
+shape = SubResource("R99")
+
+[node name="FrameRail_171" type="MeshInstance3D" parent="."]
+position = Vector3(48.30333, 4.51, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameRail_172" type="MeshInstance3D" parent="."]
+position = Vector3(48.30333, 5.93, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameVertical_173" type="MeshInstance3D" parent="."]
+position = Vector3(46.96789, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_174" type="MeshInstance3D" parent="."]
+position = Vector3(48.30333, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_175" type="MeshInstance3D" parent="."]
+position = Vector3(49.63878, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_176" type="MeshInstance3D" parent="."]
+position = Vector3(48.30333, 5.44, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R95")
+cast_shadow = 0
+
+[node name="WindowPane_177" type="MeshInstance3D" parent="."]
+position = Vector3(47.61611, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowPane_178" type="MeshInstance3D" parent="."]
+position = Vector3(48.99056, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowSill_179" type="MeshInstance3D" parent="."]
+position = Vector3(48.30333, 4.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R97")
+cast_shadow = 1
+
+[node name="WindowLintel_180" type="MeshInstance3D" parent="."]
+position = Vector3(48.30333, 6, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R98")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_181" type="StaticBody3D" parent="."]
+position = Vector3(48.30333, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_181"]
+shape = SubResource("R99")
+
+[node name="FrameRail_182" type="MeshInstance3D" parent="."]
+position = Vector3(51.17222, 4.51, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameRail_183" type="MeshInstance3D" parent="."]
+position = Vector3(51.17222, 5.93, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameVertical_184" type="MeshInstance3D" parent="."]
+position = Vector3(49.83678, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_185" type="MeshInstance3D" parent="."]
+position = Vector3(51.17222, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_186" type="MeshInstance3D" parent="."]
+position = Vector3(52.50767, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_187" type="MeshInstance3D" parent="."]
+position = Vector3(51.17222, 5.44, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R95")
+cast_shadow = 0
+
+[node name="WindowPane_188" type="MeshInstance3D" parent="."]
+position = Vector3(50.485, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowPane_189" type="MeshInstance3D" parent="."]
+position = Vector3(51.85944, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowSill_190" type="MeshInstance3D" parent="."]
+position = Vector3(51.17222, 4.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R97")
+cast_shadow = 1
+
+[node name="WindowLintel_191" type="MeshInstance3D" parent="."]
+position = Vector3(51.17222, 6, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R98")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_192" type="StaticBody3D" parent="."]
+position = Vector3(51.17222, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_192"]
+shape = SubResource("R99")
+
+[node name="FrameRail_193" type="MeshInstance3D" parent="."]
+position = Vector3(54.04111, 4.51, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameRail_194" type="MeshInstance3D" parent="."]
+position = Vector3(54.04111, 5.93, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameVertical_195" type="MeshInstance3D" parent="."]
+position = Vector3(52.70567, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_196" type="MeshInstance3D" parent="."]
+position = Vector3(54.04111, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_197" type="MeshInstance3D" parent="."]
+position = Vector3(55.37656, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_198" type="MeshInstance3D" parent="."]
+position = Vector3(54.04111, 5.44, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R95")
+cast_shadow = 0
+
+[node name="WindowPane_199" type="MeshInstance3D" parent="."]
+position = Vector3(53.35389, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowPane_200" type="MeshInstance3D" parent="."]
+position = Vector3(54.72833, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowSill_201" type="MeshInstance3D" parent="."]
+position = Vector3(54.04111, 4.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R97")
+cast_shadow = 1
+
+[node name="WindowLintel_202" type="MeshInstance3D" parent="."]
+position = Vector3(54.04111, 6, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R98")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_203" type="StaticBody3D" parent="."]
+position = Vector3(54.04111, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_203"]
+shape = SubResource("R99")
+
+[node name="FrameRail_204" type="MeshInstance3D" parent="."]
+position = Vector3(56.91, 4.51, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameRail_205" type="MeshInstance3D" parent="."]
+position = Vector3(56.91, 5.93, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameVertical_206" type="MeshInstance3D" parent="."]
+position = Vector3(55.57456, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_207" type="MeshInstance3D" parent="."]
+position = Vector3(56.91, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_208" type="MeshInstance3D" parent="."]
+position = Vector3(58.24544, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_209" type="MeshInstance3D" parent="."]
+position = Vector3(56.91, 5.44, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R95")
+cast_shadow = 0
+
+[node name="WindowPane_210" type="MeshInstance3D" parent="."]
+position = Vector3(56.22278, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowPane_211" type="MeshInstance3D" parent="."]
+position = Vector3(57.59722, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowSill_212" type="MeshInstance3D" parent="."]
+position = Vector3(56.91, 4.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R97")
+cast_shadow = 1
+
+[node name="WindowLintel_213" type="MeshInstance3D" parent="."]
+position = Vector3(56.91, 6, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R98")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_214" type="StaticBody3D" parent="."]
+position = Vector3(56.91, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_214"]
+shape = SubResource("R99")
+
+[node name="FrameRail_215" type="MeshInstance3D" parent="."]
+position = Vector3(59.77889, 4.51, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameRail_216" type="MeshInstance3D" parent="."]
+position = Vector3(59.77889, 5.93, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameVertical_217" type="MeshInstance3D" parent="."]
+position = Vector3(58.44344, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_218" type="MeshInstance3D" parent="."]
+position = Vector3(59.77889, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_219" type="MeshInstance3D" parent="."]
+position = Vector3(61.11433, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_220" type="MeshInstance3D" parent="."]
+position = Vector3(59.77889, 5.44, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R95")
+cast_shadow = 0
+
+[node name="WindowPane_221" type="MeshInstance3D" parent="."]
+position = Vector3(59.09167, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowPane_222" type="MeshInstance3D" parent="."]
+position = Vector3(60.46611, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowSill_223" type="MeshInstance3D" parent="."]
+position = Vector3(59.77889, 4.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R97")
+cast_shadow = 1
+
+[node name="WindowLintel_224" type="MeshInstance3D" parent="."]
+position = Vector3(59.77889, 6, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R98")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_225" type="StaticBody3D" parent="."]
+position = Vector3(59.77889, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_225"]
+shape = SubResource("R99")
+
+[node name="FrameRail_226" type="MeshInstance3D" parent="."]
+position = Vector3(62.64778, 4.51, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameRail_227" type="MeshInstance3D" parent="."]
+position = Vector3(62.64778, 5.93, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameVertical_228" type="MeshInstance3D" parent="."]
+position = Vector3(61.31233, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_229" type="MeshInstance3D" parent="."]
+position = Vector3(62.64778, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_230" type="MeshInstance3D" parent="."]
+position = Vector3(63.98322, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_231" type="MeshInstance3D" parent="."]
+position = Vector3(62.64778, 5.44, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R95")
+cast_shadow = 0
+
+[node name="WindowPane_232" type="MeshInstance3D" parent="."]
+position = Vector3(61.96056, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowPane_233" type="MeshInstance3D" parent="."]
+position = Vector3(63.335, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowSill_234" type="MeshInstance3D" parent="."]
+position = Vector3(62.64778, 4.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R97")
+cast_shadow = 1
+
+[node name="WindowLintel_235" type="MeshInstance3D" parent="."]
+position = Vector3(62.64778, 6, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R98")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_236" type="StaticBody3D" parent="."]
+position = Vector3(62.64778, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_236"]
+shape = SubResource("R99")
+
+[node name="FrameRail_237" type="MeshInstance3D" parent="."]
+position = Vector3(65.51667, 4.51, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameRail_238" type="MeshInstance3D" parent="."]
+position = Vector3(65.51667, 5.93, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameVertical_239" type="MeshInstance3D" parent="."]
+position = Vector3(64.18122, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_240" type="MeshInstance3D" parent="."]
+position = Vector3(65.51667, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_241" type="MeshInstance3D" parent="."]
+position = Vector3(66.85211, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_242" type="MeshInstance3D" parent="."]
+position = Vector3(65.51667, 5.44, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R95")
+cast_shadow = 0
+
+[node name="WindowPane_243" type="MeshInstance3D" parent="."]
+position = Vector3(64.82944, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowPane_244" type="MeshInstance3D" parent="."]
+position = Vector3(66.20389, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowSill_245" type="MeshInstance3D" parent="."]
+position = Vector3(65.51667, 4.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R97")
+cast_shadow = 1
+
+[node name="WindowLintel_246" type="MeshInstance3D" parent="."]
+position = Vector3(65.51667, 6, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R98")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_247" type="StaticBody3D" parent="."]
+position = Vector3(65.51667, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_247"]
+shape = SubResource("R99")
+
+[node name="FrameRail_248" type="MeshInstance3D" parent="."]
+position = Vector3(68.38556, 4.51, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameRail_249" type="MeshInstance3D" parent="."]
+position = Vector3(68.38556, 5.93, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R94")
+cast_shadow = 1
+
+[node name="FrameVertical_250" type="MeshInstance3D" parent="."]
+position = Vector3(67.05011, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_251" type="MeshInstance3D" parent="."]
+position = Vector3(68.38556, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_252" type="MeshInstance3D" parent="."]
+position = Vector3(69.721, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_253" type="MeshInstance3D" parent="."]
+position = Vector3(68.38556, 5.44, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R95")
+cast_shadow = 0
+
+[node name="WindowPane_254" type="MeshInstance3D" parent="."]
+position = Vector3(67.69833, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowPane_255" type="MeshInstance3D" parent="."]
+position = Vector3(69.07278, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R96")
+cast_shadow = 0
+
+[node name="WindowSill_256" type="MeshInstance3D" parent="."]
+position = Vector3(68.38556, 4.45, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R97")
+cast_shadow = 1
+
+[node name="WindowLintel_257" type="MeshInstance3D" parent="."]
+position = Vector3(68.38556, 6, -41.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R98")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_258" type="StaticBody3D" parent="."]
+position = Vector3(68.38556, 5.22, -41.23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WindowGlassCollision_258"]
+shape = SubResource("R99")
+
+[node name="LibraryStringcourse_259" type="MeshInstance3D" parent="."]
+position = Vector3(56.91, 6.87, -41.05)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R37")
+cast_shadow = 1
+
+[node name="Place_260" type="Node3D" parent="."]
+script = ExtResource("S9")
+position = Vector3(56.93, 5.05, -52.45)
+size = Vector3(25.8, 3.06, 22.7)
+title = "2F · 图书馆 · 阅览回廊"
+
+[node name="LibraryFurniture_261" type="Node3D" parent="."]
+position = Vector3(0, 3.55, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Bookcase" type="Node3D" parent="LibraryFurniture_261"]
+position = Vector3(46.7, 0, -52.95)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Back" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase"]
+position = Vector3(0, 0.94, -0.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R39")
+cast_shadow = 1
+
+[node name="End" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase"]
+position = Vector3(-0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="End_262" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase"]
+position = Vector3(0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="Shelf" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase"]
+position = Vector3(0, 0.12, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_263" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase"]
+position = Vector3(0, 0.55, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_264" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase"]
+position = Vector3(0, 0.98, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_265" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase"]
+position = Vector3(0, 1.41, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_266" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase"]
+position = Vector3(0, 1.84, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="BookSpines" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase"]
+multimesh = SubResource("R45")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_267" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase"]
+multimesh = SubResource("R48")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_268" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase"]
+multimesh = SubResource("R51")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_269" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase"]
+multimesh = SubResource("R54")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="CaseCollision" type="StaticBody3D" parent="LibraryFurniture_261/Bookcase"]
+position = Vector3(0, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture_261/Bookcase/CaseCollision"]
+shape = SubResource("R55")
+
+[node name="Bookcase_270" type="Node3D" parent="LibraryFurniture_261"]
+position = Vector3(46.7, 0, -57.9)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Back" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_270"]
+position = Vector3(0, 0.94, -0.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R39")
+cast_shadow = 1
+
+[node name="End" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_270"]
+position = Vector3(-0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="End_271" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_270"]
+position = Vector3(0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="Shelf" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_270"]
+position = Vector3(0, 0.12, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_272" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_270"]
+position = Vector3(0, 0.55, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_273" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_270"]
+position = Vector3(0, 0.98, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_274" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_270"]
+position = Vector3(0, 1.41, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_275" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_270"]
+position = Vector3(0, 1.84, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="BookSpines" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_270"]
+multimesh = SubResource("R45")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_276" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_270"]
+multimesh = SubResource("R48")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_277" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_270"]
+multimesh = SubResource("R51")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_278" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_270"]
+multimesh = SubResource("R54")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="CaseCollision" type="StaticBody3D" parent="LibraryFurniture_261/Bookcase_270"]
+position = Vector3(0, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture_261/Bookcase_270/CaseCollision"]
+shape = SubResource("R55")
+
+[node name="Bookcase_279" type="Node3D" parent="LibraryFurniture_261"]
+position = Vector3(46.7, 0, -62.61)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Back" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_279"]
+position = Vector3(0, 0.94, -0.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R39")
+cast_shadow = 1
+
+[node name="End" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_279"]
+position = Vector3(-0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="End_280" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_279"]
+position = Vector3(0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="Shelf" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_279"]
+position = Vector3(0, 0.12, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_281" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_279"]
+position = Vector3(0, 0.55, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_282" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_279"]
+position = Vector3(0, 0.98, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_283" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_279"]
+position = Vector3(0, 1.41, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_284" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_279"]
+position = Vector3(0, 1.84, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="BookSpines" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_279"]
+multimesh = SubResource("R45")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_285" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_279"]
+multimesh = SubResource("R48")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_286" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_279"]
+multimesh = SubResource("R51")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_287" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_279"]
+multimesh = SubResource("R54")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="CaseCollision" type="StaticBody3D" parent="LibraryFurniture_261/Bookcase_279"]
+position = Vector3(0, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture_261/Bookcase_279/CaseCollision"]
+shape = SubResource("R55")
+
+[node name="Bookcase_288" type="Node3D" parent="LibraryFurniture_261"]
+position = Vector3(60.3, 0, -52.95)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Back" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_288"]
+position = Vector3(0, 0.94, -0.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R39")
+cast_shadow = 1
+
+[node name="End" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_288"]
+position = Vector3(-0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="End_289" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_288"]
+position = Vector3(0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="Shelf" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_288"]
+position = Vector3(0, 0.12, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_290" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_288"]
+position = Vector3(0, 0.55, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_291" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_288"]
+position = Vector3(0, 0.98, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_292" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_288"]
+position = Vector3(0, 1.41, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_293" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_288"]
+position = Vector3(0, 1.84, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="BookSpines" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_288"]
+multimesh = SubResource("R45")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_294" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_288"]
+multimesh = SubResource("R48")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_295" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_288"]
+multimesh = SubResource("R51")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_296" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_288"]
+multimesh = SubResource("R54")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="CaseCollision" type="StaticBody3D" parent="LibraryFurniture_261/Bookcase_288"]
+position = Vector3(0, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture_261/Bookcase_288/CaseCollision"]
+shape = SubResource("R55")
+
+[node name="Bookcase_297" type="Node3D" parent="LibraryFurniture_261"]
+position = Vector3(60.3, 0, -57.9)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Back" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_297"]
+position = Vector3(0, 0.94, -0.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R39")
+cast_shadow = 1
+
+[node name="End" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_297"]
+position = Vector3(-0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="End_298" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_297"]
+position = Vector3(0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="Shelf" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_297"]
+position = Vector3(0, 0.12, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_299" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_297"]
+position = Vector3(0, 0.55, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_300" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_297"]
+position = Vector3(0, 0.98, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_301" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_297"]
+position = Vector3(0, 1.41, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_302" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_297"]
+position = Vector3(0, 1.84, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="BookSpines" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_297"]
+multimesh = SubResource("R45")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_303" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_297"]
+multimesh = SubResource("R48")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_304" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_297"]
+multimesh = SubResource("R51")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_305" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_297"]
+multimesh = SubResource("R54")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="CaseCollision" type="StaticBody3D" parent="LibraryFurniture_261/Bookcase_297"]
+position = Vector3(0, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture_261/Bookcase_297/CaseCollision"]
+shape = SubResource("R55")
+
+[node name="Bookcase_306" type="Node3D" parent="LibraryFurniture_261"]
+position = Vector3(60.3, 0, -62.61)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Back" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_306"]
+position = Vector3(0, 0.94, -0.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R39")
+cast_shadow = 1
+
+[node name="End" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_306"]
+position = Vector3(-0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="End_307" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_306"]
+position = Vector3(0.93, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R41")
+cast_shadow = 1
+
+[node name="Shelf" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_306"]
+position = Vector3(0, 0.12, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_308" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_306"]
+position = Vector3(0, 0.55, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_309" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_306"]
+position = Vector3(0, 0.98, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_310" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_306"]
+position = Vector3(0, 1.41, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="Shelf_311" type="MeshInstance3D" parent="LibraryFurniture_261/Bookcase_306"]
+position = Vector3(0, 1.84, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R42")
+cast_shadow = 1
+
+[node name="BookSpines" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_306"]
+multimesh = SubResource("R45")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_312" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_306"]
+multimesh = SubResource("R48")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_313" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_306"]
+multimesh = SubResource("R51")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="BookSpines_314" type="MultiMeshInstance3D" parent="LibraryFurniture_261/Bookcase_306"]
+multimesh = SubResource("R54")
+cast_shadow = 0
+visibility_range_end = 26
+visibility_range_end_margin = 3.0
+
+[node name="CaseCollision" type="StaticBody3D" parent="LibraryFurniture_261/Bookcase_306"]
+position = Vector3(0, 0.94, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture_261/Bookcase_306/CaseCollision"]
+shape = SubResource("R55")
+
+[node name="Top" type="MeshInstance3D" parent="LibraryFurniture_261"]
+position = Vector3(51.13, 0.77, -44)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="Legs" type="MultiMeshInstance3D" parent="LibraryFurniture_261"]
+multimesh = SubResource("R59")
+cast_shadow = 1
+
+[node name="TableCollision" type="StaticBody3D" parent="LibraryFurniture_261"]
+position = Vector3(51.13, 0.4, -44)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture_261/TableCollision"]
+shape = SubResource("R60")
+
+[node name="Top_315" type="MeshInstance3D" parent="LibraryFurniture_261"]
+position = Vector3(51.13, 0.77, -58.54)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="Legs_316" type="MultiMeshInstance3D" parent="LibraryFurniture_261"]
+multimesh = SubResource("R61")
+cast_shadow = 1
+
+[node name="TableCollision_317" type="StaticBody3D" parent="LibraryFurniture_261"]
+position = Vector3(51.13, 0.4, -58.54)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture_261/TableCollision_317"]
+shape = SubResource("R60")
+
+[node name="Top_318" type="MeshInstance3D" parent="LibraryFurniture_261"]
+position = Vector3(57.48, 0.77, -44)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="Legs_319" type="MultiMeshInstance3D" parent="LibraryFurniture_261"]
+multimesh = SubResource("R62")
+cast_shadow = 1
+
+[node name="TableCollision_320" type="StaticBody3D" parent="LibraryFurniture_261"]
+position = Vector3(57.48, 0.4, -44)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture_261/TableCollision_320"]
+shape = SubResource("R60")
+
+[node name="Top_321" type="MeshInstance3D" parent="LibraryFurniture_261"]
+position = Vector3(57.48, 0.77, -58.54)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R56")
+cast_shadow = 1
+
+[node name="Legs_322" type="MultiMeshInstance3D" parent="LibraryFurniture_261"]
+multimesh = SubResource("R63")
+cast_shadow = 1
+
+[node name="TableCollision_323" type="StaticBody3D" parent="LibraryFurniture_261"]
+position = Vector3(57.48, 0.4, -58.54)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryFurniture_261/TableCollision_323"]
+shape = SubResource("R60")
+
+[node name="LibraryFill" type="OmniLight3D" parent="LibraryFurniture_261"]
+position = Vector3(47, 2.42, -44.5)
+light_color = Color(1, 0.95294, 0.8549, 1)
+light_energy = 0.43
+omni_range = 9.9
+
+[node name="LibraryFill_324" type="OmniLight3D" parent="LibraryFurniture_261"]
+position = Vector3(57.9, 2.42, -44.5)
+light_color = Color(1, 0.95294, 0.8549, 1)
+light_energy = 0.43
+omni_range = 9.9
+
+[node name="LibraryFill_325" type="OmniLight3D" parent="LibraryFurniture_261"]
+position = Vector3(65.5, 2.42, -44.5)
+light_color = Color(1, 0.95294, 0.8549, 1)
+light_energy = 0.43
+omni_range = 9.9
+
+[node name="LibraryServices" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Top" type="MeshInstance3D" parent="LibraryServices"]
+position = Vector3(57.11, 0.77, -46.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R100")
+cast_shadow = 1
+
+[node name="Legs" type="MultiMeshInstance3D" parent="LibraryServices"]
+multimesh = SubResource("R101")
+cast_shadow = 1
+
+[node name="TableCollision" type="StaticBody3D" parent="LibraryServices"]
+position = Vector3(57.11, 0.4, -46.8)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryServices/TableCollision"]
+shape = SubResource("R102")
+
+[node name="ReturnSlots" type="MeshInstance3D" parent="LibraryServices"]
+position = Vector3(57.11, 1.07, -46.9)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R103")
+cast_shadow = 1
+
+[node name="LibraryDeskName" type="Label3D" parent="LibraryServices"]
+position = Vector3(57.11, 1.15, -46.679)
+rotation = Vector3(0, 0, 0)
+text = "借还书处"
+font = ExtResource("S10")
+font_size = 80
+pixel_size = 0.0025
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="NoticeCase" type="Node3D" parent="LibraryServices"]
+position = Vector3(44.26, 1.61, -45.37)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="WoodFrame" type="MeshInstance3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(0, 0, 0.05)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R104")
+cast_shadow = 1
+
+[node name="Backing" type="MeshInstance3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(0, 0, 0.114)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R105")
+cast_shadow = 1
+
+[node name="Header" type="MeshInstance3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(0, 0.332, 0.128)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R107")
+cast_shadow = 1
+
+[node name="NoticeTitle" type="Label3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(0, 0.332, 0.142)
+rotation = Vector3(0, 0, 0)
+text = "图书馆服务"
+font = ExtResource("S10")
+font_size = 80
+pixel_size = 0.00156
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = true
+double_sided = false
+
+[node name="PinnedSheet" type="MeshInstance3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(-0.49, -0.104, 0.134)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R109")
+cast_shadow = 1
+
+[node name="PaperHeading" type="MeshInstance3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(-0.49, 0.031, 0.142)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R111")
+cast_shadow = 1
+
+[node name="NoticeTopic" type="Label3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(-0.49, 0.031, 0.149)
+rotation = Vector3(0, 0, 0)
+text = "开放时间"
+font = ExtResource("S10")
+font_size = 80
+pixel_size = 0.00077
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = true
+double_sided = false
+
+[node name="PaperLines" type="MultiMeshInstance3D" parent="LibraryServices/NoticeCase"]
+multimesh = SubResource("R114")
+cast_shadow = 0
+
+[node name="Pin" type="MeshInstance3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(-0.49, 0.117, 0.146)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.022, 0.022, 0.015)
+mesh = SubResource("R115")
+cast_shadow = 0
+
+[node name="PinnedSheet_326" type="MeshInstance3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(0, -0.152, 0.134)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R117")
+cast_shadow = 1
+
+[node name="PaperHeading_327" type="MeshInstance3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(0, -0.017, 0.142)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R118")
+cast_shadow = 1
+
+[node name="NoticeTopic_328" type="Label3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(0, -0.017, 0.149)
+rotation = Vector3(0, 0, 0)
+text = "借阅须知"
+font = ExtResource("S10")
+font_size = 80
+pixel_size = 0.00077
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = true
+double_sided = false
+
+[node name="PaperLines_329" type="MultiMeshInstance3D" parent="LibraryServices/NoticeCase"]
+multimesh = SubResource("R119")
+cast_shadow = 0
+
+[node name="Pin_330" type="MeshInstance3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(0, 0.069, 0.146)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.022, 0.022, 0.015)
+mesh = SubResource("R115")
+cast_shadow = 0
+
+[node name="PinnedSheet_331" type="MeshInstance3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(0.49, -0.104, 0.134)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R109")
+cast_shadow = 1
+
+[node name="PaperHeading_332" type="MeshInstance3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(0.49, 0.031, 0.142)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R121")
+cast_shadow = 1
+
+[node name="NoticeTopic_333" type="Label3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(0.49, 0.031, 0.149)
+rotation = Vector3(0, 0, 0)
+text = "新书到馆"
+font = ExtResource("S10")
+font_size = 80
+pixel_size = 0.00077
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = true
+double_sided = false
+
+[node name="PaperLines_334" type="MultiMeshInstance3D" parent="LibraryServices/NoticeCase"]
+multimesh = SubResource("R122")
+cast_shadow = 0
+
+[node name="Pin_335" type="MeshInstance3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(0.49, 0.117, 0.146)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.022, 0.022, 0.015)
+mesh = SubResource("R115")
+cast_shadow = 0
+
+[node name="DisplayGlass" type="MeshInstance3D" parent="LibraryServices/NoticeCase"]
+position = Vector3(0, -0.02, 0.163)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R123")
+cast_shadow = 0
+
+[node name="WallClock" type="Node3D" parent="LibraryServices"]
+script = ExtResource("S11")
+position = Vector3(61.88, 2.35, -63.54)
+rotation = Vector3(0, 0, 0)
+
+[node name="Case" type="MeshInstance3D" parent="LibraryServices/WallClock"]
+position = Vector3(0, 0, 0.034)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R124")
+cast_shadow = 1
+
+[node name="Dial" type="MeshInstance3D" parent="LibraryServices/WallClock"]
+position = Vector3(0, 0, 0.076)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R126")
+cast_shadow = 1
+
+[node name="HourMarks" type="MultiMeshInstance3D" parent="LibraryServices/WallClock"]
+multimesh = SubResource("R129")
+cast_shadow = 0
+
+[node name="HourHand" type="Node3D" parent="LibraryServices/WallClock"]
+position = Vector3(0, 0, 0.102)
+rotation = Vector3(0, 0, 0)
+
+[node name="Pointer" type="MeshInstance3D" parent="LibraryServices/WallClock/HourHand"]
+position = Vector3(0, 0.0465, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R130")
+cast_shadow = 0
+
+[node name="MinuteHand" type="Node3D" parent="LibraryServices/WallClock"]
+position = Vector3(0, 0, 0.109)
+rotation = Vector3(0, 0, 0)
+
+[node name="Pointer" type="MeshInstance3D" parent="LibraryServices/WallClock/MinuteHand"]
+position = Vector3(0, 0.0685, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R131")
+cast_shadow = 0
+
+[node name="Hub" type="MeshInstance3D" parent="LibraryServices/WallClock"]
+position = Vector3(0, 0, 0.117)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R132")
+cast_shadow = 0
+
+[node name="AtriumPendant" type="MeshInstance3D" parent="."]
+position = Vector3(49, 6.29, -51.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R134")
+cast_shadow = 0
+
+[node name="AtriumPendant_336" type="MeshInstance3D" parent="."]
+position = Vector3(53.8, 6.29, -51.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R134")
+cast_shadow = 0
+
+[node name="AtriumPendant_337" type="MeshInstance3D" parent="."]
+position = Vector3(58.7, 6.29, -51.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R134")
+cast_shadow = 0
+
+[node name="LibraryStairs" type="Node3D" parent="."]
+position = Vector3(64, 0, -48.2)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="EntryLanding" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, -0.092, 0.79)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R135")
+cast_shadow = 1
+
+[node name="TurnLanding" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 1.655, 7.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R136")
+cast_shadow = 1
+
+[node name="TurnLandingCollision" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(0, 1.655, 7.83)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/TurnLandingCollision"]
+shape = SubResource("R137")
+
+[node name="UpFlightCollision" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 0.79264, 4.27165)
+rotation = Vector3(-0.32203, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/UpFlightCollision"]
+shape = SubResource("R138")
+
+[node name="Tread" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, -0.00125, 1.846)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 0.09575, 1.64916)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_338" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 0.17625, 2.378)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_339" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 0.27325, 2.18116)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_340" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 0.35375, 2.91)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_341" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 0.45075, 2.71316)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_342" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 0.53125, 3.442)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_343" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 0.62825, 3.24516)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_344" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 0.70875, 3.974)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_345" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 0.80575, 3.77716)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_346" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 0.88625, 4.506)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_347" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 0.98325, 4.30916)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_348" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 1.06375, 5.038)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_349" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 1.16075, 4.84116)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_350" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 1.24125, 5.57)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_351" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 1.33825, 5.37316)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_352" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 1.41875, 6.102)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_353" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 1.51575, 5.90516)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_354" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 1.59625, 6.634)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_355" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.36, 1.69325, 6.43716)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="ReturnFlightCollision" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(1.36, 2.56764, 4.20835)
+rotation = Vector3(0.32203, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/ReturnFlightCollision"]
+shape = SubResource("R138")
+
+[node name="Tread_356" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 1.77375, 6.634)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_357" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 1.87075, 6.83084)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_358" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 1.95125, 6.102)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_359" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 2.04825, 6.29884)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_360" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 2.12875, 5.57)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_361" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 2.22575, 5.76684)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_362" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 2.30625, 5.038)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_363" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 2.40325, 5.23484)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_364" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 2.48375, 4.506)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_365" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 2.58075, 4.70284)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_366" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 2.66125, 3.974)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_367" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 2.75825, 4.17084)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_368" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 2.83875, 3.442)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_369" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 2.93575, 3.63884)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_370" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 3.01625, 2.91)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_371" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 3.11325, 3.10684)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_372" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 3.19375, 2.378)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_373" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 3.29075, 2.57484)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="Tread_374" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 3.37125, 1.846)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R140")
+cast_shadow = 1
+
+[node name="Nosing_375" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.36, 3.46825, 2.04284)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R142")
+cast_shadow = 0
+
+[node name="NewelDivider" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 1.97, 4.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R143")
+cast_shadow = 1
+
+[node name="NewelDividerCollision" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(0, 1.97, 4.2)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/NewelDividerCollision"]
+shape = SubResource("R144")
+
+[node name="DividerCap" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 3.96, 4.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R145")
+cast_shadow = 1
+
+[node name="SideWall" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-2.75, 1.775, 4.29)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R146")
+cast_shadow = 1
+
+[node name="SideWallCollision" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(-2.75, 1.775, 4.29)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/SideWallCollision"]
+shape = SubResource("R147")
+
+[node name="SideWall_376" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(2.75, 1.775, 4.29)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R146")
+cast_shadow = 1
+
+[node name="SideWallCollision_377" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(2.75, 1.775, 4.29)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/SideWallCollision_377"]
+shape = SubResource("R147")
+
+[node name="RearSill" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 0.49, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R148")
+cast_shadow = 1
+
+[node name="RearSillCollision" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(0, 0.49, 8.73)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/RearSillCollision"]
+shape = SubResource("R149")
+
+[node name="RearHead" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 2.971, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R150")
+cast_shadow = 1
+
+[node name="RearHeadCollision" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(0, 2.971, 8.73)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/RearHeadCollision"]
+shape = SubResource("R151")
+
+[node name="RearPier" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-2.14, 1.695, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R152")
+cast_shadow = 1
+
+[node name="RearPierCollision" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(-2.14, 1.695, 8.73)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/RearPierCollision"]
+shape = SubResource("R153")
+
+[node name="RearPier_378" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(2.14, 1.695, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R152")
+cast_shadow = 1
+
+[node name="RearPierCollision_379" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(2.14, 1.695, 8.73)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/RearPierCollision_379"]
+shape = SubResource("R153")
+
+[node name="FrameRail" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 0.96, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R154")
+cast_shadow = 1
+
+[node name="FrameRail_380" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 2.38, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R154")
+cast_shadow = 1
+
+[node name="FrameVertical" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.401, 1.67, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_381" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 1.67, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_382" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.401, 1.67, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 1.89, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R155")
+cast_shadow = 0
+
+[node name="WindowPane" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-0.72, 1.67, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R156")
+cast_shadow = 0
+
+[node name="WindowPane_383" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0.72, 1.67, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R156")
+cast_shadow = 0
+
+[node name="WindowSill" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 0.9, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R157")
+cast_shadow = 1
+
+[node name="WindowLintel" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 2.45, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R158")
+cast_shadow = 1
+
+[node name="WindowGlassCollision" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(0, 1.67, 8.73)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/WindowGlassCollision"]
+shape = SubResource("R159")
+
+[node name="TowerStringcourse" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 3.43, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R160")
+cast_shadow = 1
+
+[node name="EntryLanding_384" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 3.43, 0.79)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R135")
+cast_shadow = 1
+
+[node name="EntryLandingCollision" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(0, 3.43, 0.79)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/EntryLandingCollision"]
+shape = SubResource("R161")
+
+[node name="TopRail" type="Node3D" parent="LibraryStairs"]
+position = Vector3(-1.3, 3.55, 1.57)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Handrail" type="MeshInstance3D" parent="LibraryStairs/TopRail"]
+position = Vector3(0, 1.09, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R162")
+cast_shadow = 1
+
+[node name="BottomRail" type="MeshInstance3D" parent="LibraryStairs/TopRail"]
+position = Vector3(0, 0.24, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R163")
+cast_shadow = 1
+
+[node name="Pickets" type="MultiMeshInstance3D" parent="LibraryStairs/TopRail"]
+multimesh = SubResource("R165")
+cast_shadow = 0
+
+[node name="GuardCollision" type="StaticBody3D" parent="LibraryStairs/TopRail"]
+position = Vector3(0, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/TopRail/GuardCollision"]
+shape = SubResource("R166")
+
+[node name="SideWall_385" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-2.75, 5.325, 4.29)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R146")
+cast_shadow = 1
+
+[node name="SideWallCollision_386" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(-2.75, 5.325, 4.29)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/SideWallCollision_386"]
+shape = SubResource("R147")
+
+[node name="SideWall_387" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(2.75, 5.325, 4.29)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R146")
+cast_shadow = 1
+
+[node name="SideWallCollision_388" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(2.75, 5.325, 4.29)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/SideWallCollision_388"]
+shape = SubResource("R147")
+
+[node name="RearSill_389" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 4.04, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R148")
+cast_shadow = 1
+
+[node name="RearSillCollision_390" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(0, 4.04, 8.73)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/RearSillCollision_390"]
+shape = SubResource("R149")
+
+[node name="RearHead_391" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 6.521, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R150")
+cast_shadow = 1
+
+[node name="RearHeadCollision_392" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(0, 6.521, 8.73)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/RearHeadCollision_392"]
+shape = SubResource("R151")
+
+[node name="RearPier_393" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-2.14, 5.245, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R152")
+cast_shadow = 1
+
+[node name="RearPierCollision_394" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(-2.14, 5.245, 8.73)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/RearPierCollision_394"]
+shape = SubResource("R153")
+
+[node name="RearPier_395" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(2.14, 5.245, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R152")
+cast_shadow = 1
+
+[node name="RearPierCollision_396" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(2.14, 5.245, 8.73)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/RearPierCollision_396"]
+shape = SubResource("R153")
+
+[node name="FrameRail_397" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 4.51, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R154")
+cast_shadow = 1
+
+[node name="FrameRail_398" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 5.93, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R154")
+cast_shadow = 1
+
+[node name="FrameVertical_399" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-1.401, 5.22, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_400" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 5.22, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="FrameVertical_401" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(1.401, 5.22, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R19")
+cast_shadow = 1
+
+[node name="WindowTransom_402" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 5.44, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R155")
+cast_shadow = 0
+
+[node name="WindowPane_403" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(-0.72, 5.22, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R156")
+cast_shadow = 0
+
+[node name="WindowPane_404" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0.72, 5.22, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R156")
+cast_shadow = 0
+
+[node name="WindowSill_405" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 4.45, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R157")
+cast_shadow = 1
+
+[node name="WindowLintel_406" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 6, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R158")
+cast_shadow = 1
+
+[node name="WindowGlassCollision_407" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(0, 5.22, 8.73)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/WindowGlassCollision_407"]
+shape = SubResource("R159")
+
+[node name="TowerStringcourse_408" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 6.98, 8.73)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R160")
+cast_shadow = 1
+
+[node name="TowerRoof" type="MeshInstance3D" parent="LibraryStairs"]
+position = Vector3(0, 7.16, 4.39)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R168")
+cast_shadow = 1
+
+[node name="TowerRoofCollision" type="StaticBody3D" parent="LibraryStairs"]
+position = Vector3(0, 7.16, 4.39)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryStairs/TowerRoofCollision"]
+shape = SubResource("R169")
+
+[node name="LibraryRoof" type="MeshInstance3D" parent="."]
+position = Vector3(56.945, 6.98, -52.41)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R170")
+cast_shadow = 1
+
+[node name="Occluder" type="OccluderInstance3D" parent="LibraryRoof"]
+occluder = SubResource("R171")
+
+[node name="LibraryRoofCollision" type="StaticBody3D" parent="."]
+position = Vector3(56.945, 6.98, -52.41)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LibraryRoofCollision"]
+shape = SubResource("R172")
+
+[node name="EntryColonnade" type="MeshInstance3D" parent="."]
+position = Vector3(55.9, 2.73, -40.59)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R173")
+cast_shadow = 1
+
+[node name="EntryPilaster" type="MeshInstance3D" parent="."]
+position = Vector3(53.43, 1.32, -40.92)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R174")
+cast_shadow = 1
+
+[node name="PilasterCapital" type="MeshInstance3D" parent="."]
+position = Vector3(53.43, 2.58, -40.92)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R175")
+cast_shadow = 1
+
+[node name="EntryPilaster_409" type="MeshInstance3D" parent="."]
+position = Vector3(58.42, 1.32, -40.92)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R174")
+cast_shadow = 1
+
+[node name="PilasterCapital_410" type="MeshInstance3D" parent="."]
+position = Vector3(58.42, 2.58, -40.92)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R175")
+cast_shadow = 1
+
+[node name="LibraryPlaque" type="MeshInstance3D" parent="."]
+position = Vector3(55.9, 3.81, -41.067)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R176")
+cast_shadow = 1
+
+[node name="Name" type="Label3D" parent="."]
+position = Vector3(55.9, 3.82, -40.993)
+rotation = Vector3(0, 0, 0)
+text = "学校图书馆"
+font = ExtResource("S10")
+font_size = 80
+pixel_size = 0.00413
+outline_size = 0
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.91373, 0.89804, 0.85098, 1)
+shaded = false
+double_sided = false
+
+[node name="LibraryApproach" type="MeshInstance3D" parent="." groups=["weather_surfaces"]]
+position = Vector3(52.3, 0.033, -38.05)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R178")
+cast_shadow = 0
+
+[node name="RainDownpipe" type="Node3D" parent="."]
+position = Vector3(44.12, 0.047, -41.108)
+rotation = Vector3(0, 0, 0)
+
+[node name="VerticalPipe" type="MeshInstance3D" parent="RainDownpipe"]
+position = Vector3(0, 3.585, 0.103)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R180")
+cast_shadow = 1
+
+[node name="RoofElbow" type="MeshInstance3D" parent="RainDownpipe"]
+position = Vector3(0, 6.977, 0.0555)
+rotation = Vector3(0.45537, 3.14159, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R181")
+cast_shadow = 1
+
+[node name="PipeShoe" type="MeshInstance3D" parent="RainDownpipe"]
+position = Vector3(0, 0.204, 0.21)
+rotation = Vector3(2.19903, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R182")
+cast_shadow = 1
+
+[node name="WallStrapBase" type="MeshInstance3D" parent="RainDownpipe"]
+position = Vector3(0, 1, 0.018)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R184")
+cast_shadow = 1
+
+[node name="PipeStrap" type="MeshInstance3D" parent="RainDownpipe"]
+position = Vector3(0, 1, 0.103)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R185")
+cast_shadow = 1
+
+[node name="WallStrapBase_411" type="MeshInstance3D" parent="RainDownpipe"]
+position = Vector3(0, 4, 0.018)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R184")
+cast_shadow = 1
+
+[node name="PipeStrap_412" type="MeshInstance3D" parent="RainDownpipe"]
+position = Vector3(0, 4, 0.103)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("R185")
+cast_shadow = 1

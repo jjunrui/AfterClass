@@ -276,7 +276,7 @@ def gymnasium():
                       light_color=color("e9ece5"), light_energy="1.02", omni_range="11.5")
     region(scene, "1F · 室内篮球主赛场", xmid, 1.5, zmid, x1-x0, 3.0, z1-z0)
     region(scene, "3F · 羽毛球训练馆", xmid, 2 * STOREY + 1.5, zmid, x1-x0, 3.11, z1-z0)
-    scene.write("gymnasium.tscn")
+    scene.write("game/campus/gymnasium.tscn")
 
 
 def sideline_fitness(scene):
@@ -365,7 +365,7 @@ def athletics():
         bench(scene, x_court + 10.0, z_center + 3, -pi / 2, ".")
     outdoor_courts(scene)
     direction_sign(scene, 79.4, 55.5, "室外球场", "篮球 · 排球 · 羽毛球", pi)
-    scene.write("athletics.tscn")
+    scene.write("game/campus/athletics.tscn")
 
 
 def outdoor_courts(scene):

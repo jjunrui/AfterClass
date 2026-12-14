@@ -1,4 +1,6 @@
-/AfterClass-Dev-*/
-/AfterClass-Verification-*/
-/AfterClass-Source-*.zip
-/.git-backups/
+/build/
+/.local/
+/project/.godot/
+__pycache__/
+*.pyc
+.DS_Store

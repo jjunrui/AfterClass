@@ -78,8 +78,30 @@ def thunder_sample(seconds, seed, crack, pulses):
     return samples
 
 
+def surf_channel(seed, phase):
+    # Three overlapping swells with a slower undertow and a short, bright wash.
+    rng = Random(seed)
+    length = RATE * 16
+    roll = foam = wind = 0.0
+    samples = []
+    for frame in range(length):
+        t = 2 * pi * frame / length
+        swell = (.5 + .5 * sin(3 * t + .54 * sin(t) + phase)) ** 2
+        wind += (rng.uniform(-1, 1) - wind) * .009
+        roll += (rng.uniform(-1, 1) - roll) * .038
+        foam += (rng.uniform(-1, 1) - foam) * .33
+        value = wind * 1.8 + roll * (.25 + swell) + foam * (.018 + .18 * swell ** 3)
+        samples.append(value * min(1, frame / 1500, (length - frame - 1) / 1500))
+    return samples
+
+
+def build_surf():
+    write_wave("harbor-surf", [surf_channel(482, 0), surf_channel(533, .48)], .70)
+
+
 def build_weather_audio():
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    build_surf()
     for name, sheltered, seconds, seed in (("rain-open", False, 14.1, 301), ("rain-covered", True, 16.6, 821)):
         channels = [rain_channel(seconds, seed + offset, sheltered) for offset in (0, 911)]
         write_wave(name, channels, 0.82)

@@ -18,8 +18,8 @@ from campus_fixtures import (
     recycling_pair, tree_planter, water_station,
 )
 from site_layout import (
-    BASKETBALL_COURTS, CASTLE_NAME, CASTLE_PLAZA, CASTLE_PLOT, CASTLE_ROAD, CASTLE_SOUTH,
-    CASTLE_X, CORNER_WALK, CROSSING, GATE_WALK, GYM, NORTHEAST_GATE_Z, NORTHEAST_LAND,
+    BASKETBALL_COURTS, PARK_NAME, PARK_PLAZA, PARK_PLOT, PARK_ROAD, PARK_SOUTH,
+    PARK_X, CORNER_WALK, CROSSING, GATE_WALK, GYM, NORTHEAST_GATE_Z, NORTHEAST_LAND,
     OUTDOOR_APRON_LENGTH, OUTDOOR_BADMINTON, TRACK, TRAVEL_POINTS, VOLLEYBALL,
 )
 
@@ -238,7 +238,7 @@ def sketch_school():
     rain_downpipe(scene, (-31.19, 0.025, -59.6), 6 * STOREY, pi / 2)
     rain_downpipe(scene, (13.19, 0.025, -39.4), 6 * STOREY, -pi / 2)
     region(scene, "环形教学楼 · 内院", -9.0, 1.23, -49.50, 43.85, 2.64, 26.7)
-    scene.write("academic_ring.tscn")
+    scene.write("game/campus/academic_ring.tscn")
 
 
 CORRIDORS_ONLY = tuple((x, low, high) for _, x, low, high in CORRIDORS)
@@ -256,7 +256,7 @@ def rail_segments(scene, left, right, z, y, gaps, paint):
 
 
 def elevator(scene, title, x, z, yaw):
-    portal = scene.scripted_node("Elevator", "scripts/elevator.gd", position=vector((x, 0, z)),
+    portal = scene.scripted_node("Elevator", "game/interaction/elevator.gd", position=vector((x, 0, z)),
                                 rotation=vector((0, yaw, 0)), lift_name=dumps(title, ensure_ascii=False))
     top = 6 * STOREY
     for side in (-1, 1):
@@ -297,8 +297,8 @@ def elevator(scene, title, x, z, yaw):
 def grounds():
     scene = Scene("Grounds")
     # Garage cutouts use the same translated coordinates as the ramp and the stairway.
-    cuts = [(-15.5, -7.5, 15.7, 37.8), (-70.0, -64.5, 14.6, 27.4), CASTLE_PLOT]
-    land = [(WEST - 24, EAST + 24, NORTH - 26, SOUTH + 13), NORTHEAST_LAND]
+    cuts = [(-15.5, -7.5, 15.7, 37.8), (-70.0, -64.5, 14.6, 27.4)]
+    land = [(-211, 217, NORTH - 26, SOUTH + 13), NORTHEAST_LAND, (-111, 38, -287, -180)]
     xs = sorted({x for a, b, _, _ in land + cuts for x in (a, b)})
     zs = sorted({z for _, _, a, b in land + cuts for z in (a, b)})
     for left, right in zip(xs, xs[1:]):
@@ -312,17 +312,31 @@ def grounds():
     boundary(scene)
     gate(scene)
     gate(scene, "NortheastGate", "实验学校 · 东北门", (EAST, 0, NORTHEAST_GATE_Z), pi / 2)
+    for side, x, yaw in (("西门", WEST, -pi/2), ("东门", EAST, pi/2)):
+        gate(scene, "SideGate", "实验学校 · " + side, (x, 0, 48), yaw)
+        region(scene, "校园" + side, x, 1, 48, 14, 3, 8)
+        pavement(scene, "SideApproach", x, 48, 21, 6, "paving", top=0.069)
     cabin(scene)
     northeast_approach(scene)
-    pavement(scene, "Street", 3, SOUTH + 3.63, 222.1, 5.50, "road", top=0.026)
+    pavement(scene, "Street", 3, SOUTH + 3.63, 428, 5.50, "road", top=0.026)
     pavement(scene, "GateEntry", GATE_X, SOUTH - 2.22, 7.1, 6.4, "paving", top=0.044)
-    scene.box_batch("Dash", [(x, 0.038, SOUTH + 4.05) for x in range(-103, 109, 4)],
+    scene.box_batch("Dash", [(x, 0.038, SOUTH + 4.05) for x in range(-207, 214, 4)
+                     if all(abs(x - crossing) >= 3.5 for crossing in (-75, -39, 33, 87))],
                     (1.6, 0.01, 0.082), "road_line", shadow=False)
     for route in PATHS:
         _, x0, x1, z0, z1 = route
         # All campus footpaths are drawn in the UI from these same rectangles.
         pavement(scene, "Footpath", (x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0,
                  "paving", top=0.035 + PATHS.index(route) * 0.0024)
+    # Leave the cross paths, assembly point and lamp posts clear.
+    for x in (-77.96, -72.04):
+        for z in (67.0, 85.0, 103.0):
+            scene.box("GraniteKerb", (x, 0.015, z), (0.31, 0.10, 17.92), "curb")
+            scene.box("BorderInlay", (x, 0.068, z), (0.095, 0.012, 17.92), "bronze_frame", shadow=False)
+    for x in (-80.7, -69.3):
+        for z in (63, 80, 98, 114):
+            tree(scene, x, z, 7.4 + (z % 3) * 0.4, int(abs(x*z)), ".")
+            tree_planter(scene, x, z)
     rng = Random(118)
     for i, (x, z) in enumerate((
         (-89, 32), (-85, 10.5), (-90, -59), (-87, -79), (-91, -118), (-87, -154),
@@ -343,13 +357,14 @@ def grounds():
         (25.8, 56.5, "东南运动区", "操场 · 体育馆 · 室外球场"),
         (14.1, -86.6, "学生食堂", "三层餐厅"),
         (90.55, -77.0, "F栋入口", "端头楼梯 · 1–6层"),
-        (44.1, -116.5, "东北门", f"沿横向步道 · {CASTLE_NAME}"),
+        (44.1, -116.5, "东北门", f"沿横向步道 · {PARK_NAME}"),
     ):
         direction_sign(scene, x, z, title, detail)
         bench(scene, x + 2.65, z + 0.8, 0.0, ".")
     for x, z in ((-64.15, 129.3), (-76.1, -126.4), (19.4, -85.84), (101.13, 85.70)):
         recycling_pair(scene, ".", (x, 0.035, z))
     for x, z in (
+        (-22.85, -55.7), (-25.5, -45.2), (8.8, -55.7),
         (-78.6, 38.8), (-70.9, 28.1), (-87.2, 0.8), (-71.3, -21.5),
         (-79.2, -66.2), (-47.1, -82.1), (-7.7, -90.1), (29.1, -88.2),
         (36.3, -56.7), (34.3, -28.0), (34.0, -4.5), (34.3, 24.5),
@@ -359,8 +374,8 @@ def grounds():
         (-78.0, -49.1), (-57.0, -64.0), (-32.3, -82.8), (-18.4, -84.2),
         (10.2, -88.8), (60.4, -76.3), (82.0, -52.0), (34.4, 38.1),
         (-68.4, -85.7), (-3.4, -116.2), (20.0, -113.8),
-        (101.5, -126.1), (110.6, -145.1), (CASTLE_X+5.0, -153.0),
-        (CASTLE_X-5.2, -160.9), (CASTLE_X+5.4, -172.4),
+        (101.5, -126.1), (110.6, -145.1), (PARK_X+5.0, -153.0),
+        (PARK_X-5.2, -160.9), (PARK_X+5.4, -172.4),
         (-79, 65), (-71.2, 83), (-79, 102), (-70.7, 119),
         (-60, 56.9), (-33, 52.2), (-7, 56.95), (16, 52.15),
         (35.8, 81.4), (38.8, 99.4), (78.7, 84), (79.4, 114), (101.4, 88.2),
@@ -389,42 +404,42 @@ def grounds():
         scene.add(title, "Marker3D", points, position=vector((x, 0.06, z)), rotation=vector((0, yaw, 0)))
     scene.add("RoundAssembly", "Marker3D", position=vector((-71.2, 0.10, SOUTH-7)))
     scene.add("RoundSouthExit", "Marker3D", position=vector((GATE_X, 0.10, SOUTH+2.5)))
-    scene.write("grounds.tscn")
+    scene.write("game/world/grounds.tscn")
 
 
 def northeast_approach(scene):
     parent = scene.group("NortheastApproach")
     for name, (x0, x1, z0, z1), surface, top in (
-        ("CastleRoad", CASTLE_ROAD, "road", 0.027),
+        ("ParkRoad", PARK_ROAD, "road", 0.027),
         ("GateWalk", GATE_WALK, "paving", 0.060),
         ("CornerWalk", CORNER_WALK, "paving", 0.061),
-        ("CastlePlaza", CASTLE_PLAZA, "paver_dark", 0.062),
+        ("ParkPlaza", PARK_PLAZA, "paver_dark", 0.062),
     ):
         pavement(scene, name, (x0+x1)/2, (z0+z1)/2, x1-x0, z1-z0, surface, parent, top=top)
-    road_west, road_east, road_north, road_south = CASTLE_ROAD
+    road_west, road_east, road_north, road_south = PARK_ROAD
     road_center = (road_north + road_south) / 2
-    scene.box_batch("Crosswalk", [(CASTLE_X + offset, 0.038, road_center)
+    scene.box_batch("Crosswalk", [(PARK_X + offset, 0.038, road_center)
                                   for offset in (-3, -2, -1, 0, 1, 2, 3)],
                     (0.5, 0.012, road_south-road_north-0.64), "white", parent, shadow=False)
     scene.box_batch("CenterLine", [(x, 0.038, road_center) for x in range(int(road_west)+3, int(road_east), 5)
-                                   if abs(x-CASTLE_X) > 6],
+                                   if abs(x-PARK_X) > 6],
                     (2.15, 0.01, 0.10), "road_line", parent, shadow=False)
     for z in (road_north-0.18, road_south+0.18):
-        for start, end in ((road_west+0.2, CASTLE_X-3.85), (CASTLE_X+3.85, road_east-0.2)):
+        for start, end in ((road_west+0.2,-46), (-37, PARK_X-3.85), (PARK_X+3.85, road_east-0.2)):
             scene.box("Kerb", ((start+end)/2, 0.069, z), (end-start, 0.12, 0.28), "curb", parent)
-    direction_sign(scene, EAST - 7, NORTHEAST_GATE_Z + 4.1, "东北门", f"出门左转 · {CASTLE_NAME}", -pi/2)
-    direction_sign(scene, CASTLE_X + 4.45, NORTHEAST_GATE_Z - 2.0,
-                   CASTLE_NAME, "左转过斑马线", -pi/2)
-    direction_sign(scene, CASTLE_X - 6.4, CASTLE_SOUTH + 2.6, CASTLE_NAME, "南门", 0)
+    direction_sign(scene, EAST - 7, NORTHEAST_GATE_Z + 4.1, "东北门", f"出门左转 · {PARK_NAME}", -pi/2)
+    direction_sign(scene, PARK_X + 4.45, NORTHEAST_GATE_Z - 2.0,
+                   PARK_NAME, "左转过斑马线", -pi/2)
+    direction_sign(scene, PARK_X - 6.4, PARK_SOUTH + 2.6, PARK_NAME, "南门", 0)
     region(scene, "学校东北门", EAST, 1.6, NORTHEAST_GATE_Z, 16.7, 3.3, 8.9)
     outside_gate_walk = (EAST, *GATE_WALK[1:])
     for x0, x1, z0, z1 in (outside_gate_walk, CORNER_WALK):
         region(scene, "东北门外步道", (x0+x1)/2, 1.5, (z0+z1)/2, x1-x0, 3.2, z1-z0)
-    region(scene, f"{CASTLE_NAME} · 南门广场", CASTLE_X, 1.6, CASTLE_SOUTH + 2.3, 32, 3.3, 5.0)
-    region(scene, "东北门外 · 斑马线", CASTLE_X, 1.6, road_center, 8.2, 3.3, 11.0)
-    for x, z, size, seed in ((CASTLE_X-67, -178.5, 6.3, 2202), (CASTLE_X-64, -210, 8.2, 2203),
-                             (CASTLE_X+65, -188, 7.1, 2204), (CASTLE_X+67, -218, 8.4, 2205),
-                             (CASTLE_X+45, -279.5, 7.3, 2206), (CASTLE_X-47, -281.0, 6.5, 2207)):
+    region(scene, f"{PARK_NAME} · 南门广场", PARK_X, 1.6, PARK_SOUTH + 2.3, 32, 3.3, 5.0)
+    region(scene, "东北门外 · 斑马线", PARK_X, 1.6, road_center, 8.2, 3.3, 11.0)
+    for x, z, size, seed in ((PARK_X-67, -178.5, 6.3, 2202), (PARK_X-64, -210, 8.2, 2203),
+                             (PARK_X+65, -188, 7.1, 2204), (PARK_X+67, -218, 8.4, 2205),
+                             (PARK_X+45, -279.5, 7.3, 2206), (PARK_X-47, -281.0, 6.5, 2207)):
         tree(scene, x, z, size, seed, parent)
 
 
@@ -489,7 +504,7 @@ def dormitory():
         recycling_pair(scene, ".", (b - 7.3, 0.063, -124.32))
         for x in (a + 4.8, b - 4.75):
             bench(scene, x, -124.3, 0, ".")
-    scene.write("dormitory.tscn")
+    scene.write("game/campus/dormitory.tscn")
 
 
 STATIONS = (
@@ -524,13 +539,13 @@ def bikes():
         scene.text("Use", "共享单车", (3.60, 1.23, -0.794), 0.15, "paper", dock)
         for index, offset in enumerate((-2.55, -0.85, 0.85, 2.55)):
             bicycle_rail(scene, dock, offset)
-            bike = scene.scripted_node(f"ParkedBike{index}", "scripts/parked_bike.gd", dock,
+            bike = scene.scripted_node(f"ParkedBike{index}", "game/bikes/parked_bike.gd", dock,
                                        position=vector((offset, 0.049, 0.03)))
-            scene.instance("Model", "shared_bike.tscn", bike)
+            scene.instance("Model", "game/bikes/shared_bike.tscn", bike)
             scene.shape("Bicycle", (0, 0.46, 0), (0.49, 0.92, 1.60), bike)
             scene.box("Slot", (offset, 0.055, 0.80), (0.76, 0.013, 0.065), "court_line",
                       dock, shadow=False)
-    scene.write("bike_stations.tscn")
+    scene.write("game/bikes/bike_stations.tscn")
 
 
 def map_geometry():
@@ -557,11 +572,26 @@ def map_geometry():
         ],
         "gate": [GATE_X, SOUTH],
         "northeast_gate": [EAST, NORTHEAST_GATE_Z],
-        "roads": [rect(*CASTLE_ROAD)],
-        "outside_paths": [rect(*area) for area in (GATE_WALK, CORNER_WALK, CASTLE_PLAZA)],
-        "plant_clearance": [rect(*CASTLE_PLOT)],
+        "districts": [
+            *[[title, rect(cx-40,cx+40,low,high), tint]
+              for cx,names,tint in [(-161,("榕庭社区","西街夜市","海风公园"),"dfb587"),
+                                    (167,("云港科创园","东湾会展中心","蓝港仓街"),"8ebac8")]
+              for title,(low,high) in zip(names,[(-156,-66),(-55,39),(57,130)])],
+            ["星湾乐园", rect(*PARK_PLOT), "e6a26a"],
+            ["海岸超市", rect(-98,-49,-230,-187), "76bba6"],
+            ["星湾商城", rect(-34,33,-234,-187), "729fc5"],
+            ["山麓公园", rect(-101,35,-281,-242), "81aa73"],
+            ["海上运动港", rect(30,90,160,188), "72b8ca"]],
+        "roads": [rect(*PARK_ROAD),rect(-46,-37,-242,-170.8),rect(-103,56,-242,-235), rect(-211,217,SOUTH+.88,142.4),
+                  rect(-117,-109,-171,137), rect(115,123,-141,137),
+                  *[rect(a,b,z-4,z+4) for a,b in [(-207,-117),(123,213)] for z in (-60,48)],
+                  rect(-207,-103,-170.8,-163.2)],
+        "bay": [rect(WEST, EAST, 142.4, 160), rect(-78, -72, 160, 182),
+                rect(-42, -36, 160, 182), rect(-78, -36, 182, 188), rect(30,36,160,182), rect(84,90,160,182), rect(30,90,182,188)],
+        "outside_paths": [rect(*area) for area in (GATE_WALK, CORNER_WALK, PARK_PLAZA)],
+        "plant_clearance": [rect(*PARK_PLOT)],
         "crossing": rect(*CROSSING),
-        "view_bounds": rect(WEST-10, NORTHEAST_LAND[1]+7, NORTHEAST_LAND[2]-5, SOUTH+16),
+        "view_bounds": rect(-219,225, NORTHEAST_LAND[2]-5, 202),
     }
     floors = []
     for floor in range(6):
@@ -601,7 +631,7 @@ def build_sketch():
     build_sports()
     reading = Scene("Library")
     library(reading)
-    reading.write("library.tscn")
+    reading.write("game/campus/library.tscn")
     dormitory()
     science_garden()
     bicycle()

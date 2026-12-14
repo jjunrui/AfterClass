@@ -59,6 +59,46 @@ def course(x, y, columns, rows):
 
 
 def build_surface_textures():
+    # Each pattern repeats in both directions. Keep colour and relief registered.
+    rng = Random(93)
+    tiles, aggregate, turf = bytearray(), bytearray(), bytearray()
+    tile_height, grit_height = [], []
+    tile_tones = [rng.uniform(-7, 6) for _ in range(16)]
+    for row in range(SIZE):
+        tile_height.append([])
+        grit_height.append([])
+        v = (row + 0.5) / SIZE
+        for col in range(SIZE):
+            u = (col + 0.5) / SIZE
+            x, y = u * 4, v * 4
+            seam = min(x % 1, 1 - x % 1, y % 1, 1 - y % 1)
+            face = smooth_edge(0.0, 0.028, seam)
+            speck = rng.random()
+            dust = grain(u, v)
+            chip = -28 if speck < 0.032 else 9 if speck > 0.94 else 0
+            tone = round(162 + face * (74 + tile_tones[int(x) + 4 * int(y)] + chip + 3 * dust))
+            tiles.extend((tone, tone, tone))
+            tile_height[row].append(face * 0.0012 + dust * 0.00006)
+            pebble = 0.66 * speck + 0.34 * (0.5 + dust * 0.6)
+            grit_height[row].append(pebble * 0.0016)
+            aggregate.extend([round(174 + pebble * 79)] * 3)
+            patch = sin(tau * (u + v)) * cos(tau * (u * 2 - v * 3))
+            value = round(209 + 12 * patch + 13 * dust + rng.uniform(-18, 18))
+            turf.extend((value, min(255, value + 4), value - 8))
+    # Short overlapping blades wrap across the edges of the lawn texture.
+    for _ in range(10000):
+        x, y = rng.randrange(SIZE), rng.randrange(SIZE)
+        dx, dy = rng.randint(-4, 4), rng.randint(-4, 4)
+        shade = rng.randint(128, 232)
+        for step in range(4):
+            start = 3 * (((y + round(dy * step / 3)) % SIZE) * SIZE + (x + round(dx * step / 3)) % SIZE)
+            tone = shade + step * 6
+            turf[start:start+3] = bytes((tone, tone + 5, tone - 22))
+    png(MATERIALS / "terrazzo.png", tiles)
+    png(MATERIALS / "aggregate.png", aggregate)
+    png(MATERIALS / "turf.png", turf)
+    normal_map(MATERIALS / "terrazzo_normal.png", tile_height)
+    normal_map(MATERIALS / "aggregate_normal.png", grit_height)
     masonry = []
     paving = []
     paving_color = bytearray()

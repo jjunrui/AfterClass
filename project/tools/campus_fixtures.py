@@ -6,7 +6,7 @@ from build_campus import vector
 
 
 def wall_clock(scene, parent, pos, yaw=0):
-    clock = scene.scripted_node("WallClock", "scripts/campus_wall_clock.gd", parent,
+    clock = scene.scripted_node("WallClock", "game/interaction/campus_wall_clock.gd", parent,
                                 position=vector(pos), rotation=vector((0, yaw, 0)))
     scene.cylinder("Case", (0, 0, 0.034), 0.209, 0.065, "bronze_frame", clock,
                    sides=32, rot=(pi / 2, 0, 0))
@@ -211,12 +211,18 @@ def tree_planter(scene, x, z):
     collision = scene.add("PlanterCollision", "StaticBody3D", planter, position=vector((0, 0.14, 0)))
     scene.add("Shape", "CollisionShape3D", collision,
               shape=scene.resource("CylinderShape3D", radius="1.039", height="0.283"))
-    for index in range(7):
-        angle = index * 2 * pi / 7 + 0.27
+    blooms = [[], []]
+    for index in range(14):
+        angle = index * 2 * pi / 14 + 0.27
         shift = 0.73 + 0.07 * (index % 2)
         px, pz = cos(angle) * shift, sin(angle) * shift
-        scene.sphere("Groundcover", (px, 0.333, pz), (0.16, 0.10, 0.135),
+        scene.sphere("Groundcover", (px, 0.364, pz), (0.23, 0.16, 0.21),
                      ("grass_dark", "foliage_light", "foliage")[index % 3], planter, shadow=False)
+        for dx, dz in ((-0.06, 0.0), (0.03, 0.07), (0.06, -0.05)):
+            blooms[index % 2].append((px + dx, 0.507, pz + dz))
+    for points, paint in zip(blooms, ("f4bc56", "fff2cc")):
+        scene.box_batch("Blossom", points, (0.075, 0.045, 0.076), paint, planter,
+                        shadow=False, detail_distance=23)
 
 
 def channel_drain(scene, x, y, z):

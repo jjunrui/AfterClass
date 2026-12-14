@@ -29,7 +29,7 @@ ROOM_FURNITURE = {
 
 
 def region(scene, title, x, y, z, width, height, depth):
-    scene.scripted_node("Place", "scripts/place_zone.gd", position=vector((x, y, z)),
+    scene.scripted_node("Place", "game/world/place_zone.gd", position=vector((x, y, z)),
                         size=vector((width, height, depth)), title=dumps(title, ensure_ascii=False))
 
 
@@ -433,7 +433,7 @@ def classroom_entrances(scene, parent, half_width, half_depth, lighting, light_l
                       "wood_dark", parent, solid=True)
         scene.box("DoorHead", (x, 2.815, wall_z), (opening * 2, 1.03, 0.22),
                   "cream_stone", parent, solid=True)
-        door = scene.scripted_node(name + "Door", "scripts/classroom_door.gd", parent,
+        door = scene.scripted_node(name + "Door", "game/interaction/classroom_door.gd", parent,
                                    position=vector((x, 1.29, wall_z - 0.047)),
                                    door_title=dumps(title, ensure_ascii=False), open_angle=str(-side * pi / 2))
         leaf = scene.add("Leaf", "AnimatableBody3D", door, position=vector((side * 0.555, 0, 0)),
@@ -451,7 +451,7 @@ def classroom_entrances(scene, parent, half_width, half_depth, lighting, light_l
         scene.add("HallSpill", "SpotLight3D", door, position=vector((0, 0.53, -0.15)),
                   rotation=vector((-0.70, pi, 0)), light_color=color("ffeed5"), light_energy="0.0",
                   spot_range="3.1", spot_angle="41.0", spot_attenuation="1.65", visible="false")
-        switch = scene.scripted_node(name + "Switch", "scripts/classroom_light_switch.gd", lighting,
+        switch = scene.scripted_node(name + "Switch", "game/interaction/classroom_light_switch.gd", lighting,
                                      position=vector((x - side * 0.85, 1.29, half_depth - 0.253)),
                                      rotation=vector((0, pi, 0)))
         scene.box("SwitchPlate", (0, 0, 0), (0.21, 0.28, 0.065), "bronze_frame", switch)
@@ -572,7 +572,7 @@ def room(scene, name, title, x, y, z, width, depth, yaw, kind, style):
     if classroom:
         channel = 2 + (floor(x / 8) + floor(z / 7) * 5 + round(y / STOREY) * 7) % 16
         light_layer = 1 << channel
-        lighting = scene.scripted_node("Lighting", "scripts/classroom_lighting.gd", parent,
+        lighting = scene.scripted_node("Lighting", "game/interaction/classroom_lighting.gd", parent,
                                        unlit_material=scene.material("silver"))
         classroom_entrances(scene, parent, w, d, lighting, light_layer)
         fixtures = scene.group("Fixtures", lighting)
@@ -612,7 +612,7 @@ def room(scene, name, title, x, y, z, width, depth, yaw, kind, style):
             pavement(scene, "FloorStrip", (i - 2.5) * (width / 6), 0,
                      width / 6 - 0.018, depth - 0.42,
                      ("tile_warm", "tile_cool", "paving", "wood_light")[(i // 2 + style) % 4],
-                     parent, top=0.053 if y == 0 else 0.021)
+                     parent, top=0.053 if y == 0 else 0.021, outdoor=False)
     if not classroom:
         for dx in (-0.24 * width, 0.24 * width):
             scene.box("CeilingLight", (dx, 3.24, -0.5), (0.17, 0.079, 1.53), "lamp", parent,
@@ -728,7 +728,7 @@ def dining_hall():
     scene.box("FrontPlaque", (53.75, 3.36, -9.90), (4.48, 0.58, 0.09), "bronze_frame")
     scene.text("HallName", "学生食堂", (53.75, 3.36, -9.84), 0.365, "paper")
     pavement(scene, "DiningCourt", 53.6, -6.2, 24.78, 7.12, "paving", top=0.043)
-    scene.write("dining_hall.tscn")
+    scene.write("game/campus/dining_hall.tscn")
 
 
 def underground():
@@ -802,7 +802,7 @@ def underground():
     region(scene, "B1 · 地下停车场", 1.5, -2.50, -2.60, 60.15, 3.29, 26.65)
     region(scene, "地下车库坡道", 35.5, -2.52, 4.72, 8.1, 5.16, 22.15)
     region(scene, "车库行人楼梯", -20.25, -2.51, -0.98, 5.38, 5.20, 12.85)
-    scene.write("underground.tscn")
+    scene.write("game/world/underground.tscn")
 
 
 def library(scene):
@@ -896,7 +896,7 @@ def bicycle():
     for x in (-0.16, 0.16):
         scene.box("BasketWall", (x, 0.905, -0.677), (0.035, 0.161, 0.295), "teal")
     scene.box("FrontBasketWall", (0, 0.907, -0.819), (0.314, 0.158, 0.030), "teal")
-    scene.write("shared_bike.tscn")
+    scene.write("game/bikes/shared_bike.tscn")
 
 
 def build_campus():
